@@ -1,0 +1,354 @@
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\appsettings.Development.json
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\appsettings.json
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.staticwebassets.runtime.json
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.staticwebassets.endpoints.json
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\evointernal.dat
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.exe
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.deps.json
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.runtimeconfig.json
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.pdb
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Azure.Core.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Azure.Identity.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\BouncyCastle.Cryptography.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\DinkToPdf.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\DinkToPdfAll.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\DotNetZip.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\GeoCoordinate.NetCore.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\GeoJSON.Net.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\HtmlAgilityPack.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\HtmlRenderer.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\HtmlRenderer.WinForms.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.barcodes.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.forms.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.io.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.kernel.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.layout.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.pdfa.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.sign.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.styledxmlparser.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.svg.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.commons.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itextsharp.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\MailKit.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.AspNetCore.JsonPatch.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Bcl.AsyncInterfaces.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.CodeAnalysis.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.CodeAnalysis.VisualBasic.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Data.SqlClient.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.DotNet.PlatformAbstractions.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Configuration.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Configuration.Abstractions.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Configuration.FileExtensions.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Configuration.Json.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.DependencyInjection.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.DependencyModel.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Diagnostics.Abstractions.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.FileProviders.Abstractions.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.FileProviders.Physical.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.FileSystemGlobbing.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Hosting.Abstractions.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Logging.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Logging.Abstractions.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Logging.Debug.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.ObjectPool.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Options.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Primitives.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Identity.Client.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Identity.Client.Extensions.Msal.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.IdentityModel.Abstractions.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.IdentityModel.JsonWebTokens.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.IdentityModel.Logging.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.IdentityModel.Protocols.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.IdentityModel.Tokens.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.SqlServer.Server.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Web.Administration.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Win32.SystemEvents.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\MimeKit.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Newtonsoft.Json.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Newtonsoft.Json.Bson.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Nominatim.API.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\BouncyCastle.Crypto.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.ReportViewer.Common.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.ReportViewer.DataVisualization.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.ReportViewer.NETCore.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.ReportViewer.ProcessingObjectModel.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\RestSharp.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\SkiaSharp.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.CodeDom.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Collections.Immutable.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Configuration.ConfigurationManager.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Diagnostics.DiagnosticSource.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Drawing.Common.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Formats.Asn1.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.IdentityModel.Tokens.Jwt.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.IO.Packaging.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Memory.Data.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Reflection.Metadata.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Resources.Extensions.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Runtime.Caching.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Security.Cryptography.Pkcs.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Security.Cryptography.ProtectedData.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Security.Permissions.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Text.Encoding.CodePages.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Text.Encodings.Web.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Text.Json.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Windows.Extensions.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\zxing.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ZXing.SkiaSharp.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\cs\Microsoft.CodeAnalysis.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\de\Microsoft.CodeAnalysis.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\es\Microsoft.CodeAnalysis.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\fr\Microsoft.CodeAnalysis.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\it\Microsoft.CodeAnalysis.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ja\Microsoft.CodeAnalysis.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ko\Microsoft.CodeAnalysis.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\pl\Microsoft.CodeAnalysis.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ru\Microsoft.CodeAnalysis.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\tr\Microsoft.CodeAnalysis.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\cs\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\de\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\es\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\fr\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\it\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ja\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ko\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\pl\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\pt-BR\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ru\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\tr\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\zh-Hans\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\zh-Hant\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net7.0\Microsoft.Win32.SystemEvents.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\osx\native\libSkiaSharp.dylib
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-arm64\native\libSkiaSharp.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-x64\native\libSkiaSharp.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-x86\native\libSkiaSharp.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net7.0\System.Security.Cryptography.Pkcs.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\unix\lib\netstandard1.5\System.ServiceProcess.ServiceController.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\netstandard1.5\System.ServiceProcess.ServiceController.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net7.0\System.Text.Encoding.CodePages.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\browser\lib\net7.0\System.Text.Encodings.Web.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.Core.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.Infrastructure.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.Core.pdb
+E:\Empire Technologies\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.Infrastructure.pdb
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.csproj.AssemblyReference.cache
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\rpswa.dswa.cache.json
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.GeneratedMSBuildEditorConfig.editorconfig
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.AssemblyInfoInputs.cache
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.AssemblyInfo.cs
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.csproj.CoreCompileInputs.cache
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.MvcApplicationPartsAssemblyInfo.cache
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.RazorAssemblyInfo.cache
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.RazorAssemblyInfo.cs
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\rjimswa.dswa.cache.json
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\rjsmrazor.dswa.cache.json
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\rjsmcshtml.dswa.cache.json
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\scopedcss\bundle\Empire_ERP.styles.css
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\scopedcss\projectbundle\Empire_ERP.bundle.scp.css
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\staticwebassets.build.json
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\staticwebassets.build.json.cache
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\staticwebassets.development.json
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\staticwebassets.build.endpoints.json
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\staticwebassets.upToDateCheck.txt
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.csproj.Up2Date
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\refint\Empire_ERP.dll
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.pdb
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.genruntimeconfig.cache
+E:\Empire Technologies\PETER_14052026\Empire_ERP\obj\Debug\net7.0\ref\Empire_ERP.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\appsettings.Development.json
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\evointernal.dat
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\appsettings.json
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.staticwebassets.runtime.json
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.staticwebassets.endpoints.json
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.exe
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.deps.json
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.runtimeconfig.json
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.pdb
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Azure.Core.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Azure.Identity.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\BouncyCastle.Cryptography.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\DinkToPdf.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\DinkToPdfAll.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\DotNetZip.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\GeoCoordinate.NetCore.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\GeoJSON.Net.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\HtmlAgilityPack.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\HtmlRenderer.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\HtmlRenderer.WinForms.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.barcodes.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.forms.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.io.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.kernel.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.layout.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.pdfa.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.sign.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.styledxmlparser.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.svg.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itext.commons.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\itextsharp.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\MailKit.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.AspNetCore.JsonPatch.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.CodeAnalysis.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Data.SqlClient.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.DotNet.PlatformAbstractions.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Configuration.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Configuration.FileExtensions.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Configuration.Json.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.DependencyInjection.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.DependencyModel.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Diagnostics.Abstractions.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.FileProviders.Abstractions.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.FileProviders.Physical.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.FileSystemGlobbing.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Hosting.Abstractions.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Logging.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Logging.Debug.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.ObjectPool.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Options.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Extensions.Primitives.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Identity.Client.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.IdentityModel.Abstractions.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.IdentityModel.Logging.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.IdentityModel.Protocols.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.IdentityModel.Tokens.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.SqlServer.Server.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Web.Administration.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.Win32.SystemEvents.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\MimeKit.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Newtonsoft.Json.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Newtonsoft.Json.Bson.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Nominatim.API.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\BouncyCastle.Crypto.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.ReportViewer.Common.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.ReportViewer.DataVisualization.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.ReportViewer.NETCore.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Microsoft.ReportViewer.ProcessingObjectModel.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\RestSharp.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\SkiaSharp.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.CodeDom.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Collections.Immutable.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Configuration.ConfigurationManager.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Diagnostics.DiagnosticSource.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Drawing.Common.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Formats.Asn1.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.IdentityModel.Tokens.Jwt.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.IO.Packaging.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Memory.Data.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Reflection.Metadata.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Resources.Extensions.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Runtime.Caching.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Security.Cryptography.Pkcs.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Security.Cryptography.ProtectedData.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Security.Permissions.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Text.Encoding.CodePages.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Text.Encodings.Web.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Text.Json.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\System.Windows.Extensions.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\zxing.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ZXing.SkiaSharp.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\cs\Microsoft.CodeAnalysis.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\de\Microsoft.CodeAnalysis.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\es\Microsoft.CodeAnalysis.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\fr\Microsoft.CodeAnalysis.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\it\Microsoft.CodeAnalysis.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ja\Microsoft.CodeAnalysis.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ko\Microsoft.CodeAnalysis.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\pl\Microsoft.CodeAnalysis.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ru\Microsoft.CodeAnalysis.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\tr\Microsoft.CodeAnalysis.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\cs\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\de\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\es\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\fr\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\it\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ja\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ko\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\pl\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\pt-BR\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\ru\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\tr\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\zh-Hans\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\zh-Hant\Microsoft.CodeAnalysis.VisualBasic.resources.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net7.0\Microsoft.Win32.SystemEvents.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\osx\native\libSkiaSharp.dylib
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-arm64\native\libSkiaSharp.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-x64\native\libSkiaSharp.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win-x86\native\libSkiaSharp.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net7.0\System.Security.Cryptography.Pkcs.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\unix\lib\netstandard1.5\System.ServiceProcess.ServiceController.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\netstandard1.5\System.ServiceProcess.ServiceController.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net7.0\System.Text.Encoding.CodePages.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\browser\lib\net7.0\System.Text.Encodings.Web.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.Core.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.Infrastructure.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.Core.pdb
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\bin\Debug\net7.0\Empire_ERP.Infrastructure.pdb
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.csproj.AssemblyReference.cache
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\rpswa.dswa.cache.json
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.GeneratedMSBuildEditorConfig.editorconfig
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.AssemblyInfoInputs.cache
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.AssemblyInfo.cs
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.csproj.CoreCompileInputs.cache
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.MvcApplicationPartsAssemblyInfo.cache
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.RazorAssemblyInfo.cache
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.RazorAssemblyInfo.cs
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\rjimswa.dswa.cache.json
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\rjsmrazor.dswa.cache.json
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\rjsmcshtml.dswa.cache.json
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\scopedcss\bundle\Empire_ERP.styles.css
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\scopedcss\projectbundle\Empire_ERP.bundle.scp.css
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\staticwebassets.build.json
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\staticwebassets.build.json.cache
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\staticwebassets.development.json
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\staticwebassets.build.endpoints.json
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\staticwebassets.upToDateCheck.txt
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.csproj.Up2Date
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\refint\Empire_ERP.dll
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.pdb
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\Empire_ERP.genruntimeconfig.cache
+D:\Source Code Cloud\PETER_14052026\Empire_ERP\obj\Debug\net7.0\ref\Empire_ERP.dll
