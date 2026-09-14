@@ -14,8 +14,13 @@ $(document).ready(function () {
         alertify.prompt().set({ 'reverseButtons': true });
     }
 
-    //leftmenu toggle
-    $('.toggle_sidebar').click(function () {
+    //leftmenu toggle (mobile overlay handled by responsive.js)
+    $('.toggle_sidebar').click(function (e) {
+        if (window.erpResponsive && window.erpResponsive.isNarrow && window.erpResponsive.isNarrow()) {
+            e.preventDefault();
+            window.erpResponsive.toggleSidebarOverlay();
+            return;
+        }
         $('.main_wrap').toggleClass('collapse_sidebar');
     })
 })

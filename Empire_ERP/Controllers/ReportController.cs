@@ -308,7 +308,8 @@ namespace Empire_ERP.Controllers
                     themeColor: themeColor,
                     defaultFont: defaultFont,
                     lastDate: lastDate,
-                    lastAmount: lastAmount
+                    lastAmount: lastAmount,
+                    reportName: grid.ReportName
                 );
             }
             else
@@ -443,7 +444,8 @@ namespace Empire_ERP.Controllers
             BaseColor themeColor,
             Font defaultFont,
             DateTime? lastDate = null,
-            decimal? lastAmount = null)
+            decimal? lastAmount = null,
+            string reportName = null)
         {
             if (dt == null || dt.Rows.Count == 0) return;
             if (groupColumns == null || groupColumns.Count == 0) return;
@@ -488,11 +490,22 @@ namespace Empire_ERP.Controllers
                 widths[i] = columnWidths.ContainsKey(colName) ? columnWidths[colName] : 80f;
             }
 
+            bool isPartyLedgerAcNameBreak =
+                string.Equals(reportName, "Party Ledger", StringComparison.OrdinalIgnoreCase)
+                && groupColumns.Count > 0
+                && string.Equals(groupColumns[0], "A/c Name", StringComparison.OrdinalIgnoreCase);
+
+            PdfPTable CreateGroupedPdfTable()
+            {
+                PdfPTable groupedTable = new PdfPTable(visibleColumns.Count);
+                groupedTable.WidthPercentage = 100;
+                groupedTable.SetWidths(widths);
+                groupedTable.SplitRows = true;
+                return groupedTable;
+            }
+
             // Create main table
-            PdfPTable table = new PdfPTable(visibleColumns.Count);
-            table.WidthPercentage = 100;
-            table.SetWidths(widths);
-            table.SplitRows = true;
+            PdfPTable table = CreateGroupedPdfTable();
 
             List<string> currentGroupValues = new List<string>();
             for (int i = 0; i < groupColumns.Count; i++)
@@ -568,6 +581,12 @@ namespace Empire_ERP.Controllers
                         // If this is the first group level (level 0), add group header and column headers
                         if (level == 0)
                         {
+                            if (isPartyLedgerAcNameBreak && !string.IsNullOrEmpty(currentGroupValues[0]))
+                            {
+                                document.Add(table);
+                                document.NewPage();
+                                table = CreateGroupedPdfTable();
+                            }
 
                             // Add first group header (font size 8)
                             Font firstGroupFont = new Font(bfBold, 7.5f, Font.NORMAL, BaseColor.BLACK);

@@ -1,0 +1,744 @@
+/* =============================================================================
+   Empire ERP (Peter) — Responsive UI
+   Approach aligned with Taimur: Bootstrap 5 breakpoints, flex shell,
+   hamburger nav, off-canvas sidebar. Selectors match this project's markup.
+   ============================================================================= */
+
+:root {
+    --erp-bp-sm: 575.98px;
+    --erp-bp-md: 767.98px;
+    --erp-bp-lg: 991.98px;
+    --erp-bp-xl: 1199.98px;
+    --erp-sidebar-width: 250px;
+    --erp-nav-z: 1040;
+    --erp-backdrop-z: 1035;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+.container-fluid {
+    max-width: 100%;
+}
+
+.erp-nav-toggle,
+.erp-nav-backdrop,
+.erp-sidebar-backdrop,
+.erp-sidebar-fab {
+    display: none;
+}
+
+.erp-nav-bar {
+    position: relative;
+}
+
+/* ----- Desktop-safe flex shell (replaces float sidebar squeeze) ----- */
+.main_wrap {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+}
+
+.main_wrap .leftsidebar {
+    float: none;
+    flex: 0 0 var(--erp-sidebar-width);
+    max-width: var(--erp-sidebar-width);
+    z-index: 1020;
+}
+
+.main_wrap .rightsidecontent {
+    float: none;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    max-width: 100%;
+}
+
+.main_wrap.collapse_sidebar .leftsidebar {
+    flex-basis: 0;
+    max-width: 0;
+}
+
+.main_wrap.collapse_sidebar .rightsidecontent {
+    width: 100%;
+    max-width: 100%;
+}
+
+.erp-page-meta {
+    flex-wrap: wrap;
+}
+
+.erp-page-meta .branch-slider,
+.erp-page-meta .branch-name,
+.erp-page-meta .slide-track,
+.erp-page-meta .branch-name-custom,
+.erp-page-meta .slide-track-custom {
+    max-width: 100%;
+}
+
+.erp-page-meta .branch-name,
+.erp-page-meta .branch-name-custom,
+.erp-page-meta .slide-track,
+.erp-page-meta .slide-track-custom {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card,
+.card-body,
+.contain_wrap,
+.form-control,
+.form-select,
+.input-group,
+.dx-selectbox,
+.dx-dropdownbox,
+.dx-treelist,
+.dx-datagrid {
+    max-width: 100%;
+}
+
+#gridContainer,
+#DetailContainer,
+#detailContainer,
+[id*="gridContainer"],
+[id*="GridContainer"],
+[id*="DetailContainer"] {
+    width: 100% !important;
+    max-width: 100%;
+}
+
+.modal-width {
+    width: auto !important;
+    max-width: min(58%, 960px) !important;
+}
+
+#ImageViewModal .modal-content {
+    height: auto !important;
+    width: auto !important;
+    max-width: 100%;
+}
+
+#ImageViewModal .modal-content img {
+    max-width: 100% !important;
+    height: auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* ----- Laptop / below xl: keep fields from overflowing ----- */
+@media (max-width: 1199.98px) {
+    .card-body .row > [class*="col-xl-"],
+    .Record .row > [class*="col-xl-"],
+    form .row > [class*="col-xl-"] {
+        min-width: 0;
+    }
+
+    .card-header .d-flex {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .rightsidecontent .row > [class*="col-xl-"]:not([class*="col-sm-"]):not([class*="col-md-"]):not([class*="col-lg-"]):not(.col-12) {
+        flex: 0 0 50%;
+        max-width: 50%;
+        width: 50%;
+    }
+
+    .rightsidecontent .row > [class*="col-xl-12"]:not([class*="col-sm-"]):not([class*="col-md-"]):not([class*="col-lg-"]),
+    .rightsidecontent .row > [class*="col-xl-9"]:not([class*="col-sm-"]):not([class*="col-md-"]):not([class*="col-lg-"]),
+    .rightsidecontent .row > [class*="col-xl-8"]:not([class*="col-sm-"]):not([class*="col-md-"]):not([class*="col-lg-"]),
+    .rightsidecontent .row > [class*="col-xl-7"]:not([class*="col-sm-"]):not([class*="col-md-"]):not([class*="col-lg-"]),
+    .rightsidecontent .row > [class*="col-xl-6"]:not([class*="col-sm-"]):not([class*="col-md-"]):not([class*="col-lg-"]) {
+        flex: 0 0 100%;
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+/* ----- Tablet / phone shell: hamburger + off-canvas sidebar ----- */
+@media (max-width: 991.98px) {
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .headertopbar {
+        position: sticky;
+        top: 0;
+        z-index: var(--erp-nav-z);
+    }
+
+    .erp-nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 36px;
+        border: 0;
+        border-radius: 4px;
+        background: var(--theme-blue, #055a87);
+        color: #fff;
+        margin: 6px 0;
+        cursor: pointer;
+        z-index: calc(var(--erp-nav-z) + 1);
+    }
+
+    .erp-nav-toggle:focus {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+    }
+
+    .erp-nav-bar .erp-nav-collapse {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        background: var(--theme-blue, #055a87);
+        max-height: min(70vh, 520px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: var(--erp-nav-z);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .erp-nav-bar.erp-nav-open .erp-nav-collapse {
+        display: block;
+    }
+
+    .erp-nav-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: var(--erp-backdrop-z);
+    }
+
+    body.erp-nav-open .erp-nav-backdrop {
+        display: block;
+    }
+
+    .nav.ul-navbar {
+        flex-direction: column;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        padding: 4px 0;
+    }
+
+    .nav.ul-navbar > .nav-item {
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav.ul-navbar li.nav-item a.nav-link {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .ul-navbar ul.dropdown-menu {
+        position: static !important;
+        float: none;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0 !important;
+        box-shadow: none;
+        border: 0;
+        background: rgba(0, 0, 0, 0.12);
+        display: none;
+        transform: none !important;
+        inset: auto !important;
+    }
+
+    .dropdown-submenu > .dropdown-menu {
+        min-width: 100% !important;
+        width: 100% !important;
+        max-width: 100%;
+    }
+
+    .ul-navbar .nav-item.erp-submenu-open > .dropdown-menu,
+    .ul-navbar .dropdown-submenu.erp-submenu-open > .dropdown-menu {
+        display: block !important;
+    }
+
+    .ul-navbar .dropdown-menu .submenu,
+    .ul-navbar .dropdown-submenu > .dropdown-menu {
+        position: static !important;
+        left: auto !important;
+        top: auto !important;
+        display: none;
+        width: 100%;
+        padding-left: 12px;
+    }
+
+    .ul-navbar .dropdown-menu > li:hover > .submenu {
+        display: none;
+    }
+
+    .ul-navbar .dropdown-submenu.erp-submenu-open > .dropdown-menu,
+    .ul-navbar .dropdown-submenu.erp-submenu-open > .submenu {
+        display: flex !important;
+        flex-direction: column;
+    }
+
+    .main_wrap {
+        display: block;
+        position: relative;
+    }
+
+    .main_wrap .leftsidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(280px, 86vw) !important;
+        max-width: min(280px, 86vw) !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        z-index: 1050;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+        opacity: 1 !important;
+        overflow-y: auto;
+        box-shadow: none;
+        float: none;
+    }
+
+    .main_wrap .leftsidebar * {
+        opacity: 1 !important;
+    }
+
+    .main_wrap:not(.collapse_sidebar) .leftsidebar,
+    .main_wrap.erp-sidebar-open .leftsidebar {
+        transform: translateX(0);
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .main_wrap.collapse_sidebar .leftsidebar {
+        width: min(280px, 86vw) !important;
+        max-width: min(280px, 86vw) !important;
+        flex-basis: auto;
+        transform: translateX(-105%);
+    }
+
+    .main_wrap.collapse_sidebar.erp-sidebar-open .leftsidebar {
+        transform: translateX(0);
+    }
+
+    .main_wrap.collapse_sidebar .leftsidebar .toggle_sidebar,
+    .main_wrap .leftsidebar .toggle_sidebar {
+        opacity: 1 !important;
+        position: absolute;
+        top: 12px;
+        right: 10px;
+        left: auto;
+        transform: none;
+        background: transparent;
+        color: var(--theme-blue, #055a87);
+        padding: 4px;
+        z-index: 2;
+    }
+
+    .erp-sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 1045;
+    }
+
+    body.erp-sidebar-open .erp-sidebar-backdrop {
+        display: block;
+    }
+
+    .erp-sidebar-fab {
+        display: inline-flex;
+        position: fixed;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1030;
+        background: var(--theme-blue, #055a87);
+        color: #fff;
+        border: 0;
+        border-radius: 0 6px 6px 0;
+        padding: 18px 6px;
+        cursor: pointer;
+    }
+
+    body.erp-sidebar-open .erp-sidebar-fab,
+    .main_wrap:not(.collapse_sidebar) .erp-sidebar-fab {
+        display: none;
+    }
+
+    .main_wrap .rightsidecontent {
+        width: 100% !important;
+        max-width: 100%;
+        height: auto;
+        min-height: calc(100vh - 120px);
+        overflow-x: hidden;
+        overflow-y: visible;
+        padding: 10px 8px;
+        margin-left: 0 !important;
+    }
+
+    .contain_wrap {
+        overflow-x: hidden;
+    }
+
+    .topexlink .dp-user p {
+        max-width: 90px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 11px;
+    }
+
+    .erp-page-meta .col-lg-4,
+    .erp-page-meta .col-lg-8 {
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 100%;
+        text-align: left !important;
+    }
+
+    .erp-page-meta .branch-slider {
+        display: block !important;
+        width: 100%;
+        margin-top: 4px;
+    }
+
+    .breadcrumb-custom {
+        max-width: 100%;
+        padding: 6px 28px 0 12px;
+    }
+
+    .Record .table th,
+    .Record .table td {
+        white-space: normal;
+    }
+
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-width {
+        max-width: 96% !important;
+        width: 96% !important;
+        margin: 0.5rem auto;
+    }
+
+    .modal-xl .modal-dialog,
+    .modal-dialog.modal-xl,
+    .bs-example-modal-xl .modal-dialog,
+    .modal-dialog.modal-lg,
+    .modal-dialog {
+        max-width: 96%;
+        margin: 0.5rem auto;
+    }
+
+    .modal-dialog-centered {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .modal-dialog[style*="margin-left"],
+    .modal-dialog.modal-dialog-centered[style*="margin-left"] {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .modal-dialog.knockoff-modal {
+        max-width: 96%;
+        width: 96%;
+        height: auto;
+        margin: 0.5rem auto;
+    }
+
+    .modal-content {
+        height: auto;
+        max-height: 90vh;
+    }
+
+    .modal-body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .modal-dialog-scrollable .modal-body {
+        overflow-y: auto;
+        max-height: calc(100vh - 180px);
+    }
+
+    .gear-dropdown {
+        left: 8px !important;
+        right: 8px !important;
+        width: auto !important;
+        max-width: none !important;
+    }
+
+    .col-form-label {
+        justify-content: flex-start;
+        text-align: left;
+        max-height: none;
+    }
+
+    .text-end.pt-5,
+    .col-xl-12.text-end {
+        text-align: left !important;
+    }
+
+    .col-xl-12.text-end .btn,
+    .text-end.pt-5 .btn,
+    .text-end.pb-10 .btn {
+        margin-bottom: 6px;
+    }
+
+    .dx-datagrid,
+    .dx-datagrid-headers,
+    .dx-datagrid-rowsview {
+        max-width: 100%;
+    }
+
+    .dx-toolbar .dx-toolbar-items-container {
+        flex-wrap: wrap;
+    }
+
+    .dx-datagrid-header-panel {
+        overflow-x: auto;
+    }
+
+    .login-card .login-main {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    ul.nav.nav-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    ul.nav.nav-tabs .nav-item {
+        flex: 0 0 auto;
+    }
+
+    .nav-tabs li.nav-item .nav-link {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .rightsidecontent .row > [class*="col-xl-"]:not([class*="col-sm-"]):not([class*="col-md-"]):not(.col-12),
+    .rightsidecontent .row > [class*="col-lg-"]:not([class*="col-sm-"]):not([class*="col-md-"]):not(.col-12),
+    .modal-body .row > [class*="col-xl-"]:not([class*="col-sm-"]):not([class*="col-md-"]):not(.col-12),
+    .modal-body .row > [class*="col-lg-"]:not([class*="col-sm-"]):not([class*="col-md-"]):not(.col-12) {
+        flex: 0 0 100%;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .card-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .card-header .float-end {
+        margin-left: auto;
+    }
+
+    .card .btn-save,
+    .card .btn-delete,
+    .card .btn-print,
+    .card .btn-new,
+    .card .btn-search {
+        float: none !important;
+        margin: 4px 4px 4px 0;
+    }
+
+    .login-card {
+        padding: 12px 8px;
+        min-height: 100vh;
+        align-items: flex-start;
+    }
+
+    .login-card .login-main {
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .loginftr {
+        position: static;
+        width: 70px;
+        margin: 8px auto 0;
+        display: block;
+    }
+
+    .loginfooter {
+        position: static;
+        padding: 8px;
+    }
+
+    .loginfooter .text-end,
+    .loginfooter .text-center {
+        text-align: left !important;
+    }
+
+    .cropImageModal .modal-dialog {
+        max-width: 95vw;
+        width: 95vw;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .brang_logo {
+        width: 110px;
+        padding: 4px 0;
+    }
+
+    .form-control,
+    .form-select,
+    label.form-label,
+    .col-form-label {
+        font-size: 12px;
+    }
+
+    .btn {
+        white-space: normal;
+    }
+
+    .ul-right-menu.topexlink {
+        right: 0;
+        bottom: 0;
+        max-width: 100%;
+    }
+
+    .rightsidecontent {
+        padding: 8px 6px;
+    }
+
+    .gear-dropdown {
+        left: 6px !important;
+        right: 6px !important;
+    }
+
+    .dclear-chk {
+        margin-left: 0.5em !important;
+    }
+
+    .swal2-popup,
+    .swal-modal {
+        width: 92% !important;
+    }
+}
+
+/* ----- POS (this project's headerdiv / payment modal markup) ----- */
+@media (max-width: 1199.98px) {
+    .headerdiv .header {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 45px;
+        flex-wrap: wrap;
+    }
+
+    .headerdiv .header-left,
+    .headerdiv .header-right {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .Top-left-body {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .headerdiv .header-right > .d-flex {
+        float: none !important;
+        flex-wrap: wrap;
+        height: auto !important;
+        gap: 6px;
+    }
+
+    .headerdiv #SalesmanName {
+        width: 100% !important;
+        max-width: 100%;
+    }
+
+    #paymentModal .modal-dialog {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        max-width: 94vw;
+    }
+
+    #paymentModal .modal-content {
+        width: 100% !important;
+    }
+
+    .Top-left-body {
+        grid-template-columns: repeat(3, 1fr);
+        height: auto;
+        max-height: 280px;
+    }
+
+    .body-right {
+        height: auto !important;
+    }
+
+    .table-container {
+        height: auto !important;
+        max-height: 360px;
+        overflow: auto;
+    }
+}
+
+@media (max-width: 767.98px) {
+    section.main.row {
+        flex-wrap: wrap !important;
+        flex-direction: column;
+    }
+
+    .starting {
+        flex-wrap: wrap;
+    }
+
+    .starting > div {
+        width: 100% !important;
+        max-width: 100%;
+    }
+
+    .ending {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .ending .btn {
+        width: auto !important;
+        min-width: 120px;
+        flex: 1 1 140px;
+    }
+
+    .Top-left-body {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 10px;
+    }
+
+    .headerdiv .header-right input,
+    .headerdiv .header-right .form-control {
+        width: 100% !important;
+        max-width: 100%;
+    }
+
+    .body-left,
+    .body-right {
+        width: 100% !important;
+        max-width: 100%;
+        flex: 0 0 100%;
+    }
+}

@@ -1137,7 +1137,7 @@
         }
         debugger;
         var partyValue = $('#PARTY_NAME').dxSelectBox('option', 'value');
-        if (data.REPORTID == 10 || data.REPORTID==99) {
+        if (data.REPORTID==99) {
             if (partyValue === null || partyValue === "" || partyValue === undefined) {
                 empr_helper.notify("Please select a Party before generating the report.", 2);
                 valid = false;
