@@ -1422,6 +1422,36 @@
                 { dataField: 'neT_PROFIT2', caption: ' Net Profit (Cost Basis)' },
             ];
         }
+        else if (reportId == 143) {
+            col = [
+                { dataField: 'bName', caption: 'Branch Name', dataType: 'text', cssClass: 'centered-column', groupIndex: 0 },
+                { dataField: 'itemName', caption: 'Item Name', cssClass: 'centered-column' },
+                { dataField: 'size', caption: 'Size', cssClass: 'centered-column' },
+                { dataField: 'barcode', caption: 'Barcode', cssClass: 'centered-column' },
+                {
+                    caption: "Stock In",
+                    alignment: "center",
+                    headerCellTemplate(container) {
+                        container.addClass("merged-header").html("<strong>Stock In</strong>");
+                    },
+                    columns: [
+                        { dataField: 'stockIn', caption: 'Qty', dataType: 'number', width: 120 },
+                        { dataField: 'stockInAmount', caption: 'Amt', dataType: 'number', width: 150 },
+                    ]
+                },
+                {
+                    caption: "Stock Out",
+                    alignment: "center",
+                    headerCellTemplate(container) {
+                        container.addClass("merged-header").html("<strong>Stock Out</strong>");
+                    },
+                    columns: [
+                        { dataField: 'stockOut', caption: 'Qty ', dataType: 'number', width: 120 },
+                        { dataField: 'stockOutAmount', caption: 'Amt ', dataType: 'number', width: 150 },
+                    ]
+                },
+            ];
+        }
 
 
         //debugger;
@@ -1442,7 +1472,7 @@
         ////potrait
         if (reportId == 45 || reportId == 24 || reportId == 27 || reportId == 64 || reportId == 66 || reportId == 63 || reportId == 76 || reportId == 87
             || reportId == 65 || reportId == 18 || reportId == 19 || reportId == 20 || reportId == 46 || reportId == 47 || reportId == 48 || reportId == 94 || reportId == 117
-            || reportId == 118 || reportId == 132 || reportId == 133 || reportId == 134 || reportId == 135 || reportId == 67 || reportId == 140 || reportId == 141) {
+            || reportId == 118 || reportId == 132 || reportId == 133 || reportId == 134 || reportId == 135 || reportId == 67 || reportId == 140 || reportId == 141 || reportId == 143) {
             empr_helper.DxGridBindingForReportsWithSetting_Aging('#ReportGridContainer', col, dataSrc, empr_helper.reportName);
         }
         else {
@@ -1457,7 +1487,7 @@
 
             if (reportId == 45 || reportId == 24 || reportId == 27 || reportId == 66 || reportId == 64 || reportId == 62 || reportId == 63 || reportId == 76 || reportId == 87 ||
                 reportId == 65 || reportId == 18 || reportId == 19 || reportId == 20 || reportId == 46 || reportId == 47 || reportId == 48 || reportId == 94 || reportId == 117
-                || reportId == 118 || reportId == 132 || reportId == 133 || reportId == 134 || reportId == 135 || reportId == 67 || reportId == 140 || reportId == 141) {
+                || reportId == 118 || reportId == 132 || reportId == 133 || reportId == 134 || reportId == 135 || reportId == 67 || reportId == 140 || reportId == 141 || reportId == 143) {
                 empr_helper.DxGridBindingForReportsWithSetting_Aging('#ReportGridContainer', col, dataSrc, empr_helper.reportName);
             }
             else {

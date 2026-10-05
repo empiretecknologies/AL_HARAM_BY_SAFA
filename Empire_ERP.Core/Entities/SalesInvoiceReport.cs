@@ -82,6 +82,8 @@
         public decimal? Stock { get; set; }
         public decimal? StockIn { get; set; }
         public decimal? StockOut { get; set; }
+        public decimal? StockInAmount { get; set; }
+        public decimal? StockOutAmount { get; set; }
         public decimal? MDisc_Amt { get; set; }
         public decimal? Disc { get; set; }
         public decimal? ReturnAmt { get; set; }

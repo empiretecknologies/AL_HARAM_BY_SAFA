@@ -935,7 +935,14 @@ namespace Empire_ERP.Infrastructure.Repositories
                         {
                             var row = new CustomSalesInvoiceReport
                             {
-                                
+                                BName = reader["BRANCH_NAME"] == DBNull.Value ? "" : Convert.ToString(reader["BRANCH_NAME"]),
+                                ItemName = reader["ITEM_NAME"] == DBNull.Value ? "" : Convert.ToString(reader["ITEM_NAME"]),
+                                Size = reader["SIZE"] == DBNull.Value ? "" : Convert.ToString(reader["SIZE"]),
+                                Barcode = reader["BARCODE"] == DBNull.Value ? "" : Convert.ToString(reader["BARCODE"]),
+                                StockIn = reader["STOCK_IN"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["STOCK_IN"]),
+                                StockInAmount = reader["STOCK_IN_AMOUNT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["STOCK_IN_AMOUNT"]),
+                                StockOut = reader["STOCK_OUT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["STOCK_OUT"]),
+                                StockOutAmount = reader["STOCK_OUT_AMOUNT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["STOCK_OUT_AMOUNT"]),
                             };
                             jsonDataResult.Add(row);
                         }

@@ -119,6 +119,9 @@ namespace Empire_ERP.Controllers
                 { "Color", 75f },
                 { "Size", 75f },
                 { "Qty", 55f },
+                { "Qty ", 55f },
+                { "Amt", 55f },
+                { "Amt ", 55f },
                 { "Disc %", 70f },
                 { "Amount", 65f },
                 { "Net Amount", 65f },
@@ -320,7 +323,7 @@ namespace Empire_ERP.Controllers
 
         bool IsNumericColumn(string col)
         {
-            return new[] { "Amount", "Debit", "Credit", "Balance", "Total", "Qty","Due Year", "Net Amount", "Disc Amt", "Disc %", "Remaining", "Advance",
+            return new[] { "Amount", "Debit", "Credit", "Balance", "Total", "Qty", "Qty ", "Amt", "Amt ","Due Year", "Net Amount", "Disc Amt", "Disc %", "Remaining", "Advance",
                          "Tax Amt " ,"Bill Amount", "Recieved Amt ", "Tax" ,"Commission Value" , "Commission %","Discount","Quantity","Due Month","Due Days"}
                    .Any(x => col.ToLower().Contains(x.ToLower()));
         }
@@ -372,9 +375,9 @@ namespace Empire_ERP.Controllers
             decimal balance = debitTotal - creditTotal;
 
             HashSet<string> totalColumns = IslastDate
-                ? new HashSet<string> { "Debit", "Credit", "Amount", "Due Amount", "NetAmount", "Qty", "Disc Amt", "Disc %" , "Remaining", "Advance", "Tax Amt" ,
+                ? new HashSet<string> { "Debit", "Credit", "Amount", "Due Amount", "NetAmount", "Qty", "Qty ", "Amt", "Amt ", "Disc Amt", "Disc %" , "Remaining", "Advance", "Tax Amt" ,
                     "Bill Amount", "Recieved Amt ", "Tax", "Commission Value", "Commission %", "Discount" }
-                : new HashSet<string> { "Debit", "Credit", "Amount", "Due Amount", "Description", "Net Amount", "Qty", "Disc Amt", "Disc %" , "Remaining",
+                : new HashSet<string> { "Debit", "Credit", "Amount", "Due Amount", "Description", "Net Amount", "Qty", "Qty ", "Amt", "Amt ", "Disc Amt", "Disc %" , "Remaining",
                     "Advance","Tax %", "Tax Amt", "Bill Amount", "Recieved Amt","Commission Value", "Commission %","Discount","Quantity" };
 
             BaseFont bf = BaseFont.CreateFont(
@@ -478,6 +481,9 @@ namespace Empire_ERP.Controllers
                 { "Color", 75f },
                 { "Size", 75f },
                 { "Qty", 55f },
+                { "Qty ", 55f },
+                { "Amt", 55f },
+                { "Amt ", 55f },
                 { "Disc %", 70f },
                 { "Net Amount", 65f },
             };
@@ -625,7 +631,7 @@ namespace Empire_ERP.Controllers
 
                                 PdfPCell headerCell = new PdfPCell(new Phrase(formatted, headerFont));
 
-                                string[] rightAlignColumns = { "Debit", "Credit", "Amount", "Net Amount", "Balance", "Qty" ,"Due Amount" ,"Due Year" , "Due Month" ,"Due Days"};
+                                string[] rightAlignColumns = { "Debit", "Credit", "Amount", "Net Amount", "Balance", "Qty" , "Qty " , "Amt", "Amt ", "Due Amount" ,"Due Year" , "Due Month" ,"Due Days"};
                                 if (rightAlignColumns.Contains(formatted))
                                     headerCell.HorizontalAlignment = Element.ALIGN_RIGHT;
                                 else

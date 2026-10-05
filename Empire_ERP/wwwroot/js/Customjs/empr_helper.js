@@ -7523,6 +7523,26 @@
                         }
                     },
                     {
+                        column: "stockInAmount",
+                        summaryType: "sum",
+                        displayFormat: "{0}",
+                        showInGroupFooter: true,
+                        valueFormat: '#,##0',
+                        customizeText: function (e) {
+                            return e.value === 0 ? "" : e.value.toLocaleString('en-US');
+                        }
+                    },
+                    {
+                        column: "stockOutAmount",
+                        summaryType: "sum",
+                        displayFormat: "{0}",
+                        showInGroupFooter: true,
+                        valueFormat: '#,##0',
+                        customizeText: function (e) {
+                            return e.value === 0 ? "" : e.value.toLocaleString('en-US');
+                        }
+                    },
+                    {
                         column: "credit",
                         summaryType: "sum",
                         displayFormat: "{0}",
@@ -7941,6 +7961,24 @@
                     },
                     {
                         column: "stockOut",
+                        summaryType: "sum",
+                        displayFormat: "{0}",
+                        valueFormat: '#,##0',
+                        customizeText: function (e) {
+                            return e.value === 0 ? "" : e.value.toLocaleString('en-US');
+                        }
+                    },
+                    {
+                        column: "stockInAmount",
+                        summaryType: "sum",
+                        displayFormat: "{0}",
+                        valueFormat: '#,##0',
+                        customizeText: function (e) {
+                            return e.value === 0 ? "" : e.value.toLocaleString('en-US');
+                        }
+                    },
+                    {
+                        column: "stockOutAmount",
                         summaryType: "sum",
                         displayFormat: "{0}",
                         valueFormat: '#,##0',
