@@ -934,7 +934,7 @@
                 //    cssClass: 'centered-column'
                 //},
                 {
-                    dataField: 'voucherNo', caption: 'Transaction #', alignment: 'center',
+                    dataField: 'voucherNo', caption: 'Transaction #', cssClass: 'centered-column',
                     cellTemplate: function (container, options) {
                         $('<a>')
                             .addClass('dx-link')
@@ -945,9 +945,9 @@
                     },
                     width: 150,
                 },
-                { dataField: 'size', caption: 'Size', cssClass: 'centered-column', width: 90 },
-                { dataField: 'color', caption: 'Color', cssClass: 'centered-column', width: 90 },
-                { dataField: 'qty', caption: 'Qty', alignment: 'center', width: 80, dataType: 'number' },
+                { dataField: 'size', caption: 'Size', cssClass: 'centered-column', width: 120 },
+                { dataField: 'color', caption: 'Color', cssClass: 'centered-column', width: 120 },
+                { dataField: 'qty', caption: 'Qty', cssClass: 'centered-column', width: 120, dataType: 'number' },
                 {
                     caption: "WHOLESALE",
                     alignment: "center",
@@ -955,8 +955,19 @@
                         container.addClass("merged-header").html("<strong>WHOLESALE</strong>");
                     },
                     columns: [
-                        { dataField: 'wRate', caption: 'Rate', dataType: 'number', width: 100 },
-                        { dataField: 'wAmt', caption: 'Amount', dataType: 'number', width: 100 },
+                        { dataField: 'wRate', caption: 'Rate', dataType: 'number', width: 150 },
+                        { dataField: 'wAmt', caption: 'Amount', dataType: 'number', width: 150 },
+                    ]
+                },
+                {
+                    caption: "SALE",
+                    alignment: "center",
+                    headerCellTemplate(container) {
+                        container.addClass("merged-header").html("<strong>SALE</strong>");
+                    },
+                    columns: [
+                        { dataField: 'sRate', caption: 'Rate', dataType: 'number', width: 150 },
+                        { dataField: 'sAmt', caption: 'Amount', dataType: 'number', width: 150 },
                     ]
                 },
                 {
@@ -966,8 +977,8 @@
                         container.addClass("merged-header").html("<strong>RETAIL</strong>");
                     },
                     columns: [
-                        { dataField: 'rate', caption: 'Rate', dataType: 'number', width: 100 },
-                        { dataField: 'amt', caption: 'Amount', dataType: 'number', width: 100, },
+                        { dataField: 'rate', caption: 'Rate', dataType: 'number', width: 150 },
+                        { dataField: 'amt', caption: 'Amount', dataType: 'number', width: 150, },
                     ]
                 },
             ];

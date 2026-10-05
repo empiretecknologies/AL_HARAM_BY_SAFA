@@ -106,6 +106,8 @@
         public int? PbRate { get; set; }
         public int? PAmt { get; set; }
         public int? WRate { get; set; }
+        public int? SRate { get; set; }
+        public int? SAmt { get; set; }
         public decimal? WAmt { get; set; }
         public string? BTransfer { get; set; }
         public string? BName { get; set; }

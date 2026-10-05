@@ -68,6 +68,8 @@
               <xs:element name="SubCategory" msprop:Generator_ColumnPropNameInTable="SubCategoryColumn" msprop:Generator_ColumnPropNameInRow="SubCategory" msprop:Generator_UserColumnName="SubCategory" msprop:Generator_ColumnVarNameInTable="columnSubCategory" type="xs:string" minOccurs="0" />
               <xs:element name="Rate" msprop:Generator_ColumnPropNameInTable="RateColumn" msprop:Generator_ColumnPropNameInRow="Rate" msprop:Generator_UserColumnName="Rate" msprop:Generator_ColumnVarNameInTable="columnRate" type="xs:decimal" minOccurs="0" />
               <xs:element name="Amount" msprop:Generator_ColumnPropNameInTable="AmountColumn" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_UserColumnName="Amount" msprop:Generator_ColumnVarNameInTable="columnAmount" type="xs:decimal" minOccurs="0" />
+              <xs:element name="wRate" msprop:Generator_UserColumnName="wRate" msprop:Generator_ColumnPropNameInTable="wRateColumn" msprop:Generator_ColumnPropNameInRow="wRate" msprop:Generator_ColumnVarNameInTable="columnwRate" type="xs:decimal" minOccurs="0" />
+              <xs:element name="wAmount" msprop:Generator_ColumnPropNameInRow="wAmount" msprop:Generator_ColumnPropNameInTable="wAmountColumn" msprop:Generator_ColumnVarNameInTable="columnwAmount" msprop:Generator_UserColumnName="wAmount" type="xs:decimal" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -217,8 +219,8 @@
               <xs:element name="Remarks" msprop:Generator_ColumnPropNameInTable="RemarksColumn" msprop:Generator_ColumnPropNameInRow="Remarks" msprop:Generator_UserColumnName="Remarks" msprop:Generator_ColumnVarNameInTable="columnRemarks" type="xs:string" minOccurs="0" />
               <xs:element name="DeliveryDate" msprop:Generator_ColumnPropNameInTable="DeliveryDateColumn" msprop:Generator_ColumnPropNameInRow="DeliveryDate" msprop:Generator_UserColumnName="DeliveryDate" msprop:Generator_ColumnVarNameInTable="columnDeliveryDate" type="xs:string" minOccurs="0" />
               <xs:element name="Grade" msprop:Generator_ColumnPropNameInTable="GradeColumn" msprop:Generator_ColumnPropNameInRow="Grade" msprop:Generator_UserColumnName="Grade" msprop:Generator_ColumnVarNameInTable="columnGrade" type="xs:string" minOccurs="0" />
-              <xs:element name="Adv" msprop:Generator_UserColumnName="Adv" msprop:Generator_ColumnPropNameInTable="AdvColumn" msprop:Generator_ColumnPropNameInRow="Adv" msprop:Generator_ColumnVarNameInTable="columnAdv" type="xs:decimal" minOccurs="0" />
-              <xs:element name="AdvAmt" msprop:Generator_UserColumnName="AdvAmt" msprop:Generator_ColumnPropNameInTable="AdvAmtColumn" msprop:Generator_ColumnPropNameInRow="AdvAmt" msprop:Generator_ColumnVarNameInTable="columnAdvAmt" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Adv" msprop:Generator_ColumnPropNameInTable="AdvColumn" msprop:Generator_ColumnPropNameInRow="Adv" msprop:Generator_UserColumnName="Adv" msprop:Generator_ColumnVarNameInTable="columnAdv" type="xs:decimal" minOccurs="0" />
+              <xs:element name="AdvAmt" msprop:Generator_ColumnPropNameInTable="AdvAmtColumn" msprop:Generator_ColumnPropNameInRow="AdvAmt" msprop:Generator_UserColumnName="AdvAmt" msprop:Generator_ColumnVarNameInTable="columnAdvAmt" type="xs:decimal" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>

@@ -924,6 +924,22 @@ namespace Empire_ERP.Infrastructure.Repositories
                             jsonDataResult.Add(row);
                         }
                     }
+                    else if (report.ReportID == 143)
+                    {
+                        string query = $"EXEC STKPROC '{report.ReportID}','{report.FromDate.Value.ToString("yyyy-MM-dd")}','{report.ToDate.Value.ToString("yyyy-MM-dd")}','{report.Branch}','{common.Period}','{report.Item}','{report.Group}','{report.Category}','{report.SubCategory}','{report.Barcode}','{report.Size}','{report.Color}','{b_i}','{report.Lot}','{report.PartyCode}','{report.ActCode}','{report.Branch}'";
+
+                        SqlCommand command = new SqlCommand(query, connection);
+                        connection.Open();
+                        SqlDataReader reader = command.ExecuteReader();
+                        while (reader.Read())
+                        {
+                            var row = new CustomSalesInvoiceReport
+                            {
+                                
+                            };
+                            jsonDataResult.Add(row);
+                        }
+                    }
                     else
                     {
                         string query = $"EXEC STKPROC '{report.ReportID}','{report.FromDate.Value.ToString("yyyy-MM-dd")}','{report.ToDate.Value.ToString("yyyy-MM-dd")}','{common.Branch}','{common.Period}','{report.Item}','{report.Group}','{report.Category}','{report.SubCategory}','{report.Barcode}','{report.Size}','{report.Color}','{b_i}','{report.Lot}','{report.PartyCode}','{report.ActCode}','{report.Branch}'";
@@ -1227,6 +1243,8 @@ namespace Empire_ERP.Infrastructure.Repositories
                                     Amt = reader["AMT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["AMT"]),
                                     WRate = reader["WRATE"] == DBNull.Value ? 0 : Convert.ToInt32(reader["WRATE"]),
                                     WAmt = reader["WAMT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["WAMT"]),
+                                    SRate = reader["SRATE"] == DBNull.Value ? 0 : Convert.ToInt32(reader["SRATE"]),
+                                    SAmt = reader["SAMT"] == DBNull.Value ? 0 : Convert.ToInt32(reader["SAMT"]),
                                     BTransfer = reader["BTRANSFER"] == DBNull.Value ? "" : Convert.ToString(reader["BTRANSFER"]),
                                     Color = reader["COLOR"] == DBNull.Value ? "" : Convert.ToString(reader["COLOR"]),
                                     LINK = "/" + Convert.ToString(reader["MENU_PAGE"]) + "?MOID=" + Convert.ToString(reader["MENU_PARENT_CODE"]) + "&Code=" + Convert.ToString(reader["MENU_ID"]),

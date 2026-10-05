@@ -47,6 +47,7 @@
 		<!-- Custom styles for this template -->
 		<link href="~/css/style.css" rel="stylesheet" asp-append-version="true">
 		<link href="~/css/posstyle.css" rel="stylesheet" asp-append-version="true">
+		<link href="~/css/responsive.css" rel="stylesheet" asp-append-version="true">
 		@*<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">*@
 		<link href="~/lib/toast-notification/build/toastr.css" rel="stylesheet" />
 		<link rel="stylesheet" href="~/css/DatePicker.css" />
@@ -745,8 +746,8 @@
 		<div class="rightsidecontent">
 			<div class="contain_wrap">
 				<div class="container-fluid">
-					<div class="row">
-						<div class="col-lg-4 breadcrumb-box  d-flex align-items-center position-relative">
+					<div class="row erp-page-meta">
+						<div class="col-lg-4 col-12 breadcrumb-box  d-flex align-items-center position-relative">
 
 							@Html.Raw(ViewBag.BreadCrumbHTML)
 						</div>
@@ -773,7 +774,7 @@
 								<button id="BtnApply" class="btn btn-sm btn-primary w-40">Apply</button>
 							</div>
 						</div>
-						<div class="col-lg-8" style="text-align: right;">
+						<div class="col-lg-8 col-12" style="text-align: right;">
 							<div class="branch-slider" style="display: inline-block;">
 								<div class="slide-track slide-track-custom">
 									<span class="branch-name branch-name-custom">
@@ -1240,6 +1241,7 @@
 		<script src="~/js/dx.all.js" asp-append-version="true"></script>
 		@* <script src="https://cdn3.devexpress.com/jslib/23.2.4/js/dx.all.js" asp-append-version="true"></script> *@
 
+		<script src="~/js/responsive.js" asp-append-version="true"></script>
 		<script src="~/dx/ajaxhelper.js"></script>
 		<script src="~/dx/ati_dxHelper.js"></script>
 		<script src="~/js/customjs/empr_helper.js"></script>

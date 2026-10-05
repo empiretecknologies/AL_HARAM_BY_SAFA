@@ -2587,6 +2587,10 @@ var empr_PurchaseBill = {
             { dataField: 'remarks', caption: 'Description', },
             { dataField: 'amt', caption: 'Amount', },
             { dataField: 'astatus', caption: 'Status', },
+            { dataField: 'adD_USER_ID', caption: 'Created By', },
+            { dataField: 'adD_DATE', caption: 'Created Date', },
+            { dataField: 'ediT_USER_ID', caption: 'Updated By', },
+            { dataField: 'ediT_DATE', caption: 'Updated Date', },
             ];
         }
         else {
@@ -2614,6 +2618,10 @@ var empr_PurchaseBill = {
             { dataField: 'ref', caption: 'Reference No', },
             { dataField: 'remarks', caption: 'Remarks', },
             { dataField: 'astatus', caption: 'Status', },
+            { dataField: 'adD_USER_ID', caption: 'Created By', },
+            { dataField: 'adD_DATE', caption: 'Created Date', },
+            { dataField: 'ediT_USER_ID', caption: 'Updated By', },
+            { dataField: 'ediT_DATE', caption: 'Updated Date', },
             ]
         }
         //empr_helper.dxGridbindingLazyLoading('#gridContainer', col, "/PurchaseBill/GetPurchaseBill", "id", "PartyOpening");

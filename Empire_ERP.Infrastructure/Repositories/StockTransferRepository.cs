@@ -1226,11 +1226,11 @@ namespace Empire_ERP.Infrastructure.Repositories
                         reader.Close();
                     }
                 }
-                else if (menuDetails.MD_ID == 53)
+                else if (menuDetails.MD_ID == 53 || menuDetails.MD_ID == 68)
                 {
                     using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                     {
-                        string query = $"SELECT D.QTY, D.QTY2, D.BAL_QTY, B.BARCODE, IM.ITEM_NAME, IM.REMARKS, C.GROUP_NAME AS COLOR, B.SRATE AS RATE, " +
+                        string query = $"SELECT D.QTY, D.QTY2, D.BAL_QTY, B.BARCODE, IM.ITEM_NAME, IM.REMARKS, C.GROUP_NAME AS COLOR, B.SRATE AS RATE, B.WSALE AS W_RATE, " +
                                        $"S.GROUP_NAME AS SIZE, IMG.GROUP_NAME AS 'GROUP', IMC.GROUP_NAME AS CATEGORY, " +
                                        $"IMSC.GROUP_NAME AS SUBCATEGORY FROM {tableDetail} D " +
                                        $"LEFT JOIN TBL_BARCODE B WITH (NOLOCK) ON B.CODE = D.ITEM_CODE " +
@@ -1260,7 +1260,9 @@ namespace Empire_ERP.Infrastructure.Repositories
                             dataRow["Category"] = Convert.ToString(reader["CATEGORY"]);
                             dataRow["SubCategory"] = Convert.ToString(reader["SUBCATEGORY"]);
                             dataRow["Rate"] = reader["RATE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["RATE"]);
+                            dataRow["wRate"] = reader["W_RATE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["W_RATE"]);
                             dataRow["Amount"] = (reader["BAL_QTY"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["BAL_QTY"])) * (reader["RATE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["RATE"]));
+                            dataRow["wAmount"] = (reader["BAL_QTY"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["BAL_QTY"])) * (reader["W_RATE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["W_RATE"]));
                             dataTable.Rows.Add(dataRow);
                         }
                         reader.Close();

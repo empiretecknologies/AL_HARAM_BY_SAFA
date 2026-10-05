@@ -1848,6 +1848,10 @@ namespace Empire_ERP.Reports.Datasets {
             
             private global::System.Data.DataColumn columnAmount;
             
+            private global::System.Data.DataColumn columnwRate;
+            
+            private global::System.Data.DataColumn columnwAmount;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public StockTransferPrintReportDataTable() {
@@ -1987,6 +1991,22 @@ namespace Empire_ERP.Reports.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn wRateColumn {
+                get {
+                    return this.columnwRate;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn wAmountColumn {
+                get {
+                    return this.columnwAmount;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -2022,7 +2042,7 @@ namespace Empire_ERP.Reports.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public StockTransferPrintReportRow AddStockTransferPrintReportRow(string Barcode, string DesignNo, string Remarks, string Size, string Color, decimal Qty1, decimal Qty2, decimal BalQty, string Group, string Category, string SubCategory, decimal Rate, decimal Amount) {
+            public StockTransferPrintReportRow AddStockTransferPrintReportRow(string Barcode, string DesignNo, string Remarks, string Size, string Color, decimal Qty1, decimal Qty2, decimal BalQty, string Group, string Category, string SubCategory, decimal Rate, decimal Amount, decimal wRate, decimal wAmount) {
                 StockTransferPrintReportRow rowStockTransferPrintReportRow = ((StockTransferPrintReportRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Barcode,
@@ -2037,7 +2057,9 @@ namespace Empire_ERP.Reports.Datasets {
                         Category,
                         SubCategory,
                         Rate,
-                        Amount};
+                        Amount,
+                        wRate,
+                        wAmount};
                 rowStockTransferPrintReportRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowStockTransferPrintReportRow);
                 return rowStockTransferPrintReportRow;
@@ -2073,6 +2095,8 @@ namespace Empire_ERP.Reports.Datasets {
                 this.columnSubCategory = base.Columns["SubCategory"];
                 this.columnRate = base.Columns["Rate"];
                 this.columnAmount = base.Columns["Amount"];
+                this.columnwRate = base.Columns["wRate"];
+                this.columnwAmount = base.Columns["wAmount"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2104,6 +2128,10 @@ namespace Empire_ERP.Reports.Datasets {
                 base.Columns.Add(this.columnRate);
                 this.columnAmount = new global::System.Data.DataColumn("Amount", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnAmount);
+                this.columnwRate = new global::System.Data.DataColumn("wRate", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnwRate);
+                this.columnwAmount = new global::System.Data.DataColumn("wAmount", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnwAmount);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -10087,6 +10115,38 @@ namespace Empire_ERP.Reports.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public decimal wRate {
+                get {
+                    try {
+                        return ((decimal)(this[this.tableStockTransferPrintReport.wRateColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'wRate\' in table \'StockTransferPrintReport\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableStockTransferPrintReport.wRateColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public decimal wAmount {
+                get {
+                    try {
+                        return ((decimal)(this[this.tableStockTransferPrintReport.wAmountColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'wAmount\' in table \'StockTransferPrintReport\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableStockTransferPrintReport.wAmountColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool IsBarcodeNull() {
                 return this.IsNull(this.tableStockTransferPrintReport.BarcodeColumn);
             }
@@ -10239,6 +10299,30 @@ namespace Empire_ERP.Reports.Datasets {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetAmountNull() {
                 this[this.tableStockTransferPrintReport.AmountColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IswRateNull() {
+                return this.IsNull(this.tableStockTransferPrintReport.wRateColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetwRateNull() {
+                this[this.tableStockTransferPrintReport.wRateColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IswAmountNull() {
+                return this.IsNull(this.tableStockTransferPrintReport.wAmountColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetwAmountNull() {
+                this[this.tableStockTransferPrintReport.wAmountColumn] = global::System.Convert.DBNull;
             }
         }
         

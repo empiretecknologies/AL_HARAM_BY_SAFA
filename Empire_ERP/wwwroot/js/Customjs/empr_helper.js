@@ -8094,6 +8094,15 @@
                         }
                     },
                     {
+                        column: "sAmt",
+                        summaryType: "sum",
+                        displayFormat: "{0}",
+                        valueFormat: '#,##0',
+                        customizeText: function (e) {
+                            return e.value === 0 ? "" : e.value.toLocaleString('en-US');
+                        }
+                    },
+                    {
                         column: "mDisc_Amt",
                         summaryType: "sum",
                         displayFormat: "{0}"
