@@ -354,7 +354,7 @@
             if (data.msgType == 1) {
                 empr_PartyReports.InitReportGrid(data.data, dataModel.REPORTID);
                 console.log(dataModel.REPORTID)
-                if (dataModel.REPORTID == 10) {
+                if (dataModel.REPORTID == 10 || dataModel.REPORTID == 144) {
                   
                     //$('.tradeTab').show();
 
@@ -926,7 +926,7 @@
                 },
             ];
         }
-        if (reportId === 10 || reportId === 11) {
+        if (reportId === 10 || reportId === 11 || reportId === 144) {
             empr_helper.DxGridBindingForReportsWithSetting_Aging('#ReportGridContainer', col, dataSrc, empr_helper.reportName);
         }
         else {
@@ -935,7 +935,7 @@
         
 
         setTimeout(function () {
-            if (reportId === 99 ||reportId === 10 || reportId === 11 || reportId === 98 || reportId === 97 || reportId === 98 || reportId === 102 || reportId === 52 || reportId === 51)
+            if (reportId === 99 ||reportId === 10 || reportId === 11 || reportId === 98 || reportId === 97 || reportId === 98 || reportId === 102 || reportId === 52 || reportId === 51 || reportId === 144)
 
             {
                 empr_helper.DxGridBindingForReportsWithSetting_Aging('#ReportGridContainer', col, dataSrc, empr_helper.reportName);

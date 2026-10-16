@@ -497,7 +497,8 @@ namespace Empire_ERP.Controllers
             }
 
             bool isPartyLedgerAcNameBreak =
-                string.Equals(reportName, "Party Ledger", StringComparison.OrdinalIgnoreCase)
+                (string.Equals(reportName, "Party Ledger", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(reportName, "Party Ledger \u2013 Active Balances Only", StringComparison.OrdinalIgnoreCase))
                 && groupColumns.Count > 0
                 && string.Equals(groupColumns[0], "A/c Name", StringComparison.OrdinalIgnoreCase);
 

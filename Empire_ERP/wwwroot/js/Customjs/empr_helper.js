@@ -9959,7 +9959,7 @@
                     const grid1 = $("#ReportGridContainer").dxDataGrid("instance");
                     if (grid1) grids.push({ instance: grid1, title: empr_helper.reportName });
 
-                    const isPartyLedger = empr_helper.reportName === 'Party Ledger';
+                    const isPartyLedger = empr_helper.reportName === 'Party Ledger' || empr_helper.reportName === 'Party Ledger \u2013 Active Balances Only';
                     var waging = $('#WAGING').prop('checked'); 
                     if (isPartyLedger && waging ) {
                         //const grid2 = $("#AgingReportGridContainer").dxDataGrid("instance");
