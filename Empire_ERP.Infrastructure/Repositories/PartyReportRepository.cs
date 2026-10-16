@@ -79,7 +79,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                 var voucherMap = new Dictionary<string, CustomPartyReport>();
                 using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                 {
-                    string query = $"EXEC PPROC '{report.ReportID}','{report.FromDate.Value.ToString("yyyy-MM-dd")}','{report.ToDate.Value.ToString("yyyy-MM-dd")}','{report.ControlCode}','{report.PartyCode}','{common.Branch}','{common.Period}','{report.RegionCode}','{report.Nature}'";
+                    string query = $"EXEC PPROC '{report.ReportID}','{report.FromDate.Value.ToString("yyyy-MM-dd")}','{report.ToDate.Value.ToString("yyyy-MM-dd")}','{report.ControlCode}','{report.PartyCode}','{common.Branch}','{common.Period}','{report.RegionCode}','{report.Nature}','{report.ZERO}'";
                     string passCheck = "SELECT COUNT(*) FROM TBL_CHART WHERE ACT_CODE = '" + report.ControlCode + "' AND (PASS = '" + CommonService.EncryptString(report.Pass == null ? "" : report.Pass) + "' OR PASS is NULL OR PASS = '') AND DLT = 'T'";
                     SqlCommand command = new SqlCommand(passCheck, connection);
                     connection.Open();
@@ -117,6 +117,28 @@ namespace Empire_ERP.Infrastructure.Repositories
                         }
                     }
                     else if (report.ReportID is 10 or 38 or 70)
+                    {
+                        while (reader.Read())
+                        {
+                            var row = new CustomPartyReport
+                            {
+                                TRAN_ID = Convert.ToInt32(reader["TRAN_ID"]),
+                                VoucherDate = reader["VOUCHER_DATE"] == DBNull.Value ? "" : Convert.ToDateTime(reader["VOUCHER_DATE"]).ToString("yyyy-MM-dd"),
+                                VoucherNo = Convert.ToString(reader["VOUCHER_NO"]),
+                                AccountCode = reader["PARTY_CODE"] == DBNull.Value ? 0 : Convert.ToInt32(reader["PARTY_CODE"]),
+                                AccountName = Convert.ToString(reader["PARTY_NAME"]),
+                                PartyName = "",
+                                AccountDescription = Convert.ToString(reader["ACT_DESC"]),
+                                Debit = reader["DEBIT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["DEBIT"]),
+                                LINK = "/" + Convert.ToString(reader["MENU_PAGE"]) + "?MOID=" + Convert.ToString(reader["MENU_PARENT_CODE"]) + "&Code=" + Convert.ToString(reader["MENU_ID"]),
+                                Credit = reader["CREDIT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["CREDIT"]),
+                                ChqNo = Convert.ToString(reader["CHQ_NO"]),
+                                ChqDate = reader["CHQ_DATE"] == DBNull.Value ? "" : Convert.ToDateTime(reader["CHQ_DATE"]).ToString("yyyy-MM-dd"),
+                            };
+                            jsonDataResult.Add(row);
+                        }
+                    }
+                    else if (report.ReportID is 144)
                     {
                         while (reader.Read())
                         {

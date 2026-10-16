@@ -300,6 +300,7 @@
         }
 
         var FROM_DATE = $("#FROM_DATE").val();
+        var ZERO = $('#ZERO').prop('checked') ? 1 : 0;
         var PASS = $("#PASS").val();
         var HIDDEN_FROM_DATE = $("#HIDDEN_FROM_DATE").val();
         var TO_DATE = $("#TO_DATE").val();
@@ -316,6 +317,7 @@
             HIDDENFROMDATE: HIDDEN_FROM_DATE,
             HIDDENTODATE: HIDDEN_TO_DATE,
             REPORTID: REPORT_ID,
+            ZERO: ZERO,
             CONTROLCODE: CONTROL_CODE,
             REGIONCODE: REGION_CODE,
             PARTYCODE: PARTY_CODE,
@@ -487,6 +489,74 @@
         empr_helper.lastDate = '';
         console.log(dataSrc)
         if (reportId == 10 || reportId == 38 || reportId == 70) {
+            let totalDebit = 0;
+            let totalCredit = 0;
+            dataSrc.forEach(item => {
+                totalDebit += item.debit || 0;
+                totalCredit += item.credit || 0;
+            });
+            empr_helper.balanceAmount = totalDebit - totalCredit;
+            col = [
+                { dataField: 'voucherDate', caption: 'Date', dataType: 'date', format: 'dd/MM/yyyy', width: 120 },
+                //{ dataField: 'voucherNo', caption: 'Transaction #', width: 200 },
+                {
+                    dataField: 'voucherNo', caption: 'Transaction #', width: 200,
+                    visible: !isShortReport,
+                    cellTemplate: function (container, options) {
+                        $('<a>')
+                            .addClass('dx-link')
+                            .text(options.value)
+                            .attr('href', '#')
+                            .attr('onclick', 'empr_PartyReports.openVoucherPage(' + JSON.stringify(options.data.link) + ', ' + JSON.stringify(options.data.traN_ID) + ')')
+                            .appendTo(container);
+                    }
+                },
+                { dataField: 'chqNo', caption: 'Chq No', width: 100 },
+                { dataField: 'chqDate', caption: 'Chq Date', dataType: 'date', format: 'dd/MM/yyyy', width: 100 },
+                {
+                    dataField: 'accountName',
+                    caption: 'A/c Name',
+                    groupIndex: 0,
+                },
+                {
+                    dataField: 'accountDescription',
+                    caption: 'Description',
+                    visible: !isShortReport,
+                    cellTemplate: function (container, options) {
+                        $('<div>')
+                            .text(options.value)
+                            .css({
+                                'white-space': 'normal',
+                                'word-wrap': 'break-word',
+                                'overflow-wrap': 'break-word'
+                            })
+                            .appendTo(container);
+                    }
+                },
+                { dataField: 'debit', caption: 'Debit', dataType: 'number', width: 120 },
+                { dataField: 'credit', caption: 'Credit', dataType: 'number', width: 120 },
+                {
+                    dataField: 'balance',
+                    caption: 'Balance',
+                    dataType: 'number',
+                    width: 120,
+                    calculateCellValue: function (data) {
+                        return data.balance < 0 ? `(${new Intl.NumberFormat().format(Math.abs(data.balance))})` : new Intl.NumberFormat().format(data.balance);
+                    },
+                    cellTemplate: function (container, options) {
+                        const isNegative = options.data.balance < 0;
+                        $('<div>')
+                            .text(options.value)
+                            .css({
+                                color: isNegative ? 'red' : 'black',
+                                'text-align': 'right'
+                            })
+                            .appendTo(container);
+                    },
+                },
+            ];
+        }
+        else if (reportId == 144) {
             let totalDebit = 0;
             let totalCredit = 0;
             dataSrc.forEach(item => {

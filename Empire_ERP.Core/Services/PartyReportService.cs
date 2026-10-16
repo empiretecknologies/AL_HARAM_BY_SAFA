@@ -22,7 +22,7 @@ namespace Empire_ERP.Core.Services
             MyHttpResponseMessage response = new MyHttpResponseMessage();
             try
             {
-                var validReportIds = new HashSet<int?> { 10, 11, 38, 39, 51, 52, 58, 70, 97, 98, 99 , 102};
+                var validReportIds = new HashSet<int?> { 10, 11, 38, 39, 51, 52, 58, 70, 97, 98, 99 , 102, 144};
 
                 if (validReportIds.Contains(report.ReportID))
                 {

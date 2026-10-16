@@ -10,6 +10,7 @@
         public string? RegionCode { get; set; }
         public int? PartyCode { get; set; }
         public int? Nature { get; set; }
+        public int? ZERO { get; set; }
     }
 
     public class CustomPartyReport
