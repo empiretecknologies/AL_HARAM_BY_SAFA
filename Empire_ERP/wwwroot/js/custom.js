@@ -25,6 +25,28 @@ $(document).ready(function () {
     })
 })
 
+//home tab: load dashboard only when an authorized user opens the Dashboard tab (first click only)
+$(document).on('shown.bs.tab', '#dashboard-tab', function () {
+    var $content = $('#dashboardContent');
+    if ($content.data('loaded')) {
+        return;
+    }
+    $content.data('loaded', true);
+    $("#Loader").css('display', 'flex').show();
+    $content.load('/Dashboard/Index?duration=Month', function (response, status) {
+        if (status !== 'success') {
+            $content.data('loaded', false);
+            $("#Loader").hide();
+            return;
+        }
+        $.ajax({ url: '/js/customjs/empr_Dashboard.js', dataType: 'script', cache: true }).done(function () {
+            empr_Dashboard.init();
+        }).always(function () {
+            $("#Loader").hide();
+        });
+    });
+});
+
 
 "use strict";
 

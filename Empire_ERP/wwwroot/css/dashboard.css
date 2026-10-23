@@ -1,0 +1,696 @@
+/* Dashboard tab (static UI). All rules are scoped under .empr-dashboard */
+.empr-dashboard {
+    --dash-blue: #055a87;
+    --dash-navy: #04003b;
+    --dash-violet: #7f76ff;
+    --dash-light: #d2e1e9;
+    --dash-text: #1f2d3d;
+    --dash-muted: #6b7a88;
+    --dash-border: #e3eaf0;
+    font-family: 'Poppins', sans-serif;
+    color: var(--dash-text);
+    padding-bottom: 10px;
+}
+
+    .empr-dashboard a {
+        text-decoration: none;
+    }
+
+    /* Header */
+    .empr-dashboard .dash-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .empr-dashboard .dash-title h2 {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--dash-navy);
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .empr-dashboard .dash-title span {
+        font-size: 12px;
+        color: var(--dash-muted);
+    }
+
+    .empr-dashboard .dash-filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .empr-dashboard .dash-date,
+    .empr-dashboard .dash-duration,
+    .empr-dashboard .dash-meta {
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        height: 40px;
+        min-height: 40px;
+        background: #fff;
+        border: 1px solid var(--dash-border);
+        border-radius: 8px;
+        box-shadow: 0 1px 2px rgb(5 90 135 / 4%);
+    }
+
+    .empr-dashboard .dash-date {
+        gap: 10px;
+        padding: 0 14px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--dash-navy);
+        white-space: nowrap;
+    }
+
+        .empr-dashboard .dash-date i {
+            color: var(--dash-blue);
+            font-size: 14px;
+            line-height: 1;
+        }
+
+    .empr-dashboard .dash-duration {
+        width: 170px;
+        padding: 0;
+        overflow: hidden;
+    }
+
+        .empr-dashboard .dash-duration #dashDuration,
+        .empr-dashboard .dash-duration .dx-dropdowneditor,
+        .empr-dashboard .dash-duration .dx-dropdowneditor-input-wrapper,
+        .empr-dashboard .dash-duration .dx-texteditor {
+            width: 100%;
+            height: 40px !important;
+            min-height: 40px !important;
+        }
+
+        .empr-dashboard .dash-duration .dx-texteditor {
+            border: 0 !important;
+            background: transparent;
+            border-radius: 8px;
+            box-shadow: none !important;
+        }
+
+        .empr-dashboard .dash-duration .dx-texteditor.dx-state-focused,
+        .empr-dashboard .dash-duration .dx-texteditor.dx-state-hover {
+            border: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .empr-dashboard .dash-duration .dx-texteditor-container {
+            display: flex !important;
+            align-items: center !important;
+            height: 40px !important;
+        }
+
+        .empr-dashboard .dash-duration .dx-texteditor-input-container {
+            display: flex !important;
+            align-items: center !important;
+            height: 40px !important;
+            min-height: 40px !important;
+        }
+
+        .empr-dashboard .dash-duration .dx-texteditor-input {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 40px !important;
+            height: 40px !important;
+            margin: 0 !important;
+            padding: 0 12px !important;
+            font-size: 13px !important;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            color: var(--dash-navy) !important;
+            line-height: 40px !important;
+            vertical-align: middle;
+        }
+
+        .empr-dashboard .dash-duration .dx-texteditor-buttons-container {
+            display: flex !important;
+            align-items: center !important;
+            height: 40px;
+        }
+
+        .empr-dashboard .dash-duration .dx-dropdowneditor-button {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 34px;
+            height: 40px !important;
+        }
+
+        .empr-dashboard .dash-duration .dx-dropdowneditor-icon {
+            color: var(--dash-blue);
+            margin: 0 !important;
+        }
+
+        .empr-dashboard .dash-duration .dx-placeholder {
+            padding: 0 12px !important;
+            line-height: 40px !important;
+        }
+
+    .empr-dashboard .dash-meta {
+        gap: 12px;
+        padding: 0 12px 0 14px;
+    }
+
+    .empr-dashboard .dash-updated {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--dash-muted);
+        white-space: nowrap;
+        line-height: 1;
+    }
+
+        .empr-dashboard .dash-updated i {
+            color: var(--dash-blue);
+            font-size: 13px;
+        }
+
+    .empr-dashboard .dash-refresh {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        color: var(--dash-blue);
+        font-size: 14px;
+        background: rgb(5 90 135 / 8%);
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+
+        .empr-dashboard .dash-refresh:hover {
+            background: rgb(5 90 135 / 16%);
+            color: var(--dash-navy);
+        }
+
+    /* KPI cards */
+    .empr-dashboard .dash-kpis {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .empr-dashboard .dash-kpi {
+        background: #fff;
+        border: 1px solid var(--dash-border);
+        border-top: 3px solid var(--kpi-color, var(--dash-blue));
+        border-radius: 8px;
+        padding: 14px;
+        box-shadow: 0 5px 11px 0 rgb(51 51 51 / 8%);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        min-width: 0;
+        position: relative;
+    }
+
+    .empr-dashboard .dash-kpi-loader {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgb(255 255 255 / 72%);
+        border-radius: 8px;
+        z-index: 2;
+        color: var(--dash-blue);
+        font-size: 18px;
+    }
+
+    .empr-dashboard .kpi-blue {
+        --kpi-color: #055a87;
+        --kpi-tint: rgb(5 90 135 / 12%);
+    }
+
+    .empr-dashboard .kpi-teal {
+        --kpi-color: #1f8a8a;
+        --kpi-tint: rgb(31 138 138 / 12%);
+    }
+
+    .empr-dashboard .kpi-violet {
+        --kpi-color: #7f76ff;
+        --kpi-tint: rgb(127 118 255 / 14%);
+    }
+
+    .empr-dashboard .kpi-navy {
+        --kpi-color: #04003b;
+        --kpi-tint: rgb(4 0 59 / 10%);
+    }
+
+    .empr-dashboard .dash-kpi-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .empr-dashboard .dash-kpi-icon {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--kpi-tint);
+        color: var(--kpi-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+    }
+
+    .empr-dashboard .dash-kpi-text {
+        min-width: 0;
+    }
+
+        .empr-dashboard .dash-kpi-text h4 {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--dash-muted);
+            margin: 0;
+        }
+
+        .empr-dashboard .dash-kpi-text h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 2px 0 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .empr-dashboard .dash-kpi-value.dash-kpi-negative {
+            color: #c0392b;
+        }
+
+        .empr-dashboard .dash-kpi-text small {
+            font-size: 11px;
+            color: var(--dash-muted);
+        }
+
+    .empr-dashboard .dash-link {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--kpi-color, var(--dash-blue));
+        white-space: nowrap;
+    }
+
+        .empr-dashboard .dash-link i {
+            font-size: 10px;
+            margin-left: 3px;
+        }
+
+    /* Rows */
+    .empr-dashboard .dash-row {
+        display: grid;
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .empr-dashboard .dash-row-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .empr-dashboard .dash-row-last {
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    /* Cards */
+    .empr-dashboard .dash-card {
+        background: #fff;
+        border: 1px solid var(--dash-border);
+        border-radius: 8px;
+        box-shadow: 0 5px 11px 0 rgb(51 51 51 / 8%);
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        position: relative;
+    }
+
+    .empr-dashboard .dash-chart-loader {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgb(255 255 255 / 72%);
+        border-radius: 8px;
+        z-index: 2;
+        color: var(--dash-blue);
+        font-size: 18px;
+    }
+
+    .empr-dashboard .dash-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 12px 16px 0;
+    }
+
+        .empr-dashboard .dash-card-head h5 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            color: var(--dash-navy);
+        }
+
+            .empr-dashboard .dash-card-head h5 i {
+                color: var(--dash-blue);
+                margin-right: 6px;
+            }
+
+            .empr-dashboard .dash-card-head h5 small {
+                font-size: 11px;
+                font-weight: 500;
+                color: var(--dash-muted);
+            }
+
+    .empr-dashboard .dash-card-body {
+        padding: 10px 16px 14px;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .empr-dashboard .dash-chart {
+        width: 100%;
+        height: 240px;
+    }
+
+    /* Doughnut blocks */
+    .empr-dashboard .dash-donut-wrap {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .empr-dashboard .dash-donut {
+        position: relative;
+        flex: 0 0 170px;
+        width: 170px;
+        height: 170px;
+    }
+
+        .empr-dashboard .dash-donut.dash-donut-sm {
+            flex-basis: 130px;
+            width: 130px;
+            height: 130px;
+        }
+
+    .empr-dashboard .dash-chart-donut {
+        width: 100%;
+        height: 100%;
+    }
+
+    .empr-dashboard .dash-donut-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        text-align: center;
+    }
+
+        .empr-dashboard .dash-donut-center small {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--dash-navy);
+        }
+
+        .empr-dashboard .dash-donut-center span {
+            font-size: 10px;
+            color: var(--dash-muted);
+        }
+
+    .empr-dashboard .dash-donut-sm .dash-donut-center span {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--dash-navy);
+    }
+
+    .empr-dashboard .dash-legend {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .empr-dashboard .dash-legend-scroll {
+        max-height: 160px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+        .empr-dashboard .dash-legend li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            padding: 5px 0;
+        }
+
+            .empr-dashboard .dash-legend li i {
+                flex: 0 0 10px;
+                width: 10px;
+                height: 10px;
+                border-radius: 2px;
+            }
+
+            .empr-dashboard .dash-legend li span {
+                flex: 1;
+            }
+
+            .empr-dashboard .dash-legend li b {
+                font-weight: 600;
+            }
+
+    .empr-dashboard .dash-contracts {
+        margin-bottom: 12px;
+    }
+
+    .empr-dashboard .dash-tiles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .empr-dashboard .dash-tile {
+        border-radius: 8px;
+        padding: 10px 12px;
+        border: 1px solid transparent;
+    }
+
+        .empr-dashboard .dash-tile small {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .empr-dashboard .dash-tile b {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+    .empr-dashboard .dash-tile-profit {
+        background: rgb(5 90 135 / 8%);
+        border-color: rgb(5 90 135 / 25%);
+        color: var(--dash-blue);
+    }
+
+    .empr-dashboard .dash-tile-loss {
+        background: rgb(192 57 43 / 8%);
+        border-color: rgb(192 57 43 / 25%);
+        color: #c0392b;
+    }
+
+    /* Tables */
+    .empr-dashboard .dash-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .empr-dashboard .dash-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    .empr-dashboard .dash-table-wide {
+        min-width: 720px;
+    }
+
+    #dashBuyerReceivablesModal .dash-table-wrap,
+    #dashVendorPayablesModal .dash-table-wrap {
+        overflow-x: auto;
+    }
+
+    #dashBuyerReceivablesModal .dash-table-wide,
+    #dashVendorPayablesModal .dash-table-wide {
+        min-width: 720px;
+    }
+
+    .empr-dashboard .dash-cell-negative,
+    #dashBuyerReceivablesModal .dash-cell-negative,
+    #dashVendorPayablesModal .dash-cell-negative {
+        color: #c0392b;
+        font-weight: 600;
+    }
+
+        .empr-dashboard .dash-table th {
+            font-weight: 600;
+            color: var(--dash-muted);
+            background: rgb(5 90 135 / 6%);
+            text-align: left;
+            padding: 8px 10px;
+            white-space: nowrap;
+        }
+
+        .empr-dashboard .dash-table td {
+            padding: 9px 10px;
+            border-bottom: 1px solid var(--dash-border);
+            white-space: nowrap;
+        }
+
+        .empr-dashboard .dash-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+    .empr-dashboard .dash-badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 12px;
+    }
+
+    .empr-dashboard .dash-badge-red {
+        background: rgb(192 57 43 / 12%);
+        color: #c0392b;
+    }
+
+    .empr-dashboard .dash-badge-amber {
+        background: rgb(230 150 20 / 15%);
+        color: #b87400;
+    }
+
+    .empr-dashboard .dash-badge-green {
+        background: rgb(0 128 0 / 12%);
+        color: green;
+    }
+
+    .empr-dashboard .dash-badge-blue {
+        background: rgb(5 90 135 / 12%);
+        color: var(--dash-blue);
+    }
+
+    /* Quick access */
+    .empr-dashboard .dash-quick {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+        .empr-dashboard .dash-quick li + li {
+            margin-top: 6px;
+        }
+
+        .empr-dashboard .dash-quick a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--dash-navy);
+            border: 1px solid var(--dash-border);
+            border-radius: 6px;
+            padding: 8px 12px;
+        }
+
+            .empr-dashboard .dash-quick a:hover {
+                background: rgb(5 90 135 / 8%);
+                border-color: var(--dash-blue);
+            }
+
+            .empr-dashboard .dash-quick a span i {
+                color: var(--dash-blue);
+                width: 18px;
+            }
+
+            .empr-dashboard .dash-quick a > i {
+                font-size: 10px;
+                color: var(--dash-muted);
+            }
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .empr-dashboard .dash-kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .empr-dashboard .dash-row-last {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+        .empr-dashboard .dash-row-last .dash-card:first-child {
+            grid-column: 1 / -1;
+        }
+}
+
+@media (max-width: 1100px) {
+    .empr-dashboard .dash-row-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .empr-dashboard .dash-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .empr-dashboard .dash-row-3,
+    .empr-dashboard .dash-row-last {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .empr-dashboard .dash-filters {
+        width: 100%;
+    }
+
+    .empr-dashboard .dash-date,
+    .empr-dashboard .dash-duration,
+    .empr-dashboard .dash-meta {
+        width: 100%;
+    }
+
+    .empr-dashboard .dash-duration {
+        width: 100%;
+    }
+
+    .empr-dashboard .dash-meta {
+        justify-content: space-between;
+    }
+
+    .empr-dashboard .dash-donut-wrap {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .empr-dashboard .dash-kpis {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

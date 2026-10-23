@@ -58,6 +58,7 @@ namespace Empire_ERP.Controllers
             {
                 return RedirectToAction("Details", "Login");
             }
+            ViewBag.HasDashboardAccess = CommonHelper.HasDashboardAccess(HttpContext);
             return View();
         }
 

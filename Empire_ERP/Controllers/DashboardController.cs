@@ -1,0 +1,182 @@
+using Empire_ERP.Core.Entities;
+using Empire_ERP.Core.Interfaces;
+using Empire_ERP.Helpers;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Empire_ERP.Controllers
+{
+    [CheckSession]
+    public class DashboardController : BaseController
+    {
+        public IDashboardService _dashboardService { get; set; }
+        public DashboardController(IDashboardService dashboardService, IMenuService menuService, IBaseService baseService) : base(menuService, baseService)
+        {
+            _dashboardService = dashboardService;
+        }
+
+        [HttpGet]
+        public IActionResult Index(string duration = "Month")
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return StatusCode(StatusCodes.Status403Forbidden);
+            }
+            var data = _dashboardService.GetDashboard(CommonHelper.GetValues(HttpContext), duration);
+            return PartialView((DashboardViewModel)data.data);
+        }
+
+        [HttpGet]
+        public JsonResult GetBankPosition(string fromDate, string toDate)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetBankPosition(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetCashPosition(string fromDate, string toDate)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetCashPosition(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetReceivables(string fromDate, string toDate)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetReceivables(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetPayables(string fromDate, string toDate)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetPayables(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetInventory(string fromDate, string toDate)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetInventory(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetSaleOrders(string fromDate, string toDate)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetSaleOrders(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetTotalSales(string fromDate, string toDate, string duration = "Month")
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetTotalSales(CommonHelper.GetValues(HttpContext), fromDate, toDate, duration);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetSalesByCategory(string fromDate, string toDate)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetSalesByCategory(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetDailyReceived(string fromDate, string toDate, string duration = "Month")
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetDailyReceived(CommonHelper.GetValues(HttpContext), fromDate, toDate, duration);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetBuyerReceivables(string fromDate, string toDate)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetBuyerReceivables(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetVendorPayables(string fromDate, string toDate)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetVendorPayables(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetPendingSaleOrders(string fromDate, string toDate)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetPendingSaleOrders(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetContractualAccounting(string fromDate, string toDate)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetContractualAccounting(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetContractsResult(string fromDate, string toDate)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var data = _dashboardService.GetContractsResult(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            return Json(data);
+        }
+    }
+}

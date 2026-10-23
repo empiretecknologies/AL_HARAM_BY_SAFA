@@ -1,0 +1,284 @@
+@model Empire_ERP.Core.Entities.DashboardViewModel
+@using Newtonsoft.Json
+@{
+	string StatusCss(string? status)
+	{
+		return (status ?? "").Replace(" ", "").ToLower() switch
+		{
+			"overdue" => "dash-badge-red",
+			"duesoon" => "dash-badge-amber",
+			"partial" => "dash-badge-amber",
+			"pending" => "dash-badge-red",
+			_ => "dash-badge-green"
+		};
+	}
+	var chartData = new
+	{
+		DailySales = Model.DailySales,
+		SalesByCategory = Model.SalesByCategory,
+		DailyReceived = Model.DailyReceived,
+		ContractsResult = Model.ContractsResult,
+		SelectedDuration = Model.SelectedDuration,
+		Durations = Model.Durations
+	};
+}
+
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+
+<div class="empr-dashboard" id="emprDashboard" data-chart="@JsonConvert.SerializeObject(chartData)">
+
+	<div class="dash-header">
+		<div class="dash-title">
+			<h2>Dashboard</h2>
+			<span>Business Overview | Real-time Position</span>
+		</div>
+		<div class="dash-filters">
+			<div class="dash-date"><i class="fa-regular fa-calendar"></i> <span>@Model.DateRange</span></div>
+			<div class="dash-duration"><div id="dashDuration"></div></div>
+			<div class="dash-meta">
+				<div class="dash-updated"><i class="fa-regular fa-clock"></i> <span>Last Updated: @Model.LastUpdated</span></div>
+				<a href="javascript:;" class="dash-refresh" title="Refresh"><i class="fa-solid fa-rotate-right"></i></a>
+			</div>
+		</div>
+	</div>
+
+	<div class="dash-kpis">
+		@foreach (var kpi in Model.Kpis)
+		{
+			<div class="dash-kpi @kpi.Css" data-kpi="@kpi.Key" data-format="@kpi.Format">
+				<div class="dash-kpi-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+				<div class="dash-kpi-top">
+					<span class="dash-kpi-icon"><i class="@kpi.Icon"></i></span>
+					<div class="dash-kpi-text">
+						<h4>@kpi.Title</h4>
+						<h3 class="dash-kpi-value" data-raw="@kpi.RawValue.ToString(System.Globalization.CultureInfo.InvariantCulture)">@kpi.Value</h3>
+						<small>@kpi.Caption</small>
+					</div>
+				</div>
+				<a href="javascript:;" class="dash-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
+			</div>
+		}
+	</div>
+
+	<div class="dash-row dash-row-3">
+		<div class="dash-card dash-card-total-sales">
+			<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+			<div class="dash-card-head">
+				<h5><i class="fa-solid fa-cart-shopping"></i> Total Sales</h5>
+				<a href="javascript:;" class="dash-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
+			</div>
+			<div class="dash-card-body"><div id="dashDailySales" class="dash-chart"></div></div>
+		</div>
+		<div class="dash-card dash-card-sales-category">
+			<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+			<div class="dash-card-head">
+				<h5><i class="fa-solid fa-cube"></i> Sales by Item Category</h5>
+				<a href="javascript:;" class="dash-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
+			</div>
+			<div class="dash-card-body dash-donut-wrap">
+				<div class="dash-donut">
+					<div id="dashSalesCategory" class="dash-chart-donut"></div>
+					<div class="dash-donut-center">
+						<small id="dashTotalSalesAmount">Rs. 0</small>
+						<span>Total Sales</span>
+					</div>
+				</div>
+				<ul class="dash-legend dash-legend-scroll" id="dashSalesCategoryLegend"></ul>
+			</div>
+		</div>
+		<div class="dash-card dash-card-daily-received">
+			<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+			<div class="dash-card-head">
+				<h5><i class="fa-solid fa-chart-line"></i> Daily Received Amounts</h5>
+				<a href="javascript:;" class="dash-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
+			</div>
+			<div class="dash-card-body"><div id="dashDailyReceived" class="dash-chart"></div></div>
+		</div>
+	</div>
+
+	<div class="dash-row dash-row-3">
+		<div class="dash-card dash-card-buyer-receivables">
+			<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+			<div class="dash-card-head">
+				<h5><i class="fa-solid fa-users"></i> Recent Buyer Receivables</h5>
+				<a href="javascript:;" class="dash-link dash-buyer-receivables-viewall">View All <i class="fa-solid fa-arrow-right"></i></a>
+			</div>
+			<div class="dash-card-body dash-table-wrap">
+				<table class="dash-table dash-table-wide" id="dashBuyerReceivables">
+					<thead><tr></tr></thead>
+					<tbody></tbody>
+				</table>
+			</div>
+		</div>
+		<div class="dash-card dash-card-vendor-payables">
+			<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+			<div class="dash-card-head">
+				<h5><i class="fa-solid fa-building-columns"></i> Recent Vendor Payables</h5>
+				<a href="javascript:;" class="dash-link dash-vendor-payables-viewall">View All <i class="fa-solid fa-arrow-right"></i></a>
+			</div>
+			<div class="dash-card-body dash-table-wrap">
+				<table class="dash-table dash-table-wide" id="dashVendorPayables">
+					<thead><tr></tr></thead>
+					<tbody></tbody>
+				</table>
+			</div>
+		</div>
+		<div class="dash-card dash-card-pending-sale-orders">
+			<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+			<div class="dash-card-head">
+				<h5><i class="fa-solid fa-clipboard-list"></i> Pending Sale Orders</h5>
+				<a href="javascript:;" class="dash-link dash-pending-sale-orders-viewall">View All <i class="fa-solid fa-arrow-right"></i></a>
+			</div>
+			<div class="dash-card-body dash-table-wrap">
+				<table class="dash-table dash-table-wide" id="dashPendingSaleOrders">
+					<thead><tr><th>Order #</th><th>Buyer</th><th>Date</th><th>Qty (kg)</th><th>Status</th></tr></thead>
+					<tbody></tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+
+	<div class="dash-row dash-row-last">
+		<div class="dash-card dash-card-contractual-accounting">
+			<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+			<div class="dash-card-head">
+				<h5><i class="fa-solid fa-file-lines"></i> Contractual Accounting <small>(Company Wise)</small></h5>
+				<a href="javascript:;" class="dash-link dash-contractual-accounting-viewall">View All Contracts <i class="fa-solid fa-arrow-right"></i></a>
+			</div>
+			<div class="dash-card-body dash-table-wrap">
+				<table class="dash-table dash-table-wide" id="dashContractualAccounting">
+					<thead><tr><th>Company Name</th><th>Contract No.</th><th>Contract Value</th><th>Realized</th><th>Profit / Loss</th></tr></thead>
+					<tbody></tbody>
+				</table>
+			</div>
+		</div>
+		<div class="dash-card dash-card-contracts-result">
+			<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+			<div class="dash-card-head">
+				<h5><i class="fa-solid fa-cube"></i> Contracts Result</h5>
+				<a href="javascript:;" class="dash-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
+			</div>
+			<div class="dash-card-body">
+				<div class="dash-donut-wrap dash-contracts">
+					<div class="dash-donut dash-donut-sm">
+						<div id="dashContractsResult" class="dash-chart-donut"></div>
+						<div class="dash-donut-center">
+							<small>Total</small>
+							<span id="dashContractsResultTotal">0</span>
+						</div>
+					</div>
+					<ul class="dash-legend" id="dashContractsResultLegend">
+						<li><i style="background:#055a87"></i><span>Profit Contracts</span><b id="dashProfitContractsCount">0</b></li>
+						<li><i style="background:#c0392b"></i><span>Loss Contracts</span><b id="dashLossContractsCount">0</b></li>
+						<li><i style="background:#9aa5ad"></i><span>Total Contracts</span><b id="dashTotalContractsCount">0</b></li>
+					</ul>
+				</div>
+				<div class="dash-tiles">
+					<div class="dash-tile dash-tile-profit"><small>Total Profit</small><b id="dashTotalProfit">Rs. 0</b></div>
+					<div class="dash-tile dash-tile-loss"><small><i class="fa-solid fa-circle-minus"></i> Total Loss</small><b id="dashTotalLoss">Rs. 0</b></div>
+				</div>
+			</div>
+		</div>
+		<div class="dash-card">
+			<div class="dash-card-head">
+				<h5><i class="fa-solid fa-bolt"></i> Quick Access</h5>
+			</div>
+			<div class="dash-card-body">
+				<ul class="dash-quick">
+					@foreach (var link in Model.QuickLinks)
+					{
+						<li><a href="javascript:;"><span><i class="@link.Icon"></i> @link.Title</span><i class="fa-solid fa-arrow-right"></i></a></li>
+					}
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="dashBuyerReceivablesModal" tabindex="-1" aria-labelledby="dashBuyerReceivablesModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-xl modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="dashBuyerReceivablesModalLabel">Recent Buyer Receivables</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div class="mb-3">
+						<input type="text" class="form-control" id="dashBuyerReceivablesSearch" placeholder="Search..." autocomplete="off" />
+					</div>
+					<div class="dash-table-wrap">
+						<table class="dash-table dash-table-wide" id="dashBuyerReceivablesAll">
+							<thead><tr></tr></thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="dashVendorPayablesModal" tabindex="-1" aria-labelledby="dashVendorPayablesModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-xl modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="dashVendorPayablesModalLabel">Recent Vendor Payables</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div class="mb-3">
+						<input type="text" class="form-control" id="dashVendorPayablesSearch" placeholder="Search..." autocomplete="off" />
+					</div>
+					<div class="dash-table-wrap">
+						<table class="dash-table dash-table-wide" id="dashVendorPayablesAll">
+							<thead><tr></tr></thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="dashPendingSaleOrdersModal" tabindex="-1" aria-labelledby="dashPendingSaleOrdersModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-xl modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="dashPendingSaleOrdersModalLabel">Pending Sale Orders</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div class="mb-3">
+						<input type="text" class="form-control" id="dashPendingSaleOrdersSearch" placeholder="Search..." autocomplete="off" />
+					</div>
+					<div class="dash-table-wrap">
+						<table class="dash-table dash-table-wide" id="dashPendingSaleOrdersAll">
+							<thead><tr><th>Order #</th><th>Buyer</th><th>Date</th><th>Qty (kg)</th><th>Status</th></tr></thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="dashContractualAccountingModal" tabindex="-1" aria-labelledby="dashContractualAccountingModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-xl modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="dashContractualAccountingModalLabel">Contractual Accounting (Company Wise)</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div class="mb-3">
+						<input type="text" class="form-control" id="dashContractualAccountingSearch" placeholder="Search..." autocomplete="off" />
+					</div>
+					<div class="dash-table-wrap">
+						<table class="dash-table dash-table-wide" id="dashContractualAccountingAll">
+							<thead><tr><th>Company Name</th><th>Contract No.</th><th>Contract Value</th><th>Realized</th><th>Profit / Loss</th></tr></thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

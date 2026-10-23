@@ -110,6 +110,9 @@ namespace Empire_ERP.Helpers
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IUserRepository, UserRepository>();
 
+            services.AddScoped<IDashboardService, DashboardService>();
+            services.AddScoped<IDashboardRepository, DashboardRepository>();
+
             services.AddScoped<IItemMasterService, ItemMasterService>();
             services.AddScoped<IItemMasterRepository, ItemMasterRepository>();
 
