@@ -20,7 +20,8 @@ namespace Empire_ERP.Core.Services
         {
             _stockTransferRepository = stockTransferRepository;
             _branchService = branchService;
-            _menuService = menuService;            _companyService = companyService;
+            _menuService = menuService;
+            _companyService = companyService;
 
         }
 
