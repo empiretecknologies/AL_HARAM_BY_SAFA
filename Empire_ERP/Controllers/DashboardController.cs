@@ -1,5 +1,6 @@
 using Empire_ERP.Core.Entities;
 using Empire_ERP.Core.Interfaces;
+using Empire_ERP.Core.Services;
 using Empire_ERP.Helpers;
 using Microsoft.AspNetCore.Mvc;
 
@@ -26,57 +27,91 @@ namespace Empire_ERP.Controllers
         }
 
         [HttpGet]
-        public JsonResult GetBankPosition(string fromDate, string toDate)
+        public JsonResult GetBranch()
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new { data = "Access denied", msgType = 2 });
+            }
+            try
+            {
+                // Same data source as PartyReports / SalesInvoiceReport.GetBranch
+                var data = DropdownService.GetBranchForStockReport();
+                return Json(new { data = data, msgType = 1 });
+            }
+            catch (Exception ex)
+            {
+                string _catchMessage = ex.Message;
+                if (ex.InnerException != null)
+                {
+                    _catchMessage += "<br/>" + ex.InnerException.Message;
+                }
+                return Json(new { data = _catchMessage, msgType = 2 });
+            }
+        }
+
+        [HttpGet]
+        public JsonResult GetBankPosition(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
                 return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
             }
-            var data = _dashboardService.GetBankPosition(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetBankPosition(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetCashPosition(string fromDate, string toDate)
+        public JsonResult GetCashPosition(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
                 return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
             }
-            var data = _dashboardService.GetCashPosition(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetCashPosition(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetReceivables(string fromDate, string toDate)
+        public JsonResult GetReceivables(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
                 return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
             }
-            var data = _dashboardService.GetReceivables(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetReceivables(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetPayables(string fromDate, string toDate)
+        public JsonResult GetPayables(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
                 return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
             }
-            var data = _dashboardService.GetPayables(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetPayables(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetInventory(string fromDate, string toDate)
+        public JsonResult GetInventory(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
                 return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
             }
-            var data = _dashboardService.GetInventory(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetInventory(common, fromDate, toDate);
             return Json(data);
         }
 

@@ -1,5 +1,6 @@
 var empr_Dashboard = {
     data: null,
+    selectedBranch: null,
 
     init: function () {
         var raw = $('#emprDashboard').data('chart');
@@ -8,6 +9,7 @@ var empr_Dashboard = {
         }
         empr_Dashboard.data = raw;
         empr_Dashboard.InitDurationDDL();
+        empr_Dashboard.InitBranchDDL();
         empr_Dashboard.bindRefresh();
         empr_Dashboard.InitDailySales();
         empr_Dashboard.InitSalesByCategory();
@@ -418,6 +420,24 @@ var empr_Dashboard = {
         return { fromDate: fromDate, toDate: toDate };
     },
 
+    getBranchParam: function () {
+        var $branch = $('#dashBranch');
+        if ($branch.length && $branch.data('dxSelectBox')) {
+            var instance = $branch.dxSelectBox('instance');
+            if (instance) {
+                var val = instance.option('value');
+                if (val != null && val !== '') {
+                    return String(val);
+                }
+                return '';
+            }
+        }
+        if (empr_Dashboard.selectedBranch != null && empr_Dashboard.selectedBranch !== '') {
+            return String(empr_Dashboard.selectedBranch);
+        }
+        return '';
+    },
+
     parseDashDateToIso: function (text) {
         var months = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
         var bits = text.split(/\s+/);
@@ -439,12 +459,14 @@ var empr_Dashboard = {
     loadKpis: function () {
         var dates = empr_Dashboard.getDateRangeParams();
         var qs = dates ? ('fromDate=' + encodeURIComponent(dates.fromDate) + '&toDate=' + encodeURIComponent(dates.toDate)) : '';
+        var bcode = empr_Dashboard.getBranchParam();
+        var kpiQs = qs + (qs ? '&' : '') + 'bcode=' + encodeURIComponent(bcode);
 
-        empr_Dashboard.loadDynamicKpi('bank', '/Dashboard/GetBankPosition?' + qs);
-        empr_Dashboard.loadDynamicKpi('cash', '/Dashboard/GetCashPosition?' + qs);
-        empr_Dashboard.loadDynamicKpi('receivables', '/Dashboard/GetReceivables?' + qs);
-        empr_Dashboard.loadDynamicKpi('payables', '/Dashboard/GetPayables?' + qs);
-        empr_Dashboard.loadDynamicKpi('inventory', '/Dashboard/GetInventory?' + qs);
+        empr_Dashboard.loadDynamicKpi('bank', '/Dashboard/GetBankPosition?' + kpiQs);
+        empr_Dashboard.loadDynamicKpi('cash', '/Dashboard/GetCashPosition?' + kpiQs);
+        empr_Dashboard.loadDynamicKpi('receivables', '/Dashboard/GetReceivables?' + kpiQs);
+        empr_Dashboard.loadDynamicKpi('payables', '/Dashboard/GetPayables?' + kpiQs);
+        empr_Dashboard.loadDynamicKpi('inventory', '/Dashboard/GetInventory?' + kpiQs);
         empr_Dashboard.loadDynamicKpi('saleOrders', '/Dashboard/GetSaleOrders?' + qs);
     },
 
@@ -555,6 +577,36 @@ var empr_Dashboard = {
         });
     },
 
+    InitBranchDDL: function () {
+        var selectedValue = empr_Dashboard.selectedBranch != null && empr_Dashboard.selectedBranch !== ''
+            ? empr_Dashboard.selectedBranch
+            : null;
+        // Use Dashboard/GetBranch (same DropdownService.GetBranchForStockReport as PartyReports).
+        // SalesInvoiceReport/GetBranch cannot be called from Home: ExtractMenuCode redirects when Referer has no Code=.
+        ajaxHelper.ajaxGetJson("/Dashboard/GetBranch", function (data) {
+            if (data.msgType == 1) {
+                $('#dashBranch').dxSelectBox({
+                    dataSource: data.data,
+                    displayExpr: 'value',
+                    valueExpr: 'key',
+                    value: selectedValue,
+                    searchEnabled: true,
+                    width: '100%',
+                    placeholder: 'Search',
+                    showClearButton: true,
+                    dropDownOptions: {
+                        height: 'auto',
+                    },
+                    pagingEnabled: true,
+                    searchTimeout: 500,
+                    onValueChanged: function (e) {
+                        empr_Dashboard.selectedBranch = (e.value != null && e.value !== '') ? e.value : null;
+                    },
+                });
+            }
+        }, false, true);
+    },
+
     updateDateRangeLabel: function (duration) {
         var now = new Date();
         now.setHours(0, 0, 0, 0);
@@ -599,6 +651,14 @@ var empr_Dashboard = {
         var instance = $('#dashDuration').dxSelectBox('instance');
         if (instance) {
             duration = instance.option('value') || 'Month';
+        }
+        var $branch = $('#dashBranch');
+        if ($branch.length && $branch.data('dxSelectBox')) {
+            var branchInstance = $branch.dxSelectBox('instance');
+            if (branchInstance) {
+                var branchVal = branchInstance.option('value');
+                empr_Dashboard.selectedBranch = (branchVal != null && branchVal !== '') ? branchVal : null;
+            }
         }
         $("#Loader").css('display', 'flex').show();
         $('#dashboardContent').load('/Dashboard/Index?duration=' + encodeURIComponent(duration), function (response, status) {

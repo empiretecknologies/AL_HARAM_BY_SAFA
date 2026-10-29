@@ -78,27 +78,27 @@ namespace Empire_ERP.Infrastructure.Repositories
 
         public MyHttpResponseMessage GetBankPosition(Common common, string fromDate, string toDate)
         {
-            return GetDashboardAmount(204, common, fromDate, toDate);
+            return GetDashboardAmount(145, common, fromDate, toDate);
         }
 
         public MyHttpResponseMessage GetCashPosition(Common common, string fromDate, string toDate)
         {
-            return GetDashboardAmount(205, common, fromDate, toDate);
+            return GetDashboardAmount(146, common, fromDate, toDate);
         }
 
         public MyHttpResponseMessage GetReceivables(Common common, string fromDate, string toDate)
         {
-            return GetDashboardAmount(206, common, fromDate, toDate);
+            return GetDashboardAmount(147, common, fromDate, toDate);
         }
 
         public MyHttpResponseMessage GetPayables(Common common, string fromDate, string toDate)
         {
-            return GetDashboardAmount(207, common, fromDate, toDate);
+            return GetDashboardAmount(148, common, fromDate, toDate);
         }
 
         public MyHttpResponseMessage GetInventory(Common common, string fromDate, string toDate)
         {
-            return GetDashboardAmount(208, common, fromDate, toDate);
+            return GetDashboardAmount(149, common, fromDate, toDate);
         }
 
         public MyHttpResponseMessage GetSaleOrders(Common common, string fromDate, string toDate)
