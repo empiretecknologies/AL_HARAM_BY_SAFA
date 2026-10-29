@@ -69,6 +69,12 @@
                                 <div id="ACCOUNT_NAME"></div>
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-xl-12">
+                                <label class="form-label" for="Branch">Branch Name:</label>
+                                <div id="Branch"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -94,6 +100,7 @@
     <script src="~/js/customjs/empr_AccountingReports.js" asp-append-version="true"></script>
     <script type="text/javascript">
         empr_helper.companyName = @Html.Raw(Json.Serialize(ViewBag.CompanyName));
+        var Branch = @Html.Raw(Json.Serialize(ViewBag.BranchText));
         $(function () {
             empr_AccountingReports.InitEvents();
         });

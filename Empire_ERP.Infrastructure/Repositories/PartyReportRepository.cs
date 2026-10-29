@@ -79,7 +79,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                 var voucherMap = new Dictionary<string, CustomPartyReport>();
                 using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                 {
-                    string query = $"EXEC PPROC '{report.ReportID}','{report.FromDate.Value.ToString("yyyy-MM-dd")}','{report.ToDate.Value.ToString("yyyy-MM-dd")}','{report.ControlCode}','{report.PartyCode}','{common.Branch}','{common.Period}','{report.RegionCode}','{report.Nature}','{report.ZERO}'";
+                    string query = $"EXEC PPROC '{report.ReportID}','{report.FromDate.Value.ToString("yyyy-MM-dd")}','{report.ToDate.Value.ToString("yyyy-MM-dd")}','{report.ControlCode}','{report.PartyCode}','{report.BRANCH}','{common.Period}','{report.RegionCode}','{report.Nature}','{report.ZERO}'";
                     string passCheck = "SELECT COUNT(*) FROM TBL_CHART WHERE ACT_CODE = '" + report.ControlCode + "' AND (PASS = '" + CommonService.EncryptString(report.Pass == null ? "" : report.Pass) + "' OR PASS is NULL OR PASS = '') AND DLT = 'T'";
                     SqlCommand command = new SqlCommand(passCheck, connection);
                     connection.Open();

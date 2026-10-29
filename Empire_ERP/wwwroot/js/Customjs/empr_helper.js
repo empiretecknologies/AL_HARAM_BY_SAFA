@@ -10043,7 +10043,13 @@
                             totals[s.column] = grid.getTotalSummaryValue(s.column);
                         });
 
-                        const data = (grid.option("dataSource") || []).map(row => {
+                        const rawRows = grid.option("dataSource") || [];
+                        const filterExpr = grid.getCombinedFilter(true);
+                        const sourceRows = filterExpr
+                            ? DevExpress.data.query(rawRows).filter(filterExpr).toArray()
+                            : rawRows;
+
+                        const data = sourceRows.map(row => {
                             const filteredRow = {};
                             visibleCols.forEach(col => {
                                 filteredRow[col.caption] = row[col.dataField];

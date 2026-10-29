@@ -6,6 +6,7 @@
         public DateTime? ToDate { get; set; }
         public int? ReportID { get; set; }
         public string? ControlCode { get; set; }
+        public string? BRANCH { get; set; }
         public int? AccountCode { get; set; }
     }
 

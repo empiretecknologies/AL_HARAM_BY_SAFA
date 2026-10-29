@@ -80,7 +80,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                 {
                     using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                     {
-                        string query = $"EXEC APROC '{report.ReportID}','{report.FromDate.Value.ToString("yyyy-MM-dd")}','{report.ToDate.Value.ToString("yyyy-MM-dd")}','{report.ControlCode}','{report.AccountCode}','{common.Branch}','{common.Period}'";
+                        string query = $"EXEC APROC '{report.ReportID}','{report.FromDate.Value.ToString("yyyy-MM-dd")}','{report.ToDate.Value.ToString("yyyy-MM-dd")}','{report.ControlCode}','{report.AccountCode}','{report.BRANCH}','{common.Period}'";
                         SqlCommand command = new SqlCommand(query, connection);
                         connection.Open();
                         SqlDataReader reader = command.ExecuteReader();
@@ -256,7 +256,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                 {
                     using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                     {
-                        string query = $"EXEC APROC '{report.ReportID}','{report.FromDate.Value.ToString("yyyy-MM-dd")}','{report.ToDate.Value.ToString("yyyy-MM-dd")}','{report.ControlCode}','{report.AccountCode}','{common.Branch}','{common.Period}'";
+                        string query = $"EXEC APROC '{report.ReportID}','{report.FromDate.Value.ToString("yyyy-MM-dd")}','{report.ToDate.Value.ToString("yyyy-MM-dd")}','{report.ControlCode}','{report.AccountCode}','{report.BRANCH}','{common.Period}'";
                         SqlCommand command = new SqlCommand(query, connection);
                         connection.Open();
                         SqlDataReader reader = command.ExecuteReader();
@@ -851,7 +851,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                 {
                     using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                     {
-                        string query = $"EXEC APROC '{report.ReportID}','{report.FromDate.Value:yyyy-MM-dd}','{report.ToDate.Value:yyyy-MM-dd}','{report.ControlCode}','{report.AccountCode}','{common.Branch}','{common.Period}'";
+                        string query = $"EXEC APROC '{report.ReportID}','{report.FromDate.Value:yyyy-MM-dd}','{report.ToDate.Value:yyyy-MM-dd}','{report.ControlCode}','{report.AccountCode}','{report.BRANCH}','{common.Period}'";
                         SqlCommand command = new SqlCommand(query, connection);
                         connection.Open();
                         SqlDataReader reader = command.ExecuteReader();

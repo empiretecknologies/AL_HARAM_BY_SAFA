@@ -28,6 +28,7 @@ namespace Empire_ERP.Controllers
             var currentCompany = (Company)currentCompanyResponse.data;
             ViewBag.CompanyName = currentCompany.C_NAME;
             ViewBag.StartDate = ((Period)periodInfo.data).START_D.Value.ToString("yyyy-MM-dd");
+            ViewBag.BranchText = Convert.ToInt32(common.Branch);
             ViewBag.EndDate = ((Period)periodInfo.data).CLOSING == 1
                ? ((Period)periodInfo.data).START_E.Value.ToString("yyyy-MM-dd")
                : DateTime.Now.ToString("yyyy-MM-dd");

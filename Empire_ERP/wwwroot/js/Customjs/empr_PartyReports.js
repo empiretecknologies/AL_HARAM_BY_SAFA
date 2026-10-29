@@ -6,6 +6,7 @@
     RegionData: [],
     ItemGroupData: [],
     parties: [],
+    BranchData: [],
     NatureData: [],
     reportDataSrc: [],
     InitEvents: function () {
@@ -14,6 +15,7 @@
         empr_PartyReports.InitAccountDDL();
         empr_PartyReports.InitRegionDDL();
         empr_PartyReports.InitNatureDDL();
+        empr_PartyReports.InitBranchDDL(Branch);
         $('.agingTab').hide();
         $('.tradeTab').hide();
 
@@ -125,18 +127,33 @@
                     },
                     pagingEnabled: true,
                     searchTimeout: 500,
-                    //onValueChanged: function (e) {
-                    //    if (e.value != '' && e.value != null) {
-                    //        if (!empr_PartyReports.IsCustomSelection) {
-                    //            $('#PARTY_NAME').dxSelectBox('instance').option('value', '');
-                    //            $('#CONTROL_NAME').dxSelectBox('instance').option('value', '');
-                    //        }
-                    //    }
-                    //    else {
-                    //        $('#PARTY_NAME').dxSelectBox('instance').option('value', '');
-                    //        $('#CONTROL_NAME').dxSelectBox('instance').option('value', '');
-                    //    }
-                    //},
+                });
+            }
+            else {
+                empr_helper.notify(data.data, data.msgType);
+            }
+        }, false, true);
+    },
+
+    InitBranchDDL(selectedValue) {
+        ajaxHelper.ajaxGetJson("/SalesInvoiceReport/GetBranch", function (data) {
+            if (data.msgType == 1) {
+                empr_PartyReports.BranchData = data.data;
+                $('#Branch').dxSelectBox({
+                    dataSource: data.data,
+                    displayExpr: 'value',
+                    valueExpr: 'key',
+                    value: selectedValue,
+                    searchEnabled: true,
+                    width: '100%',
+                    placeholder: 'Search',
+                    showClearButton: true,
+                    //disabled: Permissions != "Admin",
+                    dropDownOptions: {
+                        height: 'auto',
+                    },
+                    pagingEnabled: true,
+                    searchTimeout: 500,
                 });
             }
             else {
@@ -309,6 +326,8 @@
         var CONTROL_CODE = $('#CONTROL_NAME').dxSelectBox('option', 'value');
         var REGION_CODE = $('#REGION_NAME').dxSelectBox('option', 'value');
         var NATURE = $('#NATURE').dxSelectBox('option', 'value');
+        var BRANCH = $('#Branch').dxSelectBox('option', 'value');
+
         var PARTY_CODE = partyCode;
         var record = {
             PASS: PASS,
@@ -318,6 +337,7 @@
             HIDDENTODATE: HIDDEN_TO_DATE,
             REPORTID: REPORT_ID,
             ZERO: ZERO,
+            BRANCH: BRANCH,
             CONTROLCODE: CONTROL_CODE,
             REGIONCODE: REGION_CODE,
             PARTYCODE: PARTY_CODE,

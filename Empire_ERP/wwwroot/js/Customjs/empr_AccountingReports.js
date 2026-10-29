@@ -1,9 +1,11 @@
 ﻿var empr_AccountingReports = {
     reportDataSrc: [],
+    BranchData: [],
     InitEvents: function () {
         empr_AccountingReports.GetReportTypes();
         empr_AccountingReports.InitControlDDL();
         empr_AccountingReports.InitAccountDDL();
+        empr_AccountingReports.InitBranchDDL(Branch);
 
         $('body').on('click', '#BtnGenerate', function () {
             $("#Loader").show();
@@ -49,6 +51,33 @@
                     },
                     pagingEnabled: true,
                     searchTimeout: 500
+                });
+            }
+            else {
+                empr_helper.notify(data.data, data.msgType);
+            }
+        }, false, true);
+    },
+
+    InitBranchDDL(selectedValue) {
+        ajaxHelper.ajaxGetJson("/SalesInvoiceReport/GetBranch", function (data) {
+            if (data.msgType == 1) {
+                empr_AccountingReports.BranchData = data.data;
+                $('#Branch').dxSelectBox({
+                    dataSource: data.data,
+                    displayExpr: 'value',
+                    valueExpr: 'key',
+                    value: selectedValue,
+                    searchEnabled: true,
+                    width: '100%',
+                    placeholder: 'Search',
+                    showClearButton: true,
+                    //disabled: Permissions != "Admin",
+                    dropDownOptions: {
+                        height: 'auto',
+                    },
+                    pagingEnabled: true,
+                    searchTimeout: 500,
                 });
             }
             else {
@@ -147,12 +176,15 @@
         var REPORT_ID = reportID;
         var CONTROL_CODE = $('#CONTROL_NAME').dxSelectBox('option', 'value');
         var ACCOUNT_CODE = $('#ACCOUNT_NAME').dxSelectBox('option', 'value');
+        var BRANCH = $('#Branch').dxSelectBox('option', 'value');
+
         var record = {
             FROMDATE: FROM_DATE,
             TODATE: TO_DATE,
             HIDDENFROMDATE: HIDDEN_FROM_DATE,
             HIDDENTODATE: HIDDEN_TO_DATE,
             REPORTID: REPORT_ID,
+            BRANCH: BRANCH,
             CONTROLCODE: CONTROL_CODE,
             ACCOUNTCODE: ACCOUNT_CODE,
         }

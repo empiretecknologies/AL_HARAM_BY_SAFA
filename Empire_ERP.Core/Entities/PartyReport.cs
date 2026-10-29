@@ -8,6 +8,7 @@
         public int? ReportID { get; set; }
         public string? ControlCode { get; set; }
         public string? RegionCode { get; set; }
+        public string? BRANCH { get; set; }
         public int? PartyCode { get; set; }
         public int? Nature { get; set; }
         public int? ZERO { get; set; }
