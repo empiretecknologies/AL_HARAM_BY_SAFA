@@ -65,7 +65,7 @@
 		<div class="dash-card dash-card-total-sales">
 			<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
 			<div class="dash-card-head">
-				<h5><i class="fa-solid fa-cart-shopping"></i> Total Sales</h5>
+				<h5><i class="fa-solid fa-cart-shopping"></i> Total Credit Sales</h5>
 				<a href="javascript:;" class="dash-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
 			</div>
 			<div class="dash-card-body"><div id="dashDailySales" class="dash-chart"></div></div>
@@ -127,12 +127,12 @@
 		<div class="dash-card dash-card-pending-sale-orders">
 			<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
 			<div class="dash-card-head">
-				<h5><i class="fa-solid fa-clipboard-list"></i> Pending Sale Orders</h5>
+				<h5><i class="fa-solid fa-clipboard-list"></i> Branch-wise Retail Sales</h5>
 				<a href="javascript:;" class="dash-link dash-pending-sale-orders-viewall">View All <i class="fa-solid fa-arrow-right"></i></a>
 			</div>
 			<div class="dash-card-body dash-table-wrap">
 				<table class="dash-table dash-table-wide" id="dashPendingSaleOrders">
-					<thead><tr><th>Order #</th><th>Buyer</th><th>Date</th><th>Qty (kg)</th><th>Status</th></tr></thead>
+					<thead><tr><th>Retail Outlet</th><th>Total Sale</th></tr></thead>
 					<tbody></tbody>
 				</table>
 			</div>
@@ -243,7 +243,7 @@
 		<div class="modal-dialog modal-xl modal-dialog-scrollable">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="dashPendingSaleOrdersModalLabel">Pending Sale Orders</h5>
+					<h5 class="modal-title" id="dashPendingSaleOrdersModalLabel">Branch-wise Retail Sales</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 				</div>
 				<div class="modal-body">
@@ -252,7 +252,7 @@
 					</div>
 					<div class="dash-table-wrap">
 						<table class="dash-table dash-table-wide" id="dashPendingSaleOrdersAll">
-							<thead><tr><th>Order #</th><th>Buyer</th><th>Date</th><th>Qty (kg)</th><th>Status</th></tr></thead>
+							<thead><tr><th>Retail Outlet</th><th>Total Sale</th></tr></thead>
 							<tbody></tbody>
 						</table>
 					</div>

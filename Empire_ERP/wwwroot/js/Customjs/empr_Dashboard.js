@@ -29,7 +29,8 @@ var empr_Dashboard = {
             searchSelector: '#dashBuyerReceivablesSearch',
             viewAllSelector: '.dash-buyer-receivables-viewall',
             modalId: 'dashBuyerReceivablesModal',
-            skipRowHighlight: true
+            skipRowHighlight: true,
+            includeBranch: true
         });
         empr_Dashboard.loadPartyGrid({
             dataKey: 'VendorPayables',
@@ -40,7 +41,8 @@ var empr_Dashboard = {
             searchSelector: '#dashVendorPayablesSearch',
             viewAllSelector: '.dash-vendor-payables-viewall',
             modalId: 'dashVendorPayablesModal',
-            skipRowHighlight: true
+            skipRowHighlight: true,
+            includeBranch: true
         });
         empr_Dashboard.loadPartyGrid({
             dataKey: 'PendingSaleOrders',
@@ -53,7 +55,7 @@ var empr_Dashboard = {
             modalId: 'dashPendingSaleOrdersModal',
             skipSort: true,
             skipRowHighlight: true,
-            headings: ['Order #', 'Buyer', 'Date', 'Qty (kg)', 'Status']
+            headings: ['Retail Outlet', 'Total Sale']
         });
         empr_Dashboard.loadPartyGrid({
             dataKey: 'ContractualAccounting',
@@ -73,6 +75,9 @@ var empr_Dashboard = {
     loadPartyGrid: function (cfg) {
         var dates = empr_Dashboard.getDateRangeParams();
         var qs = dates ? ('fromDate=' + encodeURIComponent(dates.fromDate) + '&toDate=' + encodeURIComponent(dates.toDate)) : '';
+        if (cfg.includeBranch) {
+            qs = empr_Dashboard.appendBranchParam(qs);
+        }
         var $loader = $(cfg.cardSelector + ' .dash-chart-loader');
         $loader.show();
 
@@ -288,6 +293,7 @@ var empr_Dashboard = {
         var qs = dates
             ? ('fromDate=' + encodeURIComponent(dates.fromDate) + '&toDate=' + encodeURIComponent(dates.toDate) + '&duration=' + encodeURIComponent(duration))
             : ('duration=' + encodeURIComponent(duration));
+        qs = empr_Dashboard.appendBranchParam(qs);
         var $loader = $('.dash-card-daily-received .dash-chart-loader');
         $loader.show();
 
@@ -322,6 +328,7 @@ var empr_Dashboard = {
         var qs = dates
             ? ('fromDate=' + encodeURIComponent(dates.fromDate) + '&toDate=' + encodeURIComponent(dates.toDate) + '&duration=' + encodeURIComponent(duration))
             : ('duration=' + encodeURIComponent(duration));
+        qs = empr_Dashboard.appendBranchParam(qs);
         var $loader = $('.dash-card-total-sales .dash-chart-loader');
         $loader.show();
 
@@ -354,6 +361,7 @@ var empr_Dashboard = {
     loadSalesByCategory: function () {
         var dates = empr_Dashboard.getDateRangeParams();
         var qs = dates ? ('fromDate=' + encodeURIComponent(dates.fromDate) + '&toDate=' + encodeURIComponent(dates.toDate)) : '';
+        qs = empr_Dashboard.appendBranchParam(qs);
         var $loader = $('.dash-card-sales-category .dash-chart-loader');
         $loader.show();
 
@@ -438,6 +446,11 @@ var empr_Dashboard = {
         return '';
     },
 
+    appendBranchParam: function (qs) {
+        var bcode = empr_Dashboard.getBranchParam();
+        return (qs ? qs + '&' : '') + 'bcode=' + encodeURIComponent(bcode);
+    },
+
     parseDashDateToIso: function (text) {
         var months = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
         var bits = text.split(/\s+/);
@@ -467,7 +480,7 @@ var empr_Dashboard = {
         empr_Dashboard.loadDynamicKpi('receivables', '/Dashboard/GetReceivables?' + kpiQs);
         empr_Dashboard.loadDynamicKpi('payables', '/Dashboard/GetPayables?' + kpiQs);
         empr_Dashboard.loadDynamicKpi('inventory', '/Dashboard/GetInventory?' + kpiQs);
-        empr_Dashboard.loadDynamicKpi('saleOrders', '/Dashboard/GetSaleOrders?' + qs);
+        empr_Dashboard.loadDynamicKpi('creditInvoice', '/Dashboard/GetSaleOrders?' + kpiQs);
     },
 
     loadDynamicKpi: function (key, url) {
