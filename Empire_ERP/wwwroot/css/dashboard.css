@@ -436,7 +436,8 @@
     .empr-dashboard .dash-card-vendor-payables,
     .empr-dashboard .dash-card-pending-sale-orders,
     .empr-dashboard .dash-card-branch-expenditure,
-    .empr-dashboard .dash-card-contractual-accounting {
+    .empr-dashboard .dash-card-contractual-accounting,
+    .empr-dashboard .dash-card-contracts-result {
         height: 299px;
         min-height: 299px;
         max-height: 299px;
@@ -447,6 +448,12 @@
     .empr-dashboard .dash-card-pending-sale-orders .dash-card-body.dash-table-wrap,
     .empr-dashboard .dash-card-branch-expenditure .dash-card-body.dash-table-wrap,
     .empr-dashboard .dash-card-contractual-accounting .dash-card-body.dash-table-wrap {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+    }
+
+    .empr-dashboard .dash-card-contracts-result .dash-card-body {
         flex: 1;
         min-height: 0;
         overflow: auto;

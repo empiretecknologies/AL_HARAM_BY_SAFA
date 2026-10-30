@@ -1,0 +1,40 @@
+; About Us content for Home / Dashboard page.
+; Edit this file to update the About Us tab without changing code.
+
+[Hero]
+Kicker=About Us
+Title=Peter Brown & Sons
+Tagline=A well-established kids clothing brand with over 40 years of experience — providing comfortable, stylish fashion for children through wholesale and retail across Pakistan.
+Chips=Boys|Boys Ethnic|Girls|Girl Casuals & Fancy|Baba Suits|Casual Wear|Party Wear|Formal Attire
+
+[WhoWeAre]
+Title=Who We Are
+Paragraph1="Peter Brown and Sons" is a well-established kids clothing brand that has been providing high-quality clothing for over 40 years. Our business includes both wholesale and retail sales, across Pakistan. At "Peter Brown and Sons", we believe in providing the best possible clothing options for children that are both comfortable and stylish. Our clothing is designed to be both practical for everyday wear and fashionable for special occasions. We are offering a wide range of high-quality products that cater to the diverse needs and preferences of our customers. We have a large collection of casual wear, formal attire, and special occasion clothing.
+Paragraph2=We, as a kids fashion store, are providing excellent customer services, like a welcoming and inviting store environment, offering knowledgeable and helpful staff, and providing a seamless and convenient shopping experience. Peter Brown and Sons also focuses on marketing and branding — developing a strong online presence, using social media and online advertising, and participating in local events and community activities.
+
+[Services]
+Title=Our Collection
+Service1.Title=Boys
+Service1.Icon=fa-solid fa-shirt
+Service1.Description=A wide range of boys’ wear including shirts, baba suits, coat-pants, and smart casual outfits for everyday and outdoor occasions.
+Service2.Title=Boys Ethnic
+Service2.Icon=fa-solid fa-user-tie
+Service2.Description=Ethnic and formal looks such as sherwanis, prince suits, waistcoat sets, and party wear crafted for weddings and special events.
+Service3.Title=Girls
+Service3.Icon=fa-solid fa-child-dress
+Service3.Description=Girls’ suits and occasion wear including sharrara, farshi, angarkha, and fancy sets designed for comfort with a stylish finish.
+Service4.Title=Girl Casuals & Fancy
+Service4.Icon=fa-solid fa-spa
+Service4.Description=Casual and fancy girls’ clothing — frocks, casual suits, and party looks — practical for daily wear and fashionable for celebrations.
+
+[Contact]
+Title=Contact Us
+AddressLabel=Address
+Address=Shop no. G33, City Towers and Shopping Mall, Mausmiat, University Road, Karachi. Shop no. 48-49, 1st Floor, Dolmen Mall, Tariq Road, Karachi.
+PhoneLabel=Phone
+Phone=021-34638877
+Phone2Label=Phone
+Phone2=021-34537700
+WebsiteLabel=Website
+WebsiteUrl=https://www.peterbrownandsons.com/
+WebsiteText=www.peterbrownandsons.com
