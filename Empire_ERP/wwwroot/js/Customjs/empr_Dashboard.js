@@ -83,7 +83,13 @@ var empr_Dashboard = {
             modalId: 'dashContractualAccountingModal',
             skipSort: true,
             skipRowHighlight: true,
-            headings: ['Company Name', 'Contract No.', 'Contract Value', 'Realized', 'Profit / Loss']
+            includeBranch: true,
+            skipProfitBadge: true,
+            headings: [
+                'Month', 'Qty', 'Shop Price', 'Disc Amt', 'Total Sale',
+                'Whole Sale Price', 'Stock Transfer', 'Shop Expenses', 'Factory Transfer',
+                'Cash Sale', 'Bank Sale', 'Net Profit (WS Basis)', 'Total Cost', 'Net Profit (Cost Basis)'
+            ]
         });
     },
 
@@ -100,16 +106,23 @@ var empr_Dashboard = {
             $loader.hide();
             var columns = [];
             var rows = [];
+            var totalRow = null;
             if (data && data.msgType == 1 && data.data) {
                 columns = data.data.columns || data.data.Columns || [];
                 rows = data.data.rows || data.data.Rows || [];
+                totalRow = data.data.totalRow || data.data.TotalRow || null;
             }
             if (!cfg.skipSort) {
                 rows = empr_Dashboard.sortPartyGridRows(columns, rows);
             }
-            empr_Dashboard.data[cfg.dataKey] = { columns: columns, rows: rows, cfg: cfg };
+            empr_Dashboard.data[cfg.dataKey] = { columns: columns, rows: rows, totalRow: totalRow, cfg: cfg };
             empr_Dashboard.renderDynamicTable(cfg.tableSelector, columns, rows.slice(0, 5), cfg);
-            empr_Dashboard.renderDynamicTable(cfg.modalTableSelector, columns, rows, cfg);
+            var modalRows = rows;
+            if (totalRow) {
+                modalRows = rows.slice();
+                modalRows.push(totalRow);
+            }
+            empr_Dashboard.renderDynamicTable(cfg.modalTableSelector, columns, modalRows, cfg);
             $(cfg.searchSelector).val('');
         }, false, true);
 
@@ -142,6 +155,10 @@ var empr_Dashboard = {
                         return String(cell != null ? cell : '').toLowerCase().indexOf(q) >= 0;
                     });
                 });
+            }
+            if (stored.totalRow) {
+                filtered = filtered.slice();
+                filtered.push(stored.totalRow);
             }
             empr_Dashboard.renderDynamicTable(cfg.modalTableSelector, stored.columns || [], filtered, stored.cfg || cfg);
         });
@@ -234,7 +251,7 @@ var empr_Dashboard = {
             for (var i = 0; i < colCount; i++) {
                 var text = cells[i] != null ? String(cells[i]) : '';
                 var colName = (columns && columns[i] != null) ? String(columns[i]) : '';
-                if (colName.toUpperCase().indexOf('PROFIT') >= 0) {
+                if (!cfg.skipProfitBadge && colName.toUpperCase().indexOf('PROFIT') >= 0) {
                     html += '<td>' + empr_Dashboard.formatProfitLossCellHtml(text) + '</td>';
                 } else {
                     html += '<td>' + empr_Dashboard.formatDynamicCellHtml(text) + '</td>';

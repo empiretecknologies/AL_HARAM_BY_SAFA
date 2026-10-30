@@ -220,13 +220,15 @@ namespace Empire_ERP.Controllers
         }
 
         [HttpGet]
-        public JsonResult GetContractualAccounting(string fromDate, string toDate)
+        public JsonResult GetContractualAccounting(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
                 return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
             }
-            var data = _dashboardService.GetContractualAccounting(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetContractualAccounting(common, fromDate, toDate);
             return Json(data);
         }
 

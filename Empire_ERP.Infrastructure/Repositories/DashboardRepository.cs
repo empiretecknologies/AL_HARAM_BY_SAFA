@@ -384,8 +384,126 @@ namespace Empire_ERP.Infrastructure.Repositories
 
         public MyHttpResponseMessage GetContractualAccounting(Common common, string fromDate, string toDate)
         {
-            return GetDynamicGrid(
-                $"EXEC COSTCENTER '216','{fromDate}','{toDate}','','','{common.Branch}','{common.Period}'");
+            MyHttpResponseMessage response = new MyHttpResponseMessage();
+            try
+            {
+                var columns = new List<string>
+                {
+                    "Month", "Total_Qty", "TOTAL_R_PRICE", "TOTAL_DISC", "TOTAL_PRICE",
+                    "TOTAL_WS_PRICE", "STKT_WS_PRICE", "TOTAL_EXP", "FACTORY_TRANSFER",
+                    "CASH_SALE", "BANK_W_CH", "NET_PROFIT1", "TOTAL_COST", "NET_PROFIT2"
+                };
+                var rows = new List<string[]>();
+                decimal totalQty = 0, totalRPrice = 0, totalDisc = 0, totalPrice = 0, totalWsPrice = 0;
+                decimal stktWsPrice = 0, totalExp = 0, factoryTransfer = 0, cashSale = 0, bankWCh = 0;
+                decimal netProfit1 = 0, totalCost = 0, netProfit2 = 0;
+
+                using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
+                {
+                    string query = $"EXEC SUMMARY_POS 158,'{fromDate}','{toDate}','{common.Branch}','{common.Period}','','','','','','','','','','B','',''";
+                    SqlCommand command = new SqlCommand(query, connection);
+                    command.CommandTimeout = 120;
+                    connection.Open();
+                    SqlDataReader reader = command.ExecuteReader();
+                    while (reader.Read())
+                    {
+                        string month = reader["Month"] == DBNull.Value ? "" : Convert.ToString(reader["Month"]) ?? "";
+                        decimal qty = reader["Total_Qty"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["Total_Qty"]);
+                        decimal rPrice = reader["TOTAL_R_PRICE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_R_PRICE"]);
+                        decimal disc = reader["TOTAL_DISC"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_DISC"]);
+                        decimal price = reader["TOTAL_PRICE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_PRICE"]);
+                        decimal wsPrice = reader["TOTAL_WS_PRICE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_WS_PRICE"]);
+                        decimal stkt = reader["STKT_WS_PRICE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["STKT_WS_PRICE"]);
+                        decimal exp = reader["TOTAL_EXP"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_EXP"]);
+                        decimal factory = reader["FACTORY_TRANSFER"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["FACTORY_TRANSFER"]);
+                        decimal cash = reader["CASH_SALE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["CASH_SALE"]);
+                        decimal bank = reader["BANK_W_CH"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["BANK_W_CH"]);
+                        decimal profit1 = reader["NET_PROFIT1"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["NET_PROFIT1"]);
+                        decimal cost = reader["TOTAL_COST"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_COST"]);
+                        decimal profit2 = reader["NET_PROFIT2"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["NET_PROFIT2"]);
+
+                        totalQty += qty;
+                        totalRPrice += rPrice;
+                        totalDisc += disc;
+                        totalPrice += price;
+                        totalWsPrice += wsPrice;
+                        stktWsPrice += stkt;
+                        totalExp += exp;
+                        factoryTransfer += factory;
+                        cashSale += cash;
+                        bankWCh += bank;
+                        netProfit1 += profit1;
+                        totalCost += cost;
+                        netProfit2 += profit2;
+
+                        rows.Add(new[]
+                        {
+                            month,
+                            FormatShopPerfNumber(qty),
+                            FormatShopPerfNumber(rPrice),
+                            FormatShopPerfNumber(disc),
+                            FormatShopPerfNumber(price),
+                            FormatShopPerfNumber(wsPrice),
+                            FormatShopPerfNumber(stkt),
+                            FormatShopPerfNumber(exp),
+                            FormatShopPerfNumber(factory),
+                            FormatShopPerfNumber(cash),
+                            FormatShopPerfNumber(bank),
+                            FormatShopPerfNumber(profit1),
+                            FormatShopPerfNumber(cost),
+                            FormatShopPerfNumber(profit2)
+                        });
+                    }
+                    reader.Close();
+                }
+
+                var totalRow = new[]
+                {
+                    "Total",
+                    FormatShopPerfNumber(totalQty),
+                    FormatShopPerfNumber(totalRPrice),
+                    FormatShopPerfNumber(totalDisc),
+                    FormatShopPerfNumber(totalPrice),
+                    FormatShopPerfNumber(totalWsPrice),
+                    FormatShopPerfNumber(stktWsPrice),
+                    FormatShopPerfNumber(totalExp),
+                    FormatShopPerfNumber(factoryTransfer),
+                    FormatShopPerfNumber(cashSale),
+                    FormatShopPerfNumber(bankWCh),
+                    FormatShopPerfNumber(netProfit1),
+                    FormatShopPerfNumber(totalCost),
+                    FormatShopPerfNumber(netProfit2)
+                };
+
+                response.data = new
+                {
+                    columns = columns,
+                    rows = rows,
+                    totalRow = totalRow
+                };
+                response.msg = "";
+                response.msgType = 1;
+            }
+            catch (Exception ex)
+            {
+                string _catchMessage = ex.Message;
+                if (ex.InnerException != null)
+                {
+                    _catchMessage += "<br/>" + ex.InnerException.Message;
+                }
+                response.msg = _catchMessage;
+                response.msgType = 2;
+            }
+            return response;
+        }
+
+        private static string FormatShopPerfNumber(decimal n)
+        {
+            if (n < 0)
+            {
+                return "(" + Math.Abs(n).ToString("N0") + ")";
+            }
+            return n.ToString("N0");
         }
 
         public MyHttpResponseMessage GetContractsResult(Common common, string fromDate, string toDate)

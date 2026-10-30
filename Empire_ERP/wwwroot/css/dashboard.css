@@ -416,7 +416,7 @@
     }
 
     .empr-dashboard .dash-row-last {
-        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr);
     }
 
     /* Cards */
@@ -429,6 +429,31 @@
         flex-direction: column;
         min-width: 0;
         position: relative;
+    }
+
+    /* Match chart-row height: head + body padding + .dash-chart (240px) */
+    .empr-dashboard .dash-card-buyer-receivables,
+    .empr-dashboard .dash-card-vendor-payables,
+    .empr-dashboard .dash-card-pending-sale-orders,
+    .empr-dashboard .dash-card-branch-expenditure,
+    .empr-dashboard .dash-card-contractual-accounting {
+        height: 299px;
+        min-height: 299px;
+        max-height: 299px;
+    }
+
+    .empr-dashboard .dash-card-buyer-receivables .dash-card-body.dash-table-wrap,
+    .empr-dashboard .dash-card-vendor-payables .dash-card-body.dash-table-wrap,
+    .empr-dashboard .dash-card-pending-sale-orders .dash-card-body.dash-table-wrap,
+    .empr-dashboard .dash-card-branch-expenditure .dash-card-body.dash-table-wrap,
+    .empr-dashboard .dash-card-contractual-accounting .dash-card-body.dash-table-wrap {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+    }
+
+    .empr-dashboard .dash-card-contractual-accounting {
+        grid-column: 1 / -1;
     }
 
     .empr-dashboard .dash-chart-loader {
@@ -626,6 +651,15 @@
         min-width: 720px;
     }
 
+    #dashContractualAccounting.dash-table-wide,
+    #dashContractualAccountingAll.dash-table-wide {
+        min-width: 1600px;
+    }
+
+    #dashContractualAccountingModal .dash-table-wrap {
+        overflow-x: auto;
+    }
+
     #dashBuyerReceivablesModal .dash-table-wrap,
     #dashVendorPayablesModal .dash-table-wrap {
         overflow-x: auto;
@@ -734,19 +768,15 @@
     .empr-dashboard .dash-kpis {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-
-    .empr-dashboard .dash-row-last {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-        .empr-dashboard .dash-row-last .dash-card:first-child {
-            grid-column: 1 / -1;
-        }
 }
 
 @media (max-width: 1100px) {
     .empr-dashboard .dash-row-3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .empr-dashboard .dash-card-contractual-accounting {
+        grid-column: 1 / -1;
     }
 }
 
@@ -758,6 +788,10 @@
     .empr-dashboard .dash-row-3,
     .empr-dashboard .dash-row-last {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .empr-dashboard .dash-card-contractual-accounting {
+        grid-column: 1 / -1;
     }
 
     .empr-dashboard .dash-filters {
