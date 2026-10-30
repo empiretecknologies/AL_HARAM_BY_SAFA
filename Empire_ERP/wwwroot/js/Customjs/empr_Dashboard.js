@@ -637,7 +637,7 @@ var empr_Dashboard = {
                     value: selectedValue,
                     searchEnabled: true,
                     width: '100%',
-                    placeholder: 'Search',
+                    //placeholder: 'Search',
                     showClearButton: true,
                     dropDownOptions: {
                         height: 'auto',
