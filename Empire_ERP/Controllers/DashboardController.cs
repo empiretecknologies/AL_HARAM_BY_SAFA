@@ -205,6 +205,19 @@ namespace Empire_ERP.Controllers
         }
 
         [HttpGet]
+        public JsonResult GetBranchWiseExpenditure(string fromDate, string toDate, string bcode = null)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetBranchWiseExpenditure(common, fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
         public JsonResult GetContractualAccounting(string fromDate, string toDate)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))

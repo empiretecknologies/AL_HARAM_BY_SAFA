@@ -58,6 +58,20 @@ var empr_Dashboard = {
             headings: ['Retail Outlet', 'Total Sale']
         });
         empr_Dashboard.loadPartyGrid({
+            dataKey: 'BranchWiseExpenditure',
+            url: '/Dashboard/GetBranchWiseExpenditure',
+            cardSelector: '.dash-card-branch-expenditure',
+            tableSelector: '#dashBranchExpenditure',
+            modalTableSelector: '#dashBranchExpenditureAll',
+            searchSelector: '#dashBranchExpenditureSearch',
+            viewAllSelector: '.dash-branch-expenditure-viewall',
+            modalId: 'dashBranchExpenditureModal',
+            skipSort: true,
+            skipRowHighlight: true,
+            includeBranch: true,
+            headings: ['Retail Outlet', 'Total Expenditure']
+        });
+        empr_Dashboard.loadPartyGrid({
             dataKey: 'ContractualAccounting',
             url: '/Dashboard/GetContractualAccounting',
             cardSelector: '.dash-card-contractual-accounting',

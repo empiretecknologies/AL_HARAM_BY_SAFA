@@ -139,6 +139,22 @@
 		</div>
 	</div>
 
+	<div class="dash-row dash-row-3">
+		<div class="dash-card dash-card-branch-expenditure">
+			<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
+			<div class="dash-card-head">
+				<h5><i class="fa-solid fa-money-bill-wave"></i> Branch-wise Total Expenditure</h5>
+				<a href="javascript:;" class="dash-link dash-branch-expenditure-viewall">View All <i class="fa-solid fa-arrow-right"></i></a>
+			</div>
+			<div class="dash-card-body dash-table-wrap">
+				<table class="dash-table dash-table-wide" id="dashBranchExpenditure">
+					<thead><tr><th>Retail Outlet</th><th>Total Expenditure</th></tr></thead>
+					<tbody></tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+
 	<div class="dash-row dash-row-last">
 		<div class="dash-card dash-card-contractual-accounting">
 			<div class="dash-chart-loader" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></div>
@@ -253,6 +269,28 @@
 					<div class="dash-table-wrap">
 						<table class="dash-table dash-table-wide" id="dashPendingSaleOrdersAll">
 							<thead><tr><th>Retail Outlet</th><th>Total Sale</th></tr></thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="dashBranchExpenditureModal" tabindex="-1" aria-labelledby="dashBranchExpenditureModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-xl modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="dashBranchExpenditureModalLabel">Branch-wise Total Expenditure</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div class="mb-3">
+						<input type="text" class="form-control" id="dashBranchExpenditureSearch" placeholder="Search..." autocomplete="off" />
+					</div>
+					<div class="dash-table-wrap">
+						<table class="dash-table dash-table-wide" id="dashBranchExpenditureAll">
+							<thead><tr><th>Retail Outlet</th><th>Total Expenditure</th></tr></thead>
 							<tbody></tbody>
 						</table>
 					</div>

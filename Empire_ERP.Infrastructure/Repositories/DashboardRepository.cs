@@ -314,6 +314,74 @@ namespace Empire_ERP.Infrastructure.Repositories
             return response;
         }
 
+        public MyHttpResponseMessage GetBranchWiseExpenditure(Common common, string fromDate, string toDate)
+        {
+            MyHttpResponseMessage response = new MyHttpResponseMessage();
+            try
+            {
+                var totalsByBranch = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
+                using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
+                {
+                    string query = $"EXEC DASHBOARD 157,'{fromDate}','{toDate}','{common.Branch}',2";
+                    SqlCommand command = new SqlCommand(query, connection);
+                    command.CommandTimeout = 120;
+                    connection.Open();
+                    SqlDataReader reader = command.ExecuteReader();
+                    while (reader.Read())
+                    {
+                        string branchName = reader["B_NAME"] == DBNull.Value
+                            ? ""
+                            : Convert.ToString(reader["B_NAME"]) ?? "";
+                        if (string.IsNullOrWhiteSpace(branchName))
+                        {
+                            continue;
+                        }
+                        decimal amount = reader["AMOUNT"] == DBNull.Value
+                            ? 0
+                            : Convert.ToDecimal(reader["AMOUNT"]);
+                        if (totalsByBranch.ContainsKey(branchName))
+                        {
+                            totalsByBranch[branchName] += amount;
+                        }
+                        else
+                        {
+                            totalsByBranch[branchName] = amount;
+                        }
+                    }
+                    reader.Close();
+                }
+
+                var columns = new List<string> { "BRANCH_NAME", "AMOUNT" };
+                var rows = totalsByBranch
+                    .OrderByDescending(x => x.Value)
+                    .Select(x => new[]
+                    {
+                        x.Key,
+                        FormatDynamicCell(x.Value, typeof(decimal), "AMOUNT")
+                    })
+                    .ToList();
+
+                response.data = new
+                {
+                    columns = columns,
+                    rows = rows
+                };
+                response.msg = "";
+                response.msgType = 1;
+            }
+            catch (Exception ex)
+            {
+                string _catchMessage = ex.Message;
+                if (ex.InnerException != null)
+                {
+                    _catchMessage += "<br/>" + ex.InnerException.Message;
+                }
+                response.msg = _catchMessage;
+                response.msgType = 2;
+            }
+            return response;
+        }
+
         public MyHttpResponseMessage GetContractualAccounting(Common common, string fromDate, string toDate)
         {
             return GetDynamicGrid(

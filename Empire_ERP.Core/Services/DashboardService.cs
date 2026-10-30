@@ -76,6 +76,11 @@ namespace Empire_ERP.Core.Services
             return _dashboardRepository.GetPendingSaleOrders(common, fromDate, toDate);
         }
 
+        public MyHttpResponseMessage GetBranchWiseExpenditure(Common common, string fromDate, string toDate)
+        {
+            return _dashboardRepository.GetBranchWiseExpenditure(common, fromDate, toDate);
+        }
+
         public MyHttpResponseMessage GetContractualAccounting(Common common, string fromDate, string toDate)
         {
             return _dashboardRepository.GetContractualAccounting(common, fromDate, toDate);
