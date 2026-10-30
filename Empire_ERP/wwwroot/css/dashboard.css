@@ -232,21 +232,24 @@
         }
 
         .empr-dashboard .dash-branch .dx-placeholder {
-            top: 0 !important;
-            bottom: 0 !important;
+            top: 4px !important;
             left: 0 !important;
             right: 34px !important;
             margin: 0 !important;
             padding: 0 12px !important;
-            height: 40px !important;
-            line-height: 40px !important;
-            display: flex !important;
-            align-items: center !important;
+            height: 100% !important;
             box-sizing: border-box !important;
             color: var(--dash-muted) !important;
-            opacity: 1 !important;
             overflow: hidden;
             white-space: nowrap;
+        }
+
+        .empr-dashboard .dash-branch .dx-placeholder::before {
+            padding: 0 !important;
+        }
+
+        .empr-dashboard .dash-branch .dx-placeholder.dx-state-invisible {
+            display: none !important;
         }
 
     .empr-dashboard .dash-meta {

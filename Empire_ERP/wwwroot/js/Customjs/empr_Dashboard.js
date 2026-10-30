@@ -641,7 +641,7 @@ var empr_Dashboard = {
                     value: selectedValue,
                     searchEnabled: true,
                     width: '100%',
-                    //placeholder: 'Search',
+                    placeholder: 'Select Branch',
                     showClearButton: true,
                     dropDownOptions: {
                         height: 'auto',
