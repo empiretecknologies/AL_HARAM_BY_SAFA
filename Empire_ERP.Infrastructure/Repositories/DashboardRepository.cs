@@ -254,7 +254,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                 var totalsByBranch = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
                 using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                 {
-                    string query = $"EXEC SUMMARY_POS 156,'{fromDate}','{toDate}',2,2,'','','','','','','','','','B','',''";
+                    string query = $"EXEC SUMMARY_POS 156,'{fromDate}','{toDate}','{common.Branch}','{common.Period}','','','','','','','','','','B','',''";
                     SqlCommand command = new SqlCommand(query, connection);
                     command.CommandTimeout = 120;
                     connection.Open();
@@ -322,7 +322,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                 var totalsByBranch = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
                 using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                 {
-                    string query = $"EXEC DASHBOARD 157,'{fromDate}','{toDate}','{common.Branch}',2";
+                    string query = $"EXEC DASHBOARD 157,'{fromDate}','{toDate}','{common.Branch}',{common.Period}";
                     SqlCommand command = new SqlCommand(query, connection);
                     command.CommandTimeout = 120;
                     connection.Open();
@@ -616,46 +616,38 @@ namespace Empire_ERP.Infrastructure.Repositories
             try
             {
                 var colors = new[] { "#055a87", "#04003b", "#7f76ff", "#6fa8c7", "#d2e1e9", "#055a87", "#7f76ff", "#6fa8c7" };
-                var amountsByName = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
+                var rows = new List<(string Name, decimal NetAmt, decimal Percentage)>();
                 using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                 {
-                    // Report 157 uses fixed period parameter 2 (not session period)
-                    string query = $"EXEC DASHBOARD 157,'{fromDate}','{toDate}','{common.Branch}',2";
+                    string query = $"EXEC DASHBOARD 152,'{fromDate}','{toDate}','{common.Branch}','{common.Period}'";
                     SqlCommand command = new SqlCommand(query, connection);
                     command.CommandTimeout = 120;
                     connection.Open();
                     SqlDataReader reader = command.ExecuteReader();
                     while (reader.Read())
                     {
-                        string name = reader["B_NAME"] == DBNull.Value ? "" : Convert.ToString(reader["B_NAME"]) ?? "";
-                        decimal amount = reader["AMOUNT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["AMOUNT"]);
+                        string name = reader["CATEGORY"] == DBNull.Value ? "" : Convert.ToString(reader["CATEGORY"]) ?? "";
+                        decimal netAmt = reader["NET_AMT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["NET_AMT"]);
+                        decimal percentage = reader["PERCENTAGE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["PERCENTAGE"]);
                         if (string.IsNullOrWhiteSpace(name))
                         {
                             continue;
                         }
-                        if (amountsByName.ContainsKey(name))
-                        {
-                            amountsByName[name] += amount;
-                        }
-                        else
-                        {
-                            amountsByName[name] = amount;
-                        }
+                        rows.Add((name, netAmt, percentage));
                     }
                     reader.Close();
                 }
 
-                decimal total = amountsByName.Values.Sum();
-                var ordered = amountsByName.OrderByDescending(r => r.Value).ToList();
+                var ordered = rows.OrderByDescending(r => r.NetAmt).ToList();
+                decimal total = ordered.Sum(r => r.NetAmt);
                 var items = new List<DashboardChartPoint>();
                 for (int i = 0; i < ordered.Count; i++)
                 {
-                    decimal percentage = total == 0 ? 0 : (ordered[i].Value / total) * 100m;
                     items.Add(new DashboardChartPoint
                     {
-                        Label = ordered[i].Key,
-                        Value = percentage,
-                        Trend = ordered[i].Value,
+                        Label = ordered[i].Name,
+                        Value = ordered[i].Percentage,
+                        Trend = ordered[i].NetAmt,
                         Color = colors[i % colors.Length]
                     });
                 }

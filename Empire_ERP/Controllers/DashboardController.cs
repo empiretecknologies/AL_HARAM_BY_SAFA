@@ -194,13 +194,15 @@ namespace Empire_ERP.Controllers
         }
 
         [HttpGet]
-        public JsonResult GetPendingSaleOrders(string fromDate, string toDate)
+        public JsonResult GetPendingSaleOrders(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
                 return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
             }
-            var data = _dashboardService.GetPendingSaleOrders(CommonHelper.GetValues(HttpContext), fromDate, toDate);
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetPendingSaleOrders(common, fromDate, toDate);
             return Json(data);
         }
 

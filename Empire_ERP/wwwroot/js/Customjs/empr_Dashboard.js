@@ -55,6 +55,7 @@ var empr_Dashboard = {
             modalId: 'dashPendingSaleOrdersModal',
             skipSort: true,
             skipRowHighlight: true,
+            includeBranch: true,
             headings: ['Retail Outlet', 'Total Sale']
         });
         empr_Dashboard.loadPartyGrid({
