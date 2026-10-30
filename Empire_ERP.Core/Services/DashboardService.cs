@@ -81,9 +81,9 @@ namespace Empire_ERP.Core.Services
             return _dashboardRepository.GetBranchWiseExpenditure(common, fromDate, toDate);
         }
 
-        public MyHttpResponseMessage GetContractualAccounting(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetContractualAccounting(Common common, string fromDate, string toDate, string duration)
         {
-            return _dashboardRepository.GetContractualAccounting(common, fromDate, toDate);
+            return _dashboardRepository.GetContractualAccounting(common, fromDate, toDate, duration);
         }
 
         public MyHttpResponseMessage GetContractsResult(Common common, string fromDate, string toDate)

@@ -84,6 +84,7 @@ var empr_Dashboard = {
             skipSort: true,
             skipRowHighlight: true,
             includeBranch: true,
+            includeDuration: true,
             skipProfitBadge: true,
             headings: [
                 'Month', 'Qty', 'Shop Price', 'Disc Amt', 'Total Sale',
@@ -98,6 +99,9 @@ var empr_Dashboard = {
         var qs = dates ? ('fromDate=' + encodeURIComponent(dates.fromDate) + '&toDate=' + encodeURIComponent(dates.toDate)) : '';
         if (cfg.includeBranch) {
             qs = empr_Dashboard.appendBranchParam(qs);
+        }
+        if (cfg.includeDuration) {
+            qs = (qs ? qs + '&' : '') + 'duration=' + encodeURIComponent(empr_Dashboard.getSelectedDuration());
         }
         var $loader = $(cfg.cardSelector + ' .dash-chart-loader');
         $loader.show();

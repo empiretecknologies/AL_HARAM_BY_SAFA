@@ -382,7 +382,7 @@ namespace Empire_ERP.Infrastructure.Repositories
             return response;
         }
 
-        public MyHttpResponseMessage GetContractualAccounting(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetContractualAccounting(Common common, string fromDate, string toDate, string duration)
         {
             MyHttpResponseMessage response = new MyHttpResponseMessage();
             try
@@ -393,10 +393,9 @@ namespace Empire_ERP.Infrastructure.Repositories
                     "TOTAL_WS_PRICE", "STKT_WS_PRICE", "TOTAL_EXP", "FACTORY_TRANSFER",
                     "CASH_SALE", "BANK_W_CH", "NET_PROFIT1", "TOTAL_COST", "NET_PROFIT2"
                 };
-                var rows = new List<string[]>();
-                decimal totalQty = 0, totalRPrice = 0, totalDisc = 0, totalPrice = 0, totalWsPrice = 0;
-                decimal stktWsPrice = 0, totalExp = 0, factoryTransfer = 0, cashSale = 0, bankWCh = 0;
-                decimal netProfit1 = 0, totalCost = 0, netProfit2 = 0;
+                var rawRows = new List<(string Month, decimal Qty, decimal RPrice, decimal Disc, decimal Price,
+                    decimal WsPrice, decimal Stkt, decimal Exp, decimal Factory, decimal Cash, decimal Bank,
+                    decimal Profit1, decimal Cost, decimal Profit2)>();
 
                 using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                 {
@@ -408,53 +407,82 @@ namespace Empire_ERP.Infrastructure.Repositories
                     while (reader.Read())
                     {
                         string month = reader["Month"] == DBNull.Value ? "" : Convert.ToString(reader["Month"]) ?? "";
-                        decimal qty = reader["Total_Qty"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["Total_Qty"]);
-                        decimal rPrice = reader["TOTAL_R_PRICE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_R_PRICE"]);
-                        decimal disc = reader["TOTAL_DISC"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_DISC"]);
-                        decimal price = reader["TOTAL_PRICE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_PRICE"]);
-                        decimal wsPrice = reader["TOTAL_WS_PRICE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_WS_PRICE"]);
-                        decimal stkt = reader["STKT_WS_PRICE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["STKT_WS_PRICE"]);
-                        decimal exp = reader["TOTAL_EXP"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_EXP"]);
-                        decimal factory = reader["FACTORY_TRANSFER"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["FACTORY_TRANSFER"]);
-                        decimal cash = reader["CASH_SALE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["CASH_SALE"]);
-                        decimal bank = reader["BANK_W_CH"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["BANK_W_CH"]);
-                        decimal profit1 = reader["NET_PROFIT1"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["NET_PROFIT1"]);
-                        decimal cost = reader["TOTAL_COST"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_COST"]);
-                        decimal profit2 = reader["NET_PROFIT2"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["NET_PROFIT2"]);
-
-                        totalQty += qty;
-                        totalRPrice += rPrice;
-                        totalDisc += disc;
-                        totalPrice += price;
-                        totalWsPrice += wsPrice;
-                        stktWsPrice += stkt;
-                        totalExp += exp;
-                        factoryTransfer += factory;
-                        cashSale += cash;
-                        bankWCh += bank;
-                        netProfit1 += profit1;
-                        totalCost += cost;
-                        netProfit2 += profit2;
-
-                        rows.Add(new[]
-                        {
+                        rawRows.Add((
                             month,
-                            FormatShopPerfNumber(qty),
-                            FormatShopPerfNumber(rPrice),
-                            FormatShopPerfNumber(disc),
-                            FormatShopPerfNumber(price),
-                            FormatShopPerfNumber(wsPrice),
-                            FormatShopPerfNumber(stkt),
-                            FormatShopPerfNumber(exp),
-                            FormatShopPerfNumber(factory),
-                            FormatShopPerfNumber(cash),
-                            FormatShopPerfNumber(bank),
-                            FormatShopPerfNumber(profit1),
-                            FormatShopPerfNumber(cost),
-                            FormatShopPerfNumber(profit2)
-                        });
+                            reader["Total_Qty"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["Total_Qty"]),
+                            reader["TOTAL_R_PRICE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_R_PRICE"]),
+                            reader["TOTAL_DISC"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_DISC"]),
+                            reader["TOTAL_PRICE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_PRICE"]),
+                            reader["TOTAL_WS_PRICE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_WS_PRICE"]),
+                            reader["STKT_WS_PRICE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["STKT_WS_PRICE"]),
+                            reader["TOTAL_EXP"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_EXP"]),
+                            reader["FACTORY_TRANSFER"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["FACTORY_TRANSFER"]),
+                            reader["CASH_SALE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["CASH_SALE"]),
+                            reader["BANK_W_CH"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["BANK_W_CH"]),
+                            reader["NET_PROFIT1"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["NET_PROFIT1"]),
+                            reader["TOTAL_COST"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_COST"]),
+                            reader["NET_PROFIT2"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["NET_PROFIT2"])
+                        ));
                     }
                     reader.Close();
+                }
+
+                var selectedDuration = NormalizeDuration(duration);
+                int monthCount = GetShopPerfMonthCount(selectedDuration);
+                DateTime referenceDate = DateTime.Today;
+                if (DateTime.TryParse(toDate, out DateTime parsedTo) && parsedTo != DateTime.MinValue)
+                {
+                    referenceDate = parsedTo.Date;
+                }
+                var allowedMonths = BuildAllowedShopPerfMonths(referenceDate, monthCount);
+
+                var filtered = rawRows.Where(r =>
+                {
+                    if (!TryParseShopPerfMonth(r.Month, out DateTime monthDate))
+                    {
+                        return false;
+                    }
+                    return allowedMonths.Contains($"{monthDate.Year:D4}-{monthDate.Month:D2}");
+                }).ToList();
+
+                decimal totalQty = 0, totalRPrice = 0, totalDisc = 0, totalPrice = 0, totalWsPrice = 0;
+                decimal stktWsPrice = 0, totalExp = 0, factoryTransfer = 0, cashSale = 0, bankWCh = 0;
+                decimal netProfit1 = 0, totalCost = 0, netProfit2 = 0;
+                var rows = new List<string[]>();
+
+                foreach (var r in filtered)
+                {
+                    totalQty += r.Qty;
+                    totalRPrice += r.RPrice;
+                    totalDisc += r.Disc;
+                    totalPrice += r.Price;
+                    totalWsPrice += r.WsPrice;
+                    stktWsPrice += r.Stkt;
+                    totalExp += r.Exp;
+                    factoryTransfer += r.Factory;
+                    cashSale += r.Cash;
+                    bankWCh += r.Bank;
+                    netProfit1 += r.Profit1;
+                    totalCost += r.Cost;
+                    netProfit2 += r.Profit2;
+
+                    rows.Add(new[]
+                    {
+                        r.Month,
+                        FormatShopPerfNumber(r.Qty),
+                        FormatShopPerfNumber(r.RPrice),
+                        FormatShopPerfNumber(r.Disc),
+                        FormatShopPerfNumber(r.Price),
+                        FormatShopPerfNumber(r.WsPrice),
+                        FormatShopPerfNumber(r.Stkt),
+                        FormatShopPerfNumber(r.Exp),
+                        FormatShopPerfNumber(r.Factory),
+                        FormatShopPerfNumber(r.Cash),
+                        FormatShopPerfNumber(r.Bank),
+                        FormatShopPerfNumber(r.Profit1),
+                        FormatShopPerfNumber(r.Cost),
+                        FormatShopPerfNumber(r.Profit2)
+                    });
                 }
 
                 var totalRow = new[]
@@ -495,6 +523,43 @@ namespace Empire_ERP.Infrastructure.Repositories
                 response.msgType = 2;
             }
             return response;
+        }
+
+        private static int GetShopPerfMonthCount(string duration)
+        {
+            return duration switch
+            {
+                "Last3Months" => 3,
+                "Last6Months" => 6,
+                _ => 1
+            };
+        }
+
+        private static HashSet<string> BuildAllowedShopPerfMonths(DateTime referenceDate, int monthCount)
+        {
+            var allowed = new HashSet<string>(StringComparer.Ordinal);
+            var cursor = new DateTime(referenceDate.Year, referenceDate.Month, 1);
+            for (int i = 0; i < monthCount; i++)
+            {
+                var m = cursor.AddMonths(-i);
+                allowed.Add($"{m.Year:D4}-{m.Month:D2}");
+            }
+            return allowed;
+        }
+
+        private static bool TryParseShopPerfMonth(string month, out DateTime monthDate)
+        {
+            monthDate = default;
+            if (string.IsNullOrWhiteSpace(month))
+            {
+                return false;
+            }
+            return DateTime.TryParseExact(
+                month.Trim(),
+                "MMM-yy",
+                System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.None,
+                out monthDate);
         }
 
         private static string FormatShopPerfNumber(decimal n)

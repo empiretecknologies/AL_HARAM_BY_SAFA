@@ -220,7 +220,7 @@ namespace Empire_ERP.Controllers
         }
 
         [HttpGet]
-        public JsonResult GetContractualAccounting(string fromDate, string toDate, string bcode = null)
+        public JsonResult GetContractualAccounting(string fromDate, string toDate, string bcode = null, string duration = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
@@ -228,7 +228,7 @@ namespace Empire_ERP.Controllers
             }
             var common = CommonHelper.GetValues(HttpContext);
             common.Branch = bcode ?? string.Empty;
-            var data = _dashboardService.GetContractualAccounting(common, fromDate, toDate);
+            var data = _dashboardService.GetContractualAccounting(common, fromDate, toDate, duration);
             return Json(data);
         }
 

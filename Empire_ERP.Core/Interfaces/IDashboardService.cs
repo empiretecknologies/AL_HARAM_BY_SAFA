@@ -18,7 +18,7 @@ namespace Empire_ERP.Core.Interfaces
         MyHttpResponseMessage GetVendorPayables(Common common, string fromDate, string toDate);
         MyHttpResponseMessage GetPendingSaleOrders(Common common, string fromDate, string toDate);
         MyHttpResponseMessage GetBranchWiseExpenditure(Common common, string fromDate, string toDate);
-        MyHttpResponseMessage GetContractualAccounting(Common common, string fromDate, string toDate);
+        MyHttpResponseMessage GetContractualAccounting(Common common, string fromDate, string toDate, string duration);
         MyHttpResponseMessage GetContractsResult(Common common, string fromDate, string toDate);
     }
 }
