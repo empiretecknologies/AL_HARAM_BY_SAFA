@@ -13,11 +13,13 @@ namespace Empire_ERP.Controllers
     {
         private readonly ILogger<HomeController> _logger;
         private readonly IConfiguration _configuration;
+        private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public HomeController(ILogger<HomeController> logger, IMenuService IMenuService, IConfiguration configuration ,IBaseService baseService) : base(IMenuService, baseService)
+        public HomeController(ILogger<HomeController> logger, IMenuService IMenuService, IConfiguration configuration, IBaseService baseService, IWebHostEnvironment webHostEnvironment) : base(IMenuService, baseService)
         {
             _logger = logger;
             _configuration = configuration;
+            _webHostEnvironment = webHostEnvironment;
         }
 
         public void StopApplication()
@@ -59,7 +61,8 @@ namespace Empire_ERP.Controllers
                 return RedirectToAction("Details", "Login");
             }
             ViewBag.HasDashboardAccess = CommonHelper.HasDashboardAccess(HttpContext);
-            return View();
+            var aboutUs = AboutUsContentReader.Load(_webHostEnvironment.WebRootPath);
+            return View(aboutUs);
         }
 
         public IActionResult Privacy()

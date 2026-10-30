@@ -1,6 +1,8 @@
-﻿@{
+﻿@model Empire_ERP.Models.AboutUsContent
+@{
 	ViewData["Title"] = "About Us";
 	Layout = "~/Views/Shared/_Layout.cshtml";
+	var about = Model ?? new Empire_ERP.Models.AboutUsContent();
 }
 
 <style>
@@ -290,96 +292,108 @@
 
 		<div class="about-hero">
 			<div class="about-hero-inner">
-				<span class="about-hero-kicker">About Us</span>
-				<h2>Peter Brown &amp; Sons</h2>
-				<p class="about-hero-tagline">A well-established kids clothing brand with over 40 years of experience — providing comfortable, stylish fashion for children through wholesale and retail across Pakistan.</p>
-				<div class="about-chips">
-					<span class="about-chip">Boys</span>
-					<span class="about-chip">Boys Ethnic</span>
-					<span class="about-chip">Girls</span>
-					<span class="about-chip">Girl Casuals &amp; Fancy</span>
-					<span class="about-chip">Baba Suits</span>
-					<span class="about-chip">Casual Wear</span>
-					<span class="about-chip">Party Wear</span>
-					<span class="about-chip">Formal Attire</span>
-				</div>
+				<span class="about-hero-kicker">@about.HeroKicker</span>
+				<h2>@about.HeroTitle</h2>
+				<p class="about-hero-tagline">@about.HeroTagline</p>
+				@if (about.Chips != null && about.Chips.Count > 0)
+				{
+					<div class="about-chips">
+						@foreach (var chip in about.Chips)
+						{
+							<span class="about-chip">@chip</span>
+						}
+					</div>
+				}
 			</div>
 		</div>
 
 		<div class="about-card about-card-accent">
 			<div class="about-card-header">
-				<h3>Who We Are</h3>
+				<h3>@about.WhoWeAreTitle</h3>
 			</div>
 			<div class="about-card-body">
-				<p>"Peter Brown and Sons" is a well-established kids clothing brand that has been providing high-quality clothing for over 40 years. Our business includes both wholesale and retail sales, across Pakistan. At "Peter Brown and Sons", we believe in providing the best possible clothing options for children that are both comfortable and stylish. Our clothing is designed to be both practical for everyday wear and fashionable for special occasions. We are offering a wide range of high-quality products that cater to the diverse needs and preferences of our customers. We have a large collection of casual wear, formal attire, and special occasion clothing.</p>
-				<p class="mb-0">We, as a kids fashion store, are providing excellent customer services, like a welcoming and inviting store environment, offering knowledgeable and helpful staff, and providing a seamless and convenient shopping experience. Peter Brown and Sons also focuses on marketing and branding — developing a strong online presence, using social media and online advertising, and participating in local events and community activities.</p>
+				@if (!string.IsNullOrWhiteSpace(about.WhoWeAreParagraph1))
+				{
+					<p>@about.WhoWeAreParagraph1</p>
+				}
+				@if (!string.IsNullOrWhiteSpace(about.WhoWeAreParagraph2))
+				{
+					<p class="mb-0">@about.WhoWeAreParagraph2</p>
+				}
 			</div>
 		</div>
 
-		<h3 class="about-section-title">Our Collection</h3>
-		<div class="row">
-			<div class="col-md-6 col-xl-3">
-				<div class="about-service-card">
-					<div class="about-service-icon"><i class="fa-solid fa-shirt"></i></div>
-					<h5>Boys</h5>
-					<p>A wide range of boys’ wear including shirts, baba suits, coat-pants, and smart casual outfits for everyday and outdoor occasions.</p>
-				</div>
+		@if (!string.IsNullOrWhiteSpace(about.ServicesTitle) || (about.Services != null && about.Services.Count > 0))
+		{
+			<h3 class="about-section-title">@about.ServicesTitle</h3>
+			<div class="row">
+				@foreach (var service in about.Services)
+				{
+					<div class="col-md-6 col-xl-3">
+						<div class="about-service-card">
+							<div class="about-service-icon"><i class="@service.Icon"></i></div>
+							<h5>@service.Title</h5>
+							<p>@service.Description</p>
+						</div>
+					</div>
+				}
 			</div>
-			<div class="col-md-6 col-xl-3">
-				<div class="about-service-card">
-					<div class="about-service-icon"><i class="fa-solid fa-user-tie"></i></div>
-					<h5>Boys Ethnic</h5>
-					<p>Ethnic and formal looks such as sherwanis, prince suits, waistcoat sets, and party wear crafted for weddings and special events.</p>
-				</div>
-			</div>
-			<div class="col-md-6 col-xl-3">
-				<div class="about-service-card">
-					<div class="about-service-icon"><i class="fa-solid fa-child-dress"></i></div>
-					<h5>Girls</h5>
-					<p>Girls’ suits and occasion wear including sharrara, farshi, angarkha, and fancy sets designed for comfort with a stylish finish.</p>
-				</div>
-			</div>
-			<div class="col-md-6 col-xl-3">
-				<div class="about-service-card">
-					<div class="about-service-icon"><i class="fa-solid fa-spa"></i></div>
-					<h5>Girl Casuals &amp; Fancy</h5>
-					<p>Casual and fancy girls’ clothing — frocks, casual suits, and party looks — practical for daily wear and fashionable for celebrations.</p>
-				</div>
-			</div>
-		</div>
+		}
 
-		<h3 class="about-section-title">Contact Us</h3>
+		@if (!string.IsNullOrWhiteSpace(about.ContactTitle))
+		{
+			<h3 class="about-section-title">@about.ContactTitle</h3>
+		}
 		<div class="about-contact">
 			<div class="about-contact-grid">
-				<div class="about-contact-item">
-					<span class="about-contact-icon"><i class="fa-solid fa-location-dot"></i></span>
-					<div>
-						<strong>Address</strong>
-						<span>Shop no. G33, City Towers and Shopping Mall, Mausmiat, University Road, Karachi. Shop no. 48-49, 1st Floor, Dolmen Mall, Tariq Road, Karachi.</span>
+				@if (!string.IsNullOrWhiteSpace(about.Address))
+				{
+					<div class="about-contact-item">
+						<span class="about-contact-icon"><i class="fa-solid fa-location-dot"></i></span>
+						<div>
+							<strong>@about.AddressLabel</strong>
+							<span>@about.Address</span>
+						</div>
 					</div>
-				</div>
+				}
 				<div>
-					<div class="about-contact-item">
-						<span class="about-contact-icon"><i class="fa-solid fa-phone"></i></span>
-						<div>
-							<strong>Phone</strong>
-							<span>021-34638877</span>
+					@if (!string.IsNullOrWhiteSpace(about.Phone))
+					{
+						<div class="about-contact-item">
+							<span class="about-contact-icon"><i class="fa-solid fa-phone"></i></span>
+							<div>
+								<strong>@about.PhoneLabel</strong>
+								<span>@about.Phone</span>
+							</div>
 						</div>
-					</div>
-					<div class="about-contact-item">
-						<span class="about-contact-icon"><i class="fa-solid fa-phone"></i></span>
-						<div>
-							<strong>Phone</strong>
-							<span>021-34537700</span>
+					}
+					@if (!string.IsNullOrWhiteSpace(about.Phone2))
+					{
+						<div class="about-contact-item">
+							<span class="about-contact-icon"><i class="fa-solid fa-phone"></i></span>
+							<div>
+								<strong>@about.Phone2Label</strong>
+								<span>@about.Phone2</span>
+							</div>
 						</div>
-					</div>
-					<div class="about-contact-item">
-						<span class="about-contact-icon"><i class="fa-solid fa-globe"></i></span>
-						<div>
-							<strong>Website</strong>
-							<a href="https://www.peterbrownandsons.com/" target="_blank" rel="noopener noreferrer">www.peterbrownandsons.com</a>
+					}
+					@if (!string.IsNullOrWhiteSpace(about.WebsiteUrl) || !string.IsNullOrWhiteSpace(about.WebsiteText))
+					{
+						<div class="about-contact-item">
+							<span class="about-contact-icon"><i class="fa-solid fa-globe"></i></span>
+							<div>
+								<strong>@about.WebsiteLabel</strong>
+								@if (!string.IsNullOrWhiteSpace(about.WebsiteUrl))
+								{
+									<a href="@about.WebsiteUrl" target="_blank" rel="noopener noreferrer">@(string.IsNullOrWhiteSpace(about.WebsiteText) ? about.WebsiteUrl : about.WebsiteText)</a>
+								}
+								else
+								{
+									<span>@about.WebsiteText</span>
+								}
+							</div>
 						</div>
-					</div>
+					}
 				</div>
 			</div>
 		</div>
