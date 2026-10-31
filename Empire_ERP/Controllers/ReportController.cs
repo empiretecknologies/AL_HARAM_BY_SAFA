@@ -32,7 +32,7 @@ namespace Empire_ERP.Controllers
 
             string fontPathRegular = Path.Combine(Environment.CurrentDirectory, "wwwroot\\fonts\\TCM_____.TTF");
             BaseFont bfRegular = BaseFont.CreateFont(fontPathRegular, BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
-            Font defaultFont = new Font(bfRegular, 9, Font.NORMAL, BaseColor.BLACK);
+            Font defaultFont = new Font(bfRegular, 11, Font.NORMAL, BaseColor.BLACK);
 
             Font GetFont(float size, int style, BaseColor color)
             {
@@ -146,7 +146,7 @@ namespace Empire_ERP.Controllers
                     formatted = char.ToUpper(formatted[0]) + formatted.Substring(1);
 
                 BaseFont bf = BaseFont.CreateFont(@"C:\Windows\Fonts\arialbd.ttf", BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
-                Font customBoldFont = new Font(bf, 7, Font.NORMAL, themeColor);
+                Font customBoldFont = new Font(bf, 9, Font.NORMAL, themeColor);
 
                 PdfPCell h = new PdfPCell(new Phrase(formatted, customBoldFont));
                 h.HorizontalAlignment = Element.ALIGN_CENTER;
@@ -227,7 +227,7 @@ namespace Empire_ERP.Controllers
                         grandTotals[col.ColumnName] += num;
 
                         string displayValue = string.IsNullOrWhiteSpace(val) || val == "0" ? "" : string.Format("{0:N0}", num);
-                        cell = new PdfPCell(new Phrase(displayValue, GetFont(7, Font.NORMAL, isTransactionColumn ? themeColor : BaseColor.BLACK)))
+                        cell = new PdfPCell(new Phrase(displayValue, GetFont(9, Font.NORMAL, isTransactionColumn ? themeColor : BaseColor.BLACK)))
                         { HorizontalAlignment = Element.ALIGN_RIGHT };
                     }
                     else
@@ -236,7 +236,7 @@ namespace Empire_ERP.Controllers
                         if (col.ColumnName.Contains("Date") && DateTime.TryParse(newVal, out DateTime parsedDate))
                             newVal = parsedDate.ToString("dd-MM-yy");
 
-                        cell = new PdfPCell(new Phrase(newVal, GetFont(7, Font.NORMAL, isTransactionColumn ? themeColor : BaseColor.BLACK)))
+                        cell = new PdfPCell(new Phrase(newVal, GetFont(9, Font.NORMAL, isTransactionColumn ? themeColor : BaseColor.BLACK)))
                         { HorizontalAlignment = Element.ALIGN_CENTER };
                     }
 
@@ -280,7 +280,7 @@ namespace Empire_ERP.Controllers
                 headerTable.SetWidths(new float[] { 60f, 20f, 20f });
 
                 BaseFont bf = BaseFont.CreateFont(@"C:\Windows\Fonts\arialbd.ttf", BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
-                Font customBoldFont = new Font(bf, 6.5f, Font.NORMAL, BaseColor.WHITE);
+                Font customBoldFont = new Font(bf, 8.5f, Font.NORMAL, BaseColor.WHITE);
 
                 PdfPCell titleCell = new PdfPCell(new Phrase($"{grid.ReportName}", customBoldFont))
                 { BackgroundColor = themeColor, Border = Rectangle.NO_BORDER, HorizontalAlignment = Element.ALIGN_LEFT, Padding = 5 };
@@ -347,9 +347,9 @@ namespace Empire_ERP.Controllers
 
             float fontSize = level switch
             {
-                0 => 8f, // Act Name
-                1 => 7f, // Party Name
-                _ => 6f  // Account Name or deeper
+                0 => 10f, // Act Name
+                1 => 9f, // Party Name
+                _ => 8f  // Account Name or deeper
             };
 
             Font font = new Font(bf, fontSize, Font.NORMAL, BaseColor.BLACK);
@@ -385,7 +385,7 @@ namespace Empire_ERP.Controllers
                 BaseFont.IDENTITY_H,
                 BaseFont.EMBEDDED);
 
-            Font customBoldFont = new Font(bf, 6.5f, Font.NORMAL, BaseColor.BLACK);
+            Font customBoldFont = new Font(bf, 8.5f, Font.NORMAL, BaseColor.BLACK);
 
             for (int i = 0; i < cols.Count; i++)
             {
@@ -414,7 +414,7 @@ namespace Empire_ERP.Controllers
                         val = string.Format("{0:N0}", totalValue);
                     }
 
-                    Font totalFont = new Font(bf, 6.5f, Font.NORMAL, textColor);
+                    Font totalFont = new Font(bf, 8.5f, Font.NORMAL, textColor);
                     cell = new PdfPCell(new Phrase(val, totalFont));
                     cell.HorizontalAlignment = Element.ALIGN_RIGHT;
                 }
@@ -596,7 +596,7 @@ namespace Empire_ERP.Controllers
                             }
 
                             // Add first group header (font size 8)
-                            Font firstGroupFont = new Font(bfBold, 7.5f, Font.NORMAL, BaseColor.BLACK);
+                            Font firstGroupFont = new Font(bfBold, 9.5f, Font.NORMAL, BaseColor.BLACK);
                             PdfPCell firstGroupCell = new PdfPCell(new Phrase($"{groupColumn} : {currentGroupValue}", firstGroupFont));
                             firstGroupCell.Colspan = visibleColumns.Count;
                             firstGroupCell.PaddingTop = 5;
@@ -623,7 +623,7 @@ namespace Empire_ERP.Controllers
 
                             table.AddCell(firstGroupCell);
 
-                            Font headerFont = new Font(bfBold, 7, Font.NORMAL, themeColor);
+                            Font headerFont = new Font(bfBold, 9, Font.NORMAL, themeColor);
                             foreach (var col in visibleColumns)
                             {
                                 string formatted = Regex.Replace(col.ColumnName, "([a-z])([A-Z])", "$1 $2");
@@ -656,7 +656,7 @@ namespace Empire_ERP.Controllers
                         else
                         {
                             // For subsequent group levels (level 1, 2, etc.), add group header (font size 7)
-                            Font subGroupFont = new Font(bfBold, 7f, Font.NORMAL, BaseColor.BLACK);
+                            Font subGroupFont = new Font(bfBold, 9f, Font.NORMAL, BaseColor.BLACK);
                             PdfPCell subGroupCell = new PdfPCell(new Phrase($"{groupColumn} : {currentGroupValue}", subGroupFont));
                             subGroupCell.Colspan = visibleColumns.Count;
                             subGroupCell.PaddingTop = 4;
@@ -744,7 +744,7 @@ namespace Empire_ERP.Controllers
                         }
 
                         cell = new PdfPCell(new Phrase(displayValue,
-                            GetFont(7, Font.NORMAL, textColor)))
+                            GetFont(9, Font.NORMAL, textColor)))
                         {
                             HorizontalAlignment = Element.ALIGN_RIGHT
                         };
@@ -756,7 +756,7 @@ namespace Empire_ERP.Controllers
                             newVal = parsedDate.ToString("dd-MM-yy");
 
                         cell = new PdfPCell(new Phrase(newVal,
-                            GetFont(7, Font.NORMAL, isTransactionColumn ? themeColor : BaseColor.BLACK)))
+                            GetFont(9, Font.NORMAL, isTransactionColumn ? themeColor : BaseColor.BLACK)))
                         {
                             HorizontalAlignment = Element.ALIGN_CENTER
                         };
@@ -844,13 +844,13 @@ namespace Empire_ERP.Controllers
             header.TotalWidth = document.PageSize.Width - document.LeftMargin - document.RightMargin;
             header.SetWidths(new float[] { 33, 33, 33 });
 
-            PdfPCell companyCell = new PdfPCell(new Phrase(CompanyName, GetFont(13, Font.BOLD, themeColor)));
+            PdfPCell companyCell = new PdfPCell(new Phrase(CompanyName, GetFont(15, Font.BOLD, themeColor)));
             companyCell.Colspan = 3;
             companyCell.Border = Rectangle.NO_BORDER;
             companyCell.HorizontalAlignment = Element.ALIGN_LEFT;
             header.AddCell(companyCell);
 
-            PdfPCell reportCell = new PdfPCell(new Phrase(ReportName, GetFont(9, Font.BOLD, themeColor)));
+            PdfPCell reportCell = new PdfPCell(new Phrase(ReportName, GetFont(11, Font.BOLD, themeColor)));
             reportCell.Colspan = 3;
             reportCell.Border = Rectangle.NO_BORDER;
             reportCell.HorizontalAlignment = Element.ALIGN_LEFT;
@@ -862,17 +862,17 @@ namespace Empire_ERP.Controllers
             spacer.FixedHeight = 3f;
             header.AddCell(spacer);
 
-            PdfPCell bg1 = new PdfPCell(new Phrase("From : " + FromDate, GetFont(8, Font.NORMAL, BaseColor.WHITE)));
+            PdfPCell bg1 = new PdfPCell(new Phrase("From : " + FromDate, GetFont(10, Font.NORMAL, BaseColor.WHITE)));
             bg1.BackgroundColor = themeColor;
             bg1.Border = Rectangle.NO_BORDER;
             header.AddCell(bg1);
 
-            PdfPCell bg2 = new PdfPCell(new Phrase("To : " + ToDate, GetFont(8, Font.NORMAL, BaseColor.WHITE)));
+            PdfPCell bg2 = new PdfPCell(new Phrase("To : " + ToDate, GetFont(10, Font.NORMAL, BaseColor.WHITE)));
             bg2.BackgroundColor = themeColor;
             bg2.Border = Rectangle.NO_BORDER;
             header.AddCell(bg2);
 
-            PdfPCell bg3 = new PdfPCell(new Phrase("", GetFont(8, Font.NORMAL, BaseColor.WHITE)));
+            PdfPCell bg3 = new PdfPCell(new Phrase("", GetFont(10, Font.NORMAL, BaseColor.WHITE)));
             bg3.BackgroundColor = themeColor;
             bg3.Border = Rectangle.NO_BORDER;
             header.AddCell(bg3);
@@ -894,8 +894,8 @@ namespace Empire_ERP.Controllers
             lineCell.PaddingBottom = 2; // Reduced padding to minimize space
             header.AddCell(lineCell);
 
-            PdfPCell pd1 = new PdfPCell(new Phrase("Printed Date : " + PrintedDate, GetFont(8, Font.NORMAL, BaseColor.WHITE))) { BackgroundColor = themeColor, Border = Rectangle.NO_BORDER };
-            PdfPCell pd2 = new PdfPCell(new Phrase("Time : " + PrintedTime, GetFont(8, Font.NORMAL, BaseColor.WHITE))) { BackgroundColor = themeColor, Border = Rectangle.NO_BORDER };
+            PdfPCell pd1 = new PdfPCell(new Phrase("Printed Date : " + PrintedDate, GetFont(10, Font.NORMAL, BaseColor.WHITE))) { BackgroundColor = themeColor, Border = Rectangle.NO_BORDER };
+            PdfPCell pd2 = new PdfPCell(new Phrase("Time : " + PrintedTime, GetFont(10, Font.NORMAL, BaseColor.WHITE))) { BackgroundColor = themeColor, Border = Rectangle.NO_BORDER };
             PdfPCell pageCell = new PdfPCell()
             {
                 BackgroundColor = themeColor,
@@ -903,7 +903,7 @@ namespace Empire_ERP.Controllers
                 HorizontalAlignment = Element.ALIGN_RIGHT,
                 CellEvent = new PageNumberCellEvent(
                     totalPages,
-                    GetFont(8, Font.NORMAL, BaseColor.WHITE),
+                    GetFont(10, Font.NORMAL, BaseColor.WHITE),
                     writer.PageNumber   // 👈 CURRENT PAGE injected here
                 )
             };
@@ -919,7 +919,7 @@ namespace Empire_ERP.Controllers
         public override void OnCloseDocument(PdfWriter writer, Document document)
         {
             totalPages.BeginText();
-            totalPages.SetFontAndSize(DefaultFont.BaseFont, 8);
+            totalPages.SetFontAndSize(DefaultFont.BaseFont, 10);
             totalPages.SetColorFill(BaseColor.WHITE);
             totalPages.SetTextMatrix(0, 0);
 
