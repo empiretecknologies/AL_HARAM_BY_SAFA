@@ -26,7 +26,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                         new DashboardKpi { Key = "cash", Title = "Cash Position", Value = "Rs. 0", RawValue = 0, Format = "rs", Caption = "In Hand", Icon = "fa-solid fa-money-bill-1", Css = "kpi-teal" },
                         new DashboardKpi { Key = "receivables", Title = "Receivables", Value = "Rs. 0", RawValue = 0, Format = "rs", Caption = "Outstanding", Icon = "fa-solid fa-users", Css = "kpi-violet" },
                         new DashboardKpi { Key = "payables", Title = "Payables", Value = "Rs. 0", RawValue = 0, Format = "rs", Caption = "Outstanding", Icon = "fa-solid fa-file-invoice", Css = "kpi-navy" },
-                        new DashboardKpi { Key = "inventory", Title = "Inventory", Value = "0 kg", RawValue = 0, Format = "kg", Caption = "Total Stock", Icon = "fa-solid fa-box", Css = "kpi-blue" },
+                        new DashboardKpi { Key = "inventory", Title = "Inventory", Value = "0", RawValue = 0, Format = "kg", Caption = "Total Stock", Icon = "fa-solid fa-box", Css = "kpi-blue" },
                         new DashboardKpi { Key = "creditInvoice", Title = "Credit Invoice", Value = "Rs. 0", RawValue = 0, Format = "rs", Caption = "Invoices", Icon = "fa-solid fa-file-invoice-dollar", Css = "kpi-violet" }
                     },
                     DailySales = new List<DashboardChartPoint>(),
@@ -809,7 +809,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                     SqlDataReader reader = command.ExecuteReader();
                     while (reader.Read())
                     {
-                        string name = reader["CATEGORY"] == DBNull.Value ? "" : Convert.ToString(reader["CATEGORY"]) ?? "";
+                        string name = reader["ITEM_NAME"] == DBNull.Value ? "" : Convert.ToString(reader["ITEM_NAME"]) ?? "";
                         decimal netAmt = reader["NET_AMT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["NET_AMT"]);
                         decimal percentage = reader["PERCENTAGE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["PERCENTAGE"]);
                         if (string.IsNullOrWhiteSpace(name))

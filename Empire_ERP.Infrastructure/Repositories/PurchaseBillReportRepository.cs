@@ -99,7 +99,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                 List<CustomPurchaseBillReport> jsonDataResult = new List<CustomPurchaseBillReport>();
                 using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                 {
-                    string query = "SELECT M.TRAN_ID, M.V_DATE, M.VOUCHER_NO , M.REF, PT.PARTY_NAME , M.ACT_CODE, M.REMARKS, IT.ITEM_NAME, D.QTY, U.GROUP_NAME AS UNIT, D.QTY2, D.BAL_QTY, D.RATE, D.AMT, D.DISC, " +
+                    string query = "SELECT M.TRAN_ID, M.V_DATE, M.VOUCHER_NO , M.REF, PT.PARTY_NAME , M.ACT_CODE, M.REMARKS+' - '+D.DT_DESC AS REMARKS , IT.ITEM_NAME, D.QTY, U.GROUP_NAME AS UNIT, D.QTY2, D.BAL_QTY, D.RATE, D.AMT, D.DISC, " +
                             $"D.DISC_AMT, D.TAX , D.TAX_AMT, D.NET_AMT,M.MENU_ID, MB.MENU_PAGE, MB.MENU_PARENT_CODE FROM {table} M " +
                             $"LEFT OUTER JOIN {detailTable} D ON D.TRAN_ID = M.TRAN_ID AND D.BCODE = M.BCODE AND D.PERIOD_ID = M.PERIOD_ID " +
                             $"LEFT OUTER JOIN TBL_ITEMSMASTER IT ON IT.ITEM_CODE = D.ITEM_CODE " +

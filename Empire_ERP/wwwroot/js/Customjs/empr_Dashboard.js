@@ -597,7 +597,7 @@ var empr_Dashboard = {
         var abs = Math.abs(n).toLocaleString('en-US');
         var num = negative ? '(' + abs + ')' : abs;
         if (format === 'kg') {
-            return num + ' kg';
+            return num + ' Pcs';
         }
         if (format === 'int') {
             return num;
