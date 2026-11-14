@@ -418,6 +418,10 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    .empr-dashboard .dash-row-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .empr-dashboard .dash-row-last {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -796,6 +800,7 @@
     }
 
     .empr-dashboard .dash-row-3,
+    .empr-dashboard .dash-row-2,
     .empr-dashboard .dash-row-last {
         grid-template-columns: minmax(0, 1fr);
     }

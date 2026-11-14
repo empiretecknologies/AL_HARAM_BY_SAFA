@@ -57,13 +57,20 @@ namespace Empire_ERP.Infrastructure.Repositories
                         {
                             var row = new
                             {
-                                ACT_NAME = Convert.ToString(reader["ACT_NAME"]),
-                                POSTYPE = Convert.ToString(reader["POS_TYPE"]),
-                                BALANCED = Convert.ToDouble(reader["BALANCE"]) == 0 ? "" : reader["BALANCE"],
-                                QTY = Convert.ToDouble(reader["QTY"]) == 0 ? "" : reader["QTY"],
-                                RATE = Convert.ToDouble(reader["RATE"]) == 0 ? "" : reader["RATE"],
-                                DISC = Convert.ToDouble(reader["DISC"]) == 0 ? "" : reader["DISC"],
-                                VCTYPE = Convert.ToString(reader["VC_TYPE"]),
+                                //ACT_NAME = reader["ACT_NAME"] == DBNull.Value ? "" : Convert.ToString(reader["ACT_NAME"]),
+                                //POSTYPE = Convert.ToString(reader["POS_TYPE"]),
+                                //BALANCED = Convert.ToDouble(reader["BALANCE"]) == 0 ? "" : reader["BALANCE"],
+                                //QTY = Convert.ToDouble(reader["QTY"]) == 0 ? "" : reader["QTY"],
+                                //RATE = Convert.ToDouble(reader["RATE"]) == 0 ? "" : reader["RATE"],
+                                //DISC = Convert.ToDouble(reader["DISC"]) == 0 ? "" : reader["DISC"],
+                                //VCTYPE = Convert.ToString(reader["VC_TYPE"]),
+                                ACT_NAME = reader["ACT_NAME"] == DBNull.Value ? "" : Convert.ToString(reader["ACT_NAME"]),
+                                POSTYPE = reader["POS_TYPE"] == DBNull.Value ? "" : Convert.ToString(reader["POS_TYPE"]),
+                                BALANCED = reader["BALANCE"] == DBNull.Value || Convert.ToDouble(reader["BALANCE"]) == 0 ? "" : (object)Convert.ToDouble(reader["BALANCE"]),
+                                QTY = reader["QTY"] == DBNull.Value || Convert.ToDouble(reader["QTY"]) == 0 ? "" : (object)Convert.ToDouble(reader["QTY"]),
+                                RATE = reader["RATE"] == DBNull.Value || Convert.ToDouble(reader["RATE"]) == 0 ? "" : (object)Convert.ToDouble(reader["RATE"]),
+                                DISC = reader["DISC"] == DBNull.Value || Convert.ToDouble(reader["DISC"]) == 0 ? "" : (object)Convert.ToDouble(reader["DISC"]),
+                                VCTYPE = reader["VC_TYPE"] == DBNull.Value ? "" : Convert.ToString(reader["VC_TYPE"]),
 
                             };
                             jsonDataResult.Add(row);
