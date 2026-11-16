@@ -16,69 +16,109 @@ namespace Empire_ERP.Core.Services
             return _dashboardRepository.GetDashboard(common, duration);
         }
 
-        public MyHttpResponseMessage GetBankPosition(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetTotalSalesKpi(Common common, string fromDate, string toDate)
         {
-            return _dashboardRepository.GetBankPosition(common, fromDate, toDate);
+            return _dashboardRepository.GetTotalSalesKpi(common, fromDate, toDate);
         }
 
-        public MyHttpResponseMessage GetCashPosition(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetCashSales(Common common, string fromDate, string toDate)
         {
-            return _dashboardRepository.GetCashPosition(common, fromDate, toDate);
+            return _dashboardRepository.GetCashSales(common, fromDate, toDate);
         }
 
-        public MyHttpResponseMessage GetReceivables(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetCardSales(Common common, string fromDate, string toDate)
         {
-            return _dashboardRepository.GetReceivables(common, fromDate, toDate);
+            return _dashboardRepository.GetCardSales(common, fromDate, toDate);
         }
 
-        public MyHttpResponseMessage GetPayables(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetTotalBills(Common common, string fromDate, string toDate)
         {
-            return _dashboardRepository.GetPayables(common, fromDate, toDate);
+            return _dashboardRepository.GetTotalBills(common, fromDate, toDate);
         }
 
-        public MyHttpResponseMessage GetInventory(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetShopWiseSales(Common common, string fromDate, string toDate)
         {
-            return _dashboardRepository.GetInventory(common, fromDate, toDate);
+            return _dashboardRepository.GetShopWiseSales(common, fromDate, toDate);
         }
 
-        public MyHttpResponseMessage GetSaleOrders(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetSalesTrend(Common common, string fromDate, string toDate)
         {
-            return _dashboardRepository.GetSaleOrders(common, fromDate, toDate);
+            return _dashboardRepository.GetSalesTrend(common, fromDate, toDate);
         }
 
-        public MyHttpResponseMessage GetTotalSales(Common common, string fromDate, string toDate, string duration)
+        public MyHttpResponseMessage GetCategoryWiseSales(Common common, string fromDate, string toDate)
         {
-            return _dashboardRepository.GetTotalSales(common, fromDate, toDate, duration);
+            return _dashboardRepository.GetCategoryWiseSales(common, fromDate, toDate);
         }
 
-        public MyHttpResponseMessage GetSalesByCategory(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetTopPerformingShops(Common common, string fromDate, string toDate)
         {
-            return _dashboardRepository.GetSalesByCategory(common, fromDate, toDate);
+            return _dashboardRepository.GetTopPerformingShops(common, fromDate, toDate);
         }
 
-        public MyHttpResponseMessage GetDailyReceived(Common common, string fromDate, string toDate, string duration)
+        public MyHttpResponseMessage GetLowestPerformingShops(Common common, string fromDate, string toDate)
         {
-            return _dashboardRepository.GetDailyReceived(common, fromDate, toDate, duration);
+            return _dashboardRepository.GetLowestPerformingShops(common, fromDate, toDate);
         }
 
-        public MyHttpResponseMessage GetBuyerReceivables(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetPaymentMethodAnalysis(Common common, string fromDate, string toDate)
         {
-            return _dashboardRepository.GetBuyerReceivables(common, fromDate, toDate);
+            return _dashboardRepository.GetPaymentMethodAnalysis(common, fromDate, toDate);
         }
 
-        public MyHttpResponseMessage GetVendorPayables(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetShopWiseCustomerCount(Common common, string fromDate, string toDate)
         {
-            return _dashboardRepository.GetVendorPayables(common, fromDate, toDate);
+            return _dashboardRepository.GetShopWiseCustomerCount(common, fromDate, toDate);
+        }
+
+        public MyHttpResponseMessage GetShopWiseReturnCount(Common common, string fromDate, string toDate)
+        {
+            return _dashboardRepository.GetShopWiseReturnCount(common, fromDate, toDate);
+        }
+
+        public MyHttpResponseMessage GetAverageBillValue(Common common, string fromDate, string toDate)
+        {
+            return _dashboardRepository.GetAverageBillValue(common, fromDate, toDate);
+        }
+
+        public MyHttpResponseMessage GetSizeWiseStock(Common common, string fromDate, string toDate)
+        {
+            return _dashboardRepository.GetSizeWiseStock(common, fromDate, toDate);
+        }
+
+        public MyHttpResponseMessage GetColorWiseStock(Common common, string fromDate, string toDate)
+        {
+            return _dashboardRepository.GetColorWiseStock(common, fromDate, toDate);
+        }
+
+        public MyHttpResponseMessage GetCategoryWiseStock(Common common, string fromDate, string toDate)
+        {
+            return _dashboardRepository.GetCategoryWiseStock(common, fromDate, toDate);
+        }
+
+        public MyHttpResponseMessage GetLowStockAlerts(Common common, string fromDate, string toDate)
+        {
+            return _dashboardRepository.GetLowStockAlerts(common, fromDate, toDate);
+        }
+
+        public MyHttpResponseMessage GetTopSellingItems(Common common, string fromDate, string toDate)
+        {
+            return _dashboardRepository.GetTopSellingItems(common, fromDate, toDate);
+        }
+
+        public MyHttpResponseMessage GetStockByShop(Common common, string fromDate, string toDate)
+        {
+            return _dashboardRepository.GetStockByShop(common, fromDate, toDate);
+        }
+
+        public MyHttpResponseMessage GetTotalStock(Common common, string fromDate, string toDate)
+        {
+            return _dashboardRepository.GetTotalStock(common, fromDate, toDate);
         }
 
         public MyHttpResponseMessage GetPendingSaleOrders(Common common, string fromDate, string toDate)
         {
             return _dashboardRepository.GetPendingSaleOrders(common, fromDate, toDate);
-        }
-
-        public MyHttpResponseMessage GetBranchWiseExpenditure(Common common, string fromDate, string toDate)
-        {
-            return _dashboardRepository.GetBranchWiseExpenditure(common, fromDate, toDate);
         }
 
         public MyHttpResponseMessage GetContractualAccounting(Common common, string fromDate, string toDate, string duration)

@@ -1,14 +1,21 @@
-/* Dashboard tab (static UI). All rules are scoped under .empr-dashboard */
+/* Dashboard tab. All rules are scoped under .empr-dashboard */
 .empr-dashboard {
-    --dash-blue: #055a87;
-    --dash-navy: #04003b;
+    --dash-blue: #2F80ED;
+    --dash-navy: #0B3C6E;
     --dash-violet: #7f76ff;
+    --dash-teal: #1f8a8a;
+    --dash-orange: #e67e22;
+    --dash-red: #c0392b;
+    --dash-stock: #0B3C6E;
     --dash-light: #d2e1e9;
     --dash-text: #1f2d3d;
     --dash-muted: #6b7a88;
     --dash-border: #e3eaf0;
+    --dash-head-grey: #EEF2F6;
+    --card-accent: #0B3C6E;
     font-family: 'Poppins', sans-serif;
     color: var(--dash-text);
+    background: transparent;
     padding-bottom: 10px;
 }
 
@@ -282,35 +289,28 @@
         border-radius: 50%;
         color: var(--dash-blue);
         font-size: 14px;
-        background: rgb(5 90 135 / 8%);
+        background: rgb(47 128 237 / 10%);
         transition: background 0.15s ease, color 0.15s ease;
     }
 
         .empr-dashboard .dash-refresh:hover {
-            background: rgb(5 90 135 / 16%);
+            background: rgb(47 128 237 / 18%);
             color: var(--dash-navy);
         }
 
     /* KPI cards */
-    .empr-dashboard .dash-kpis {
-        display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 14px;
-        margin-bottom: 16px;
-    }
-
     .empr-dashboard .dash-kpi {
         background: #fff;
         border: 1px solid var(--dash-border);
-        border-top: 3px solid var(--kpi-color, var(--dash-blue));
-        border-radius: 8px;
-        padding: 14px;
-        box-shadow: 0 5px 11px 0 rgb(51 51 51 / 8%);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 8px 18px rgb(11 60 110 / 7%);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         gap: 10px;
         min-width: 0;
+        height: 100%;
         position: relative;
     }
 
@@ -328,23 +328,19 @@
     }
 
     .empr-dashboard .kpi-blue {
-        --kpi-color: #055a87;
-        --kpi-tint: rgb(5 90 135 / 12%);
+        --kpi-color: #2F80ED;
     }
 
     .empr-dashboard .kpi-teal {
         --kpi-color: #1f8a8a;
-        --kpi-tint: rgb(31 138 138 / 12%);
     }
 
     .empr-dashboard .kpi-violet {
         --kpi-color: #7f76ff;
-        --kpi-tint: rgb(127 118 255 / 14%);
     }
 
-    .empr-dashboard .kpi-navy {
-        --kpi-color: #04003b;
-        --kpi-tint: rgb(4 0 59 / 10%);
+    .empr-dashboard .kpi-orange {
+        --kpi-color: #e67e22;
     }
 
     .empr-dashboard .dash-kpi-top {
@@ -357,9 +353,9 @@
         flex: 0 0 44px;
         width: 44px;
         height: 44px;
-        border-radius: 10px;
-        background: var(--kpi-tint);
-        color: var(--kpi-color);
+        border-radius: 12px;
+        background: var(--kpi-color);
+        color: #fff;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -368,6 +364,7 @@
 
     .empr-dashboard .dash-kpi-text {
         min-width: 0;
+        flex: 1;
     }
 
         .empr-dashboard .dash-kpi-text h4 {
@@ -378,7 +375,7 @@
         }
 
         .empr-dashboard .dash-kpi-text h3 {
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 700;
             margin: 2px 0 0;
             white-space: nowrap;
@@ -390,9 +387,20 @@
             color: #c0392b;
         }
 
-        .empr-dashboard .dash-kpi-text small {
+        .empr-dashboard .dash-kpi-text small,
+        .empr-dashboard .dash-kpi-pct {
             font-size: 11px;
             color: var(--dash-muted);
+        }
+
+        .empr-dashboard .dash-kpi-pct.dash-pct-up {
+            color: #1f8a4c;
+            font-weight: 600;
+        }
+
+        .empr-dashboard .dash-kpi-pct.dash-pct-down {
+            color: #c0392b;
+            font-weight: 600;
         }
 
     .empr-dashboard .dash-link {
@@ -407,67 +415,49 @@
             margin-left: 3px;
         }
 
-    /* Rows */
-    .empr-dashboard .dash-row {
-        display: grid;
-        gap: 14px;
-        margin-bottom: 16px;
-    }
-
-    .empr-dashboard .dash-row-3 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .empr-dashboard .dash-row-2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .empr-dashboard .dash-row-last {
-        grid-template-columns: minmax(0, 1fr);
+    .empr-dashboard .dash-alert-link {
+        display: inline-block;
+        margin-top: 10px;
+        color: var(--dash-red, #c0392b);
+        font-weight: 600;
     }
 
     /* Cards */
     .empr-dashboard .dash-card {
         background: #fff;
         border: 1px solid var(--dash-border);
-        border-radius: 8px;
-        box-shadow: 0 5px 11px 0 rgb(51 51 51 / 8%);
+        border-radius: 14px;
+        box-shadow: 0 8px 18px rgb(11 60 110 / 7%);
         display: flex;
         flex-direction: column;
         min-width: 0;
+        height: 100%;
         position: relative;
+        overflow: hidden;
     }
 
-    /* Match chart-row height: head + body padding + .dash-chart (240px) */
-    .empr-dashboard .dash-card-buyer-receivables,
-    .empr-dashboard .dash-card-vendor-payables,
-    .empr-dashboard .dash-card-pending-sale-orders,
-    .empr-dashboard .dash-card-branch-expenditure,
-    .empr-dashboard .dash-card-contractual-accounting,
-    .empr-dashboard .dash-card-contracts-result {
-        height: 299px;
-        min-height: 299px;
-        max-height: 299px;
+    /* Header colors: first 3 grey, remaining blue */
+    .empr-dashboard .dash-card-shop-sales,
+    .empr-dashboard .dash-card-sales-trend,
+    .empr-dashboard .dash-card-category-sales {
+        --card-accent: var(--dash-head-grey);
+        --card-head-text: #0B3C6E;
     }
 
-    .empr-dashboard .dash-card-buyer-receivables .dash-card-body.dash-table-wrap,
-    .empr-dashboard .dash-card-vendor-payables .dash-card-body.dash-table-wrap,
-    .empr-dashboard .dash-card-pending-sale-orders .dash-card-body.dash-table-wrap,
-    .empr-dashboard .dash-card-branch-expenditure .dash-card-body.dash-table-wrap,
-    .empr-dashboard .dash-card-contractual-accounting .dash-card-body.dash-table-wrap {
-        flex: 1;
-        min-height: 0;
-        overflow: auto;
-    }
-
-    .empr-dashboard .dash-card-contracts-result .dash-card-body {
-        flex: 1;
-        min-height: 0;
-        overflow: auto;
-    }
-
-    .empr-dashboard .dash-card-contractual-accounting {
-        grid-column: 1 / -1;
+    .empr-dashboard .dash-card-top-shops,
+    .empr-dashboard .dash-card-lowest-shops,
+    .empr-dashboard .dash-card-payment-method,
+    .empr-dashboard .dash-card-shop-customers,
+    .empr-dashboard .dash-card-shop-returns,
+    .empr-dashboard .dash-card-avg-bill,
+    .empr-dashboard .dash-card-size-stock,
+    .empr-dashboard .dash-card-color-stock,
+    .empr-dashboard .dash-card-category-stock,
+    .empr-dashboard .dash-card-low-stock,
+    .empr-dashboard .dash-card-top-items,
+    .empr-dashboard .dash-card-stock-by-shop {
+        --card-accent: #0B3C6E;
+        --card-head-text: #fff;
     }
 
     .empr-dashboard .dash-chart-loader {
@@ -477,40 +467,82 @@
         align-items: center;
         justify-content: center;
         background: rgb(255 255 255 / 72%);
-        border-radius: 8px;
+        border-radius: 12px;
         z-index: 2;
         color: var(--dash-blue);
         font-size: 18px;
+    }
+
+    .empr-dashboard .dash-legend-scroll {
+        max-height: 160px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .empr-dashboard .dash-card-list .dash-card-body {
+        display: flex;
+        flex-direction: column;
     }
 
     .empr-dashboard .dash-card-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
-        padding: 12px 16px 0;
+        gap: 10px;
+        width: 100%;
+        margin: 0;
+        padding: 11px 16px;
+        background: var(--card-accent, #0B3C6E);
+        border: 0;
+        border-radius: 0;
+        box-sizing: border-box;
     }
 
         .empr-dashboard .dash-card-head h5 {
-            font-size: 14px;
-            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
             margin: 0;
-            color: var(--dash-navy);
+            padding: 0;
+            background: transparent !important;
+            color: var(--card-head-text, #fff) !important;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.25;
+            min-width: 0;
+            border-radius: 0;
         }
 
             .empr-dashboard .dash-card-head h5 i {
-                color: var(--dash-blue);
-                margin-right: 6px;
+                color: var(--card-head-text, #fff) !important;
+                margin-right: 0;
+                font-size: 13px;
             }
 
-            .empr-dashboard .dash-card-head h5 small {
-                font-size: 11px;
-                font-weight: 500;
-                color: var(--dash-muted);
-            }
+    .empr-dashboard .dash-view-details {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--card-head-text, #fff) !important;
+        white-space: nowrap;
+        flex-shrink: 0;
+        opacity: 0.95;
+    }
+
+        .empr-dashboard .dash-view-details:hover {
+            color: var(--card-head-text, #fff) !important;
+            opacity: 1;
+        }
+
+        .empr-dashboard .dash-view-details i {
+            font-size: 10px;
+            color: var(--card-head-text, #fff) !important;
+        }
 
     .empr-dashboard .dash-card-body {
-        padding: 10px 16px 14px;
+        padding: 12px 16px 16px;
         flex: 1;
         min-width: 0;
     }
@@ -520,57 +552,42 @@
         height: 240px;
     }
 
+    .empr-dashboard .dash-chart-sm {
+        height: 200px;
+    }
+
+    .empr-dashboard .dash-chart-modal,
+    #dashSizeStockAll.dash-chart,
+    #dashCategoryStockAll.dash-chart {
+        width: 100%;
+        height: 420px;
+    }
+
     /* Doughnut blocks */
     .empr-dashboard .dash-donut-wrap {
         display: flex;
         align-items: center;
         gap: 14px;
+        min-height: 170px;
     }
 
     .empr-dashboard .dash-donut {
         position: relative;
-        flex: 0 0 170px;
-        width: 170px;
-        height: 170px;
+        flex: 0 0 150px;
+        width: 150px;
+        height: 150px;
+        max-width: 100%;
     }
 
         .empr-dashboard .dash-donut.dash-donut-sm {
-            flex-basis: 130px;
-            width: 130px;
-            height: 130px;
+            flex-basis: 120px;
+            width: 120px;
+            height: 120px;
         }
 
     .empr-dashboard .dash-chart-donut {
         width: 100%;
         height: 100%;
-    }
-
-    .empr-dashboard .dash-donut-center {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        pointer-events: none;
-        text-align: center;
-    }
-
-        .empr-dashboard .dash-donut-center small {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--dash-navy);
-        }
-
-        .empr-dashboard .dash-donut-center span {
-            font-size: 10px;
-            color: var(--dash-muted);
-        }
-
-    .empr-dashboard .dash-donut-sm .dash-donut-center span {
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--dash-navy);
     }
 
     .empr-dashboard .dash-legend {
@@ -579,12 +596,6 @@
         padding: 0;
         flex: 1;
         min-width: 0;
-    }
-
-    .empr-dashboard .dash-legend-scroll {
-        max-height: 160px;
-        overflow-y: auto;
-        padding-right: 4px;
     }
 
         .empr-dashboard .dash-legend li {
@@ -610,45 +621,6 @@
                 font-weight: 600;
             }
 
-    .empr-dashboard .dash-contracts {
-        margin-bottom: 12px;
-    }
-
-    .empr-dashboard .dash-tiles {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-
-    .empr-dashboard .dash-tile {
-        border-radius: 8px;
-        padding: 10px 12px;
-        border: 1px solid transparent;
-    }
-
-        .empr-dashboard .dash-tile small {
-            display: block;
-            font-size: 11px;
-            font-weight: 500;
-        }
-
-        .empr-dashboard .dash-tile b {
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-    .empr-dashboard .dash-tile-profit {
-        background: rgb(5 90 135 / 8%);
-        border-color: rgb(5 90 135 / 25%);
-        color: var(--dash-blue);
-    }
-
-    .empr-dashboard .dash-tile-loss {
-        background: rgb(192 57 43 / 8%);
-        border-color: rgb(192 57 43 / 25%);
-        color: #c0392b;
-    }
-
     /* Tables */
     .empr-dashboard .dash-table-wrap {
         overflow-x: auto;
@@ -661,40 +633,10 @@
         font-size: 12px;
     }
 
-    .empr-dashboard .dash-table-wide {
-        min-width: 720px;
-    }
-
-    #dashContractualAccounting.dash-table-wide,
-    #dashContractualAccountingAll.dash-table-wide {
-        min-width: 1600px;
-    }
-
-    #dashContractualAccountingModal .dash-table-wrap {
-        overflow-x: auto;
-    }
-
-    #dashBuyerReceivablesModal .dash-table-wrap,
-    #dashVendorPayablesModal .dash-table-wrap {
-        overflow-x: auto;
-    }
-
-    #dashBuyerReceivablesModal .dash-table-wide,
-    #dashVendorPayablesModal .dash-table-wide {
-        min-width: 720px;
-    }
-
-    .empr-dashboard .dash-cell-negative,
-    #dashBuyerReceivablesModal .dash-cell-negative,
-    #dashVendorPayablesModal .dash-cell-negative {
-        color: #c0392b;
-        font-weight: 600;
-    }
-
         .empr-dashboard .dash-table th {
             font-weight: 600;
             color: var(--dash-muted);
-            background: rgb(5 90 135 / 6%);
+            background: rgb(47 128 237 / 7%);
             text-align: left;
             padding: 8px 10px;
             white-space: nowrap;
@@ -706,109 +648,127 @@
             white-space: nowrap;
         }
 
+        .empr-dashboard .dash-table tbody tr:nth-child(even) td {
+            background: rgb(47 128 237 / 4%);
+        }
+
         .empr-dashboard .dash-table tbody tr:last-child td {
             border-bottom: 0;
         }
 
-    .empr-dashboard .dash-badge {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 600;
-        padding: 3px 10px;
-        border-radius: 12px;
-    }
-
-    .empr-dashboard .dash-badge-red {
-        background: rgb(192 57 43 / 12%);
+    .empr-dashboard .dash-cell-negative {
         color: #c0392b;
+        font-weight: 600;
     }
 
-    .empr-dashboard .dash-badge-amber {
-        background: rgb(230 150 20 / 15%);
-        color: #b87400;
-    }
-
-    .empr-dashboard .dash-badge-green {
-        background: rgb(0 128 0 / 12%);
-        color: green;
-    }
-
-    .empr-dashboard .dash-badge-blue {
-        background: rgb(5 90 135 / 12%);
-        color: var(--dash-blue);
-    }
-
-    /* Quick access */
-    .empr-dashboard .dash-quick {
+    .empr-dashboard .dash-static-list {
         list-style: none;
         margin: 0;
         padding: 0;
     }
 
-        .empr-dashboard .dash-quick li + li {
-            margin-top: 6px;
-        }
-
-        .empr-dashboard .dash-quick a {
+        .empr-dashboard .dash-static-list li {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
             font-size: 12px;
-            font-weight: 500;
-            color: var(--dash-navy);
-            border: 1px solid var(--dash-border);
-            border-radius: 6px;
-            padding: 8px 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--dash-border);
         }
 
-            .empr-dashboard .dash-quick a:hover {
-                background: rgb(5 90 135 / 8%);
-                border-color: var(--dash-blue);
+            .empr-dashboard .dash-static-list li:last-child {
+                border-bottom: 0;
             }
 
-            .empr-dashboard .dash-quick a span i {
-                color: var(--dash-blue);
-                width: 18px;
+            .empr-dashboard .dash-static-list li span {
+                color: var(--dash-text);
+                min-width: 0;
             }
 
-            .empr-dashboard .dash-quick a > i {
-                font-size: 10px;
-                color: var(--dash-muted);
+            .empr-dashboard .dash-static-list li b {
+                font-weight: 600;
+                white-space: nowrap;
+                color: var(--dash-navy);
             }
 
-/* Responsive */
-@media (max-width: 1400px) {
-    .empr-dashboard .dash-kpis {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 1100px) {
-    .empr-dashboard .dash-row-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Total stock highlight card */
+    .empr-dashboard .dash-stock-total {
+        background: #0B3C6E;
+        border: 0;
+        color: #fff;
+        min-height: 220px;
+        box-shadow: 0 10px 22px rgb(11 60 110 / 28%);
     }
 
-    .empr-dashboard .dash-card-contractual-accounting {
-        grid-column: 1 / -1;
+    .empr-dashboard .dash-stock-total-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px 16px 12px;
+        gap: 6px;
     }
-}
 
+    .empr-dashboard .dash-stock-total-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgb(255 255 255 / 16%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        margin-bottom: 4px;
+    }
+
+    .empr-dashboard .dash-stock-total-body small {
+        font-size: 12px;
+        opacity: 0.9;
+    }
+
+    .empr-dashboard .dash-stock-total-body h3 {
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0;
+        color: #fff;
+    }
+
+    .empr-dashboard .dash-stock-total-body span {
+        font-size: 12px;
+        opacity: 0.85;
+    }
+
+    .empr-dashboard .dash-stock-total-footer {
+        padding: 10px 14px;
+        background: #fff;
+        color: var(--dash-muted);
+        border-top: 0;
+        font-size: 11px;
+        text-align: center;
+        opacity: 1;
+    }
+
+    .empr-dashboard .dash-stock-total .dash-chart-loader {
+        background: rgb(11 60 110 / 55%);
+        color: #fff;
+    }
+
+    .empr-dashboard .dash-card-low-stock .dash-table-wrap {
+        max-height: 220px;
+        overflow: auto;
+    }
+
+    .empr-dashboard .dash-card-top-items .dash-card-body,
+    .empr-dashboard .dash-card-stock-by-shop .dash-card-body {
+        max-height: 240px;
+        overflow: auto;
+    }
+
+/* Responsive filters */
 @media (max-width: 767px) {
-    .empr-dashboard .dash-kpis {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .empr-dashboard .dash-row-3,
-    .empr-dashboard .dash-row-2,
-    .empr-dashboard .dash-row-last {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .empr-dashboard .dash-card-contractual-accounting {
-        grid-column: 1 / -1;
-    }
-
     .empr-dashboard .dash-filters {
         width: 100%;
     }
@@ -820,22 +780,11 @@
         width: 100%;
     }
 
-    .empr-dashboard .dash-duration,
-    .empr-dashboard .dash-branch {
-        width: 100%;
-    }
-
     .empr-dashboard .dash-meta {
         justify-content: space-between;
     }
 
     .empr-dashboard .dash-donut-wrap {
         flex-wrap: wrap;
-    }
-}
-
-@media (max-width: 480px) {
-    .empr-dashboard .dash-kpis {
-        grid-template-columns: minmax(0, 1fr);
     }
 }

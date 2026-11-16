@@ -51,7 +51,7 @@ namespace Empire_ERP.Controllers
         }
 
         [HttpGet]
-        public JsonResult GetBankPosition(string fromDate, string toDate, string bcode = null)
+        public JsonResult GetTotalSalesKpi(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
@@ -59,12 +59,12 @@ namespace Empire_ERP.Controllers
             }
             var common = CommonHelper.GetValues(HttpContext);
             common.Branch = bcode ?? string.Empty;
-            var data = _dashboardService.GetBankPosition(common, fromDate, toDate);
+            var data = _dashboardService.GetTotalSalesKpi(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetCashPosition(string fromDate, string toDate, string bcode = null)
+        public JsonResult GetCashSales(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
@@ -72,12 +72,12 @@ namespace Empire_ERP.Controllers
             }
             var common = CommonHelper.GetValues(HttpContext);
             common.Branch = bcode ?? string.Empty;
-            var data = _dashboardService.GetCashPosition(common, fromDate, toDate);
+            var data = _dashboardService.GetCashSales(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetReceivables(string fromDate, string toDate, string bcode = null)
+        public JsonResult GetCardSales(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
@@ -85,12 +85,12 @@ namespace Empire_ERP.Controllers
             }
             var common = CommonHelper.GetValues(HttpContext);
             common.Branch = bcode ?? string.Empty;
-            var data = _dashboardService.GetReceivables(common, fromDate, toDate);
+            var data = _dashboardService.GetCardSales(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetPayables(string fromDate, string toDate, string bcode = null)
+        public JsonResult GetTotalBills(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
@@ -98,12 +98,12 @@ namespace Empire_ERP.Controllers
             }
             var common = CommonHelper.GetValues(HttpContext);
             common.Branch = bcode ?? string.Empty;
-            var data = _dashboardService.GetPayables(common, fromDate, toDate);
+            var data = _dashboardService.GetTotalBills(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetInventory(string fromDate, string toDate, string bcode = null)
+        public JsonResult GetShopWiseSales(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
@@ -111,12 +111,12 @@ namespace Empire_ERP.Controllers
             }
             var common = CommonHelper.GetValues(HttpContext);
             common.Branch = bcode ?? string.Empty;
-            var data = _dashboardService.GetInventory(common, fromDate, toDate);
+            var data = _dashboardService.GetShopWiseSales(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetSaleOrders(string fromDate, string toDate, string bcode = null)
+        public JsonResult GetSalesTrend(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
@@ -124,12 +124,12 @@ namespace Empire_ERP.Controllers
             }
             var common = CommonHelper.GetValues(HttpContext);
             common.Branch = bcode ?? string.Empty;
-            var data = _dashboardService.GetSaleOrders(common, fromDate, toDate);
+            var data = _dashboardService.GetSalesTrend(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetTotalSales(string fromDate, string toDate, string duration = "Month", string bcode = null)
+        public JsonResult GetCategoryWiseSales(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
@@ -137,12 +137,12 @@ namespace Empire_ERP.Controllers
             }
             var common = CommonHelper.GetValues(HttpContext);
             common.Branch = bcode ?? string.Empty;
-            var data = _dashboardService.GetTotalSales(common, fromDate, toDate, duration);
+            var data = _dashboardService.GetCategoryWiseSales(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetSalesByCategory(string fromDate, string toDate, string bcode = null)
+        public JsonResult GetTopPerformingShops(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
@@ -150,12 +150,12 @@ namespace Empire_ERP.Controllers
             }
             var common = CommonHelper.GetValues(HttpContext);
             common.Branch = bcode ?? string.Empty;
-            var data = _dashboardService.GetSalesByCategory(common, fromDate, toDate);
+            var data = _dashboardService.GetTopPerformingShops(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetDailyReceived(string fromDate, string toDate, string duration = "Month", string bcode = null)
+        public JsonResult GetLowestPerformingShops(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
@@ -163,12 +163,12 @@ namespace Empire_ERP.Controllers
             }
             var common = CommonHelper.GetValues(HttpContext);
             common.Branch = bcode ?? string.Empty;
-            var data = _dashboardService.GetDailyReceived(common, fromDate, toDate, duration);
+            var data = _dashboardService.GetLowestPerformingShops(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetBuyerReceivables(string fromDate, string toDate, string bcode = null)
+        public JsonResult GetPaymentMethodAnalysis(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
@@ -176,12 +176,12 @@ namespace Empire_ERP.Controllers
             }
             var common = CommonHelper.GetValues(HttpContext);
             common.Branch = bcode ?? string.Empty;
-            var data = _dashboardService.GetBuyerReceivables(common, fromDate, toDate);
+            var data = _dashboardService.GetPaymentMethodAnalysis(common, fromDate, toDate);
             return Json(data);
         }
 
         [HttpGet]
-        public JsonResult GetVendorPayables(string fromDate, string toDate, string bcode = null)
+        public JsonResult GetShopWiseCustomerCount(string fromDate, string toDate, string bcode = null)
         {
             if (!CommonHelper.HasDashboardAccess(HttpContext))
             {
@@ -189,7 +189,124 @@ namespace Empire_ERP.Controllers
             }
             var common = CommonHelper.GetValues(HttpContext);
             common.Branch = bcode ?? string.Empty;
-            var data = _dashboardService.GetVendorPayables(common, fromDate, toDate);
+            var data = _dashboardService.GetShopWiseCustomerCount(common, fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetShopWiseReturnCount(string fromDate, string toDate, string bcode = null)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetShopWiseReturnCount(common, fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetAverageBillValue(string fromDate, string toDate, string bcode = null)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetAverageBillValue(common, fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetSizeWiseStock(string fromDate, string toDate, string bcode = null)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetSizeWiseStock(common, fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetColorWiseStock(string fromDate, string toDate, string bcode = null)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetColorWiseStock(common, fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetCategoryWiseStock(string fromDate, string toDate, string bcode = null)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetCategoryWiseStock(common, fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetLowStockAlerts(string fromDate, string toDate, string bcode = null)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetLowStockAlerts(common, fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetTopSellingItems(string fromDate, string toDate, string bcode = null)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetTopSellingItems(common, fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetStockByShop(string fromDate, string toDate, string bcode = null)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetStockByShop(common, fromDate, toDate);
+            return Json(data);
+        }
+
+        [HttpGet]
+        public JsonResult GetTotalStock(string fromDate, string toDate, string bcode = null)
+        {
+            if (!CommonHelper.HasDashboardAccess(HttpContext))
+            {
+                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
+            }
+            var common = CommonHelper.GetValues(HttpContext);
+            common.Branch = bcode ?? string.Empty;
+            var data = _dashboardService.GetTotalStock(common, fromDate, toDate);
             return Json(data);
         }
 
@@ -203,19 +320,6 @@ namespace Empire_ERP.Controllers
             var common = CommonHelper.GetValues(HttpContext);
             common.Branch = bcode ?? string.Empty;
             var data = _dashboardService.GetPendingSaleOrders(common, fromDate, toDate);
-            return Json(data);
-        }
-
-        [HttpGet]
-        public JsonResult GetBranchWiseExpenditure(string fromDate, string toDate, string bcode = null)
-        {
-            if (!CommonHelper.HasDashboardAccess(HttpContext))
-            {
-                return Json(new MyHttpResponseMessage { msgType = 2, msg = "Access denied" });
-            }
-            var common = CommonHelper.GetValues(HttpContext);
-            common.Branch = bcode ?? string.Empty;
-            var data = _dashboardService.GetBranchWiseExpenditure(common, fromDate, toDate);
             return Json(data);
         }
 

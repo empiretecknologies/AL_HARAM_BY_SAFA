@@ -37,6 +37,7 @@ namespace Empire_ERP.Core.Entities
         public string? Icon { get; set; }
         public string? Css { get; set; }
         public string? Format { get; set; }
+        public string? PctMode { get; set; }
     }
 
     public class DashboardChartPoint

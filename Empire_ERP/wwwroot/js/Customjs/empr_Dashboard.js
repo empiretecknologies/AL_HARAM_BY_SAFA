@@ -1,6 +1,10 @@
 var empr_Dashboard = {
     data: null,
     selectedBranch: null,
+    sizeStockItems: [],
+    categoryStockItems: [],
+    barColor: '#2F80ED',
+    chartColors: ['#2F80ED', '#1f8a8a', '#7f76ff', '#e67e22', '#e6b422', '#04003b', '#6fa8c7', '#c0392b', '#9aa5ad', '#1f2d3d'],
 
     init: function () {
         var raw = $('#emprDashboard').data('chart');
@@ -11,443 +15,17 @@ var empr_Dashboard = {
         empr_Dashboard.InitDurationDDL();
         empr_Dashboard.InitBranchDDL();
         empr_Dashboard.bindRefresh();
-        empr_Dashboard.InitDailySales();
-        empr_Dashboard.InitSalesByCategory();
-        empr_Dashboard.InitDailyReceived();
-        empr_Dashboard.InitContractsResult();
+        empr_Dashboard.bindStockViewDetails();
         empr_Dashboard.loadKpis();
-        empr_Dashboard.loadTotalSales();
-        empr_Dashboard.loadSalesByCategory();
-        empr_Dashboard.loadDailyReceived();
-        empr_Dashboard.loadContractsResult();
-        empr_Dashboard.loadPartyGrid({
-            dataKey: 'BuyerReceivables',
-            url: '/Dashboard/GetBuyerReceivables',
-            cardSelector: '.dash-card-buyer-receivables',
-            tableSelector: '#dashBuyerReceivables',
-            modalTableSelector: '#dashBuyerReceivablesAll',
-            searchSelector: '#dashBuyerReceivablesSearch',
-            viewAllSelector: '.dash-buyer-receivables-viewall',
-            modalId: 'dashBuyerReceivablesModal',
-            skipRowHighlight: true,
-            includeBranch: true
-        });
-        empr_Dashboard.loadPartyGrid({
-            dataKey: 'VendorPayables',
-            url: '/Dashboard/GetVendorPayables',
-            cardSelector: '.dash-card-vendor-payables',
-            tableSelector: '#dashVendorPayables',
-            modalTableSelector: '#dashVendorPayablesAll',
-            searchSelector: '#dashVendorPayablesSearch',
-            viewAllSelector: '.dash-vendor-payables-viewall',
-            modalId: 'dashVendorPayablesModal',
-            skipRowHighlight: true,
-            includeBranch: true
-        });
-        empr_Dashboard.loadPartyGrid({
-            dataKey: 'PendingSaleOrders',
-            url: '/Dashboard/GetPendingSaleOrders',
-            cardSelector: '.dash-card-pending-sale-orders',
-            tableSelector: '#dashPendingSaleOrders',
-            modalTableSelector: '#dashPendingSaleOrdersAll',
-            searchSelector: '#dashPendingSaleOrdersSearch',
-            viewAllSelector: '.dash-pending-sale-orders-viewall',
-            modalId: 'dashPendingSaleOrdersModal',
-            skipSort: true,
-            skipRowHighlight: true,
-            includeBranch: true,
-            headings: ['Retail Outlet', 'Total Sale']
-        });
-        empr_Dashboard.loadPartyGrid({
-            dataKey: 'BranchWiseExpenditure',
-            url: '/Dashboard/GetBranchWiseExpenditure',
-            cardSelector: '.dash-card-branch-expenditure',
-            tableSelector: '#dashBranchExpenditure',
-            modalTableSelector: '#dashBranchExpenditureAll',
-            searchSelector: '#dashBranchExpenditureSearch',
-            viewAllSelector: '.dash-branch-expenditure-viewall',
-            modalId: 'dashBranchExpenditureModal',
-            skipSort: true,
-            skipRowHighlight: true,
-            includeBranch: true,
-            headings: ['Retail Outlet', 'Total Expenditure']
-        });
-        empr_Dashboard.loadPartyGrid({
-            dataKey: 'ContractualAccounting',
-            url: '/Dashboard/GetContractualAccounting',
-            cardSelector: '.dash-card-contractual-accounting',
-            tableSelector: '#dashContractualAccounting',
-            modalTableSelector: '#dashContractualAccountingAll',
-            searchSelector: '#dashContractualAccountingSearch',
-            viewAllSelector: '.dash-contractual-accounting-viewall',
-            modalId: 'dashContractualAccountingModal',
-            skipSort: true,
-            skipRowHighlight: true,
-            includeBranch: true,
-            includeDuration: true,
-            skipProfitBadge: true,
-            headings: [
-                'Month', 'Qty', 'Shop Price', 'Disc Amt', 'Total Sale',
-                'Whole Sale Price', 'Stock Transfer', 'Shop Expenses', 'Factory Transfer',
-                'Cash Sale', 'Bank Sale', 'Net Profit (WS Basis)', 'Total Cost', 'Net Profit (Cost Basis)'
-            ]
-        });
+        empr_Dashboard.loadPhase2Widgets();
+        empr_Dashboard.loadFinalWidgets();
     },
 
-    loadPartyGrid: function (cfg) {
+    getFilterQueryString: function () {
         var dates = empr_Dashboard.getDateRangeParams();
         var qs = dates ? ('fromDate=' + encodeURIComponent(dates.fromDate) + '&toDate=' + encodeURIComponent(dates.toDate)) : '';
-        if (cfg.includeBranch) {
-            qs = empr_Dashboard.appendBranchParam(qs);
-        }
-        if (cfg.includeDuration) {
-            qs = (qs ? qs + '&' : '') + 'duration=' + encodeURIComponent(empr_Dashboard.getSelectedDuration());
-        }
-        var $loader = $(cfg.cardSelector + ' .dash-chart-loader');
-        $loader.show();
-
-        var xhr = ajaxHelper.ajaxGetJson(cfg.url + '?' + qs, function (data) {
-            $loader.hide();
-            var columns = [];
-            var rows = [];
-            var totalRow = null;
-            if (data && data.msgType == 1 && data.data) {
-                columns = data.data.columns || data.data.Columns || [];
-                rows = data.data.rows || data.data.Rows || [];
-                totalRow = data.data.totalRow || data.data.TotalRow || null;
-            }
-            if (!cfg.skipSort) {
-                rows = empr_Dashboard.sortPartyGridRows(columns, rows);
-            }
-            empr_Dashboard.data[cfg.dataKey] = { columns: columns, rows: rows, totalRow: totalRow, cfg: cfg };
-            empr_Dashboard.renderDynamicTable(cfg.tableSelector, columns, rows.slice(0, 5), cfg);
-            var modalRows = rows;
-            if (totalRow) {
-                modalRows = rows.slice();
-                modalRows.push(totalRow);
-            }
-            empr_Dashboard.renderDynamicTable(cfg.modalTableSelector, columns, modalRows, cfg);
-            $(cfg.searchSelector).val('');
-        }, false, true);
-
-        if (xhr && xhr.fail) {
-            xhr.fail(function () {
-                $loader.hide();
-                empr_Dashboard.data[cfg.dataKey] = { columns: [], rows: [], cfg: cfg };
-                empr_Dashboard.renderDynamicTable(cfg.tableSelector, [], [], cfg);
-                empr_Dashboard.renderDynamicTable(cfg.modalTableSelector, [], [], cfg);
-            });
-        }
-
-        $(cfg.viewAllSelector).off('click.emprDashboard').on('click.emprDashboard', function (e) {
-            e.preventDefault();
-            var el = document.getElementById(cfg.modalId);
-            if (el && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-                bootstrap.Modal.getOrCreateInstance(el).show();
-            } else if (typeof $ !== 'undefined' && $(el).modal) {
-                $(el).modal('show');
-            }
-        });
-
-        $(cfg.searchSelector).off('input.emprDashboard').on('input.emprDashboard', function () {
-            var stored = empr_Dashboard.data[cfg.dataKey] || { columns: [], rows: [], cfg: cfg };
-            var q = ($(this).val() || '').toString().toLowerCase();
-            var filtered = stored.rows || [];
-            if (q) {
-                filtered = filtered.filter(function (row) {
-                    return (row || []).some(function (cell) {
-                        return String(cell != null ? cell : '').toLowerCase().indexOf(q) >= 0;
-                    });
-                });
-            }
-            if (stored.totalRow) {
-                filtered = filtered.slice();
-                filtered.push(stored.totalRow);
-            }
-            empr_Dashboard.renderDynamicTable(cfg.modalTableSelector, stored.columns || [], filtered, stored.cfg || cfg);
-        });
-    },
-
-    sortPartyGridRows: function (columns, rows) {
-        var statusIdx = empr_Dashboard.findStatusColumnIndex(columns);
-        var list = (rows || []).slice();
-        list.sort(function (a, b) {
-            var rankA = empr_Dashboard.getPartyStatusRank(statusIdx >= 0 ? a[statusIdx] : '');
-            var rankB = empr_Dashboard.getPartyStatusRank(statusIdx >= 0 ? b[statusIdx] : '');
-            return rankA - rankB;
-        });
-        return list;
-    },
-
-    findStatusColumnIndex: function (columns) {
-        for (var i = 0; i < (columns || []).length; i++) {
-            if (String(columns[i] || '').toUpperCase().indexOf('STATUS') >= 0) {
-                return i;
-            }
-        }
-        return -1;
-    },
-
-    getPartyStatusRank: function (status) {
-        var key = (status || '').toString().replace(/[\s_]+/g, '').toLowerCase();
-        if (key.indexOf('overdue') >= 0) {
-            return 0;
-        }
-        if (key.indexOf('upcoming') >= 0 || key === 'duesoon') {
-            return 1;
-        }
-        return 2;
-    },
-
-    getPartyRowClass: function (status) {
-        var key = (status || '').toString().replace(/[\s_]+/g, '').toLowerCase();
-        if (key.indexOf('overdue') >= 0) {
-            return 'dash-row-overdue';
-        }
-        if (key === 'upcoming' || key === 'duesoon' || key.indexOf('upcoming') >= 0) {
-            return 'dash-row-upcoming';
-        }
-        return '';
-    },
-
-    toCamelCaseHeading: function (col) {
-        return String(col || '')
-            .toLowerCase()
-            .split(/[_\s]+/)
-            .filter(function (p) { return p; })
-            .map(function (p) {
-                return p.charAt(0).toUpperCase() + p.slice(1);
-            })
-            .join(' ');
-    },
-
-    renderDynamicTable: function (tableSelector, columns, rows, cfg) {
-        var $table = $(tableSelector);
-        if (!$table.length) {
-            return;
-        }
-        cfg = cfg || {};
-        var $thead = $table.find('thead tr');
-        var $tbody = $table.find('tbody');
-        $thead.empty();
-        $tbody.empty();
-        var statusIdx = empr_Dashboard.findStatusColumnIndex(columns);
-        var headings = cfg.headings || null;
-        var colCount = (columns || []).length;
-
-        if (headings && headings.length) {
-            headings.forEach(function (title) {
-                $thead.append('<th>' + $('<div/>').text(title).html() + '</th>');
-            });
-            colCount = Math.max(colCount, headings.length);
-        } else {
-            (columns || []).forEach(function (col) {
-                var title = empr_Dashboard.toCamelCaseHeading(col);
-                $thead.append('<th>' + $('<div/>').text(title).html() + '</th>');
-            });
-        }
-
-        (rows || []).forEach(function (row) {
-            var cells = row || [];
-            var statusText = statusIdx >= 0 ? cells[statusIdx] : '';
-            var rowClass = cfg.skipRowHighlight ? '' : empr_Dashboard.getPartyRowClass(statusText);
-            var html = '<tr' + (rowClass ? ' class="' + rowClass + '"' : '') + '>';
-            for (var i = 0; i < colCount; i++) {
-                var text = cells[i] != null ? String(cells[i]) : '';
-                var colName = (columns && columns[i] != null) ? String(columns[i]) : '';
-                if (!cfg.skipProfitBadge && colName.toUpperCase().indexOf('PROFIT') >= 0) {
-                    html += '<td>' + empr_Dashboard.formatProfitLossCellHtml(text) + '</td>';
-                } else {
-                    html += '<td>' + empr_Dashboard.formatDynamicCellHtml(text) + '</td>';
-                }
-            }
-            html += '</tr>';
-            $tbody.append(html);
-        });
-    },
-
-    formatProfitLossCellHtml: function (text) {
-        var raw = text != null ? String(text) : '';
-        var safe = $('<div/>').text(raw).html();
-        var isLoss = /\bLoss\b/i.test(raw);
-        var badgeClass = isLoss ? 'dash-badge-red' : 'dash-badge-green';
-        return '<span class="dash-badge ' + badgeClass + '">' + safe + '</span>';
-    },
-
-    isNegativeNumericValue: function (text) {
-        var raw = String(text != null ? text : '').trim();
-        if (/^(Rs\.\s*)?\(\s*[\d,]+(?:\.\d+)?\s*\)$/i.test(raw)) {
-            return true;
-        }
-        if (/^(Rs\.\s*)?-\s*[\d,]+(?:\.\d+)?$/i.test(raw)) {
-            return true;
-        }
-        return false;
-    },
-
-    formatDynamicCellHtml: function (text) {
-        var raw = text != null ? String(text) : '';
-        var safe = $('<div/>').text(raw).html();
-        var key = raw.replace(/[\s_]+/g, '').toLowerCase();
-        var badgeClass = '';
-        if (key.indexOf('undelivered') >= 0) {
-            badgeClass = 'dash-badge-red';
-        } else if (key.indexOf('weightslip') >= 0) {
-            badgeClass = 'dash-badge-amber';
-        } else if (key.indexOf('partiallydelivered') >= 0) {
-            badgeClass = 'dash-badge-blue';
-        } else if (key === 'overdue' || key.indexOf('overdue') >= 0 || key === 'pending') {
-            badgeClass = 'dash-badge-red';
-        } else if (key === 'upcoming' || key === 'duesoon' || key === 'partial' || key.indexOf('upcoming') >= 0) {
-            badgeClass = 'dash-badge-amber';
-        } else if (key === 'clear' || key === 'current') {
-            badgeClass = 'dash-badge-green';
-        }
-        if (badgeClass) {
-            return '<span class="dash-badge ' + badgeClass + '">' + safe + '</span>';
-        }
-        if (empr_Dashboard.isNegativeNumericValue(raw)) {
-            return '<span class="dash-cell-negative">' + safe + '</span>';
-        }
-        return safe;
-    },
-
-    getSelectedDuration: function () {
-        var duration = 'Month';
-        var instance = $('#dashDuration').dxSelectBox('instance');
-        if (instance) {
-            duration = instance.option('value') || 'Month';
-        } else if (empr_Dashboard.data && empr_Dashboard.data.SelectedDuration) {
-            duration = empr_Dashboard.data.SelectedDuration;
-        }
-        return duration;
-    },
-
-    loadDailyReceived: function () {
-        var dates = empr_Dashboard.getDateRangeParams();
-        var duration = empr_Dashboard.getSelectedDuration();
-        var qs = dates
-            ? ('fromDate=' + encodeURIComponent(dates.fromDate) + '&toDate=' + encodeURIComponent(dates.toDate) + '&duration=' + encodeURIComponent(duration))
-            : ('duration=' + encodeURIComponent(duration));
-        qs = empr_Dashboard.appendBranchParam(qs);
-        var $loader = $('.dash-card-daily-received .dash-chart-loader');
-        $loader.show();
-
-        var xhr = ajaxHelper.ajaxGetJson('/Dashboard/GetDailyReceived?' + qs, function (data) {
-            $loader.hide();
-            var points = [];
-            if (data && data.msgType == 1 && data.data) {
-                var rawPoints = data.data.points || data.data.Points || [];
-                points = rawPoints.map(function (p) {
-                    return {
-                        Label: p.Label != null ? p.Label : p.label,
-                        Value: p.Value != null ? p.Value : p.value
-                    };
-                });
-            }
-            empr_Dashboard.data.DailyReceived = points;
-            empr_Dashboard.InitDailyReceived();
-        }, false, true);
-
-        if (xhr && xhr.fail) {
-            xhr.fail(function () {
-                $loader.hide();
-                empr_Dashboard.data.DailyReceived = [];
-                empr_Dashboard.InitDailyReceived();
-            });
-        }
-    },
-
-    loadTotalSales: function () {
-        var dates = empr_Dashboard.getDateRangeParams();
-        var duration = empr_Dashboard.getSelectedDuration();
-        var qs = dates
-            ? ('fromDate=' + encodeURIComponent(dates.fromDate) + '&toDate=' + encodeURIComponent(dates.toDate) + '&duration=' + encodeURIComponent(duration))
-            : ('duration=' + encodeURIComponent(duration));
-        qs = empr_Dashboard.appendBranchParam(qs);
-        var $loader = $('.dash-card-total-sales .dash-chart-loader');
-        $loader.show();
-
-        var xhr = ajaxHelper.ajaxGetJson('/Dashboard/GetTotalSales?' + qs, function (data) {
-            $loader.hide();
-            var points = [];
-            if (data && data.msgType == 1 && data.data) {
-                var rawPoints = data.data.points || data.data.Points || [];
-                points = rawPoints.map(function (p) {
-                    return {
-                        Label: p.Label != null ? p.Label : p.label,
-                        Value: p.Value != null ? p.Value : p.value,
-                        Trend: p.Trend != null ? p.Trend : p.trend
-                    };
-                });
-            }
-            empr_Dashboard.data.DailySales = points;
-            empr_Dashboard.InitDailySales();
-        }, false, true);
-
-        if (xhr && xhr.fail) {
-            xhr.fail(function () {
-                $loader.hide();
-                empr_Dashboard.data.DailySales = [];
-                empr_Dashboard.InitDailySales();
-            });
-        }
-    },
-
-    loadSalesByCategory: function () {
-        var dates = empr_Dashboard.getDateRangeParams();
-        var qs = dates ? ('fromDate=' + encodeURIComponent(dates.fromDate) + '&toDate=' + encodeURIComponent(dates.toDate)) : '';
-        qs = empr_Dashboard.appendBranchParam(qs);
-        var $loader = $('.dash-card-sales-category .dash-chart-loader');
-        $loader.show();
-
-        var xhr = ajaxHelper.ajaxGetJson('/Dashboard/GetSalesByCategory?' + qs, function (data) {
-            $loader.hide();
-            var items = [];
-            var total = 0;
-            if (data && data.msgType == 1 && data.data) {
-                var rawItems = data.data.items || data.data.Items || [];
-                items = rawItems.map(function (p) {
-                    return {
-                        Label: p.Label != null ? p.Label : p.label,
-                        Value: p.Value != null ? p.Value : p.value,
-                        Trend: p.Trend != null ? p.Trend : p.trend,
-                        Color: p.Color != null ? p.Color : p.color
-                    };
-                });
-                total = parseFloat(data.data.total != null ? data.data.total : data.data.Total) || 0;
-            }
-            empr_Dashboard.data.SalesByCategory = items;
-            $('#dashTotalSalesAmount').text('Rs. ' + Math.round(total).toLocaleString('en-US'));
-            empr_Dashboard.renderSalesCategoryLegend(items);
-            empr_Dashboard.InitSalesByCategory();
-        }, false, true);
-
-        if (xhr && xhr.fail) {
-            xhr.fail(function () {
-                $loader.hide();
-                empr_Dashboard.data.SalesByCategory = [];
-                $('#dashTotalSalesAmount').text('Rs. 0');
-                empr_Dashboard.renderSalesCategoryLegend([]);
-                empr_Dashboard.InitSalesByCategory();
-            });
-        }
-    },
-
-    renderSalesCategoryLegend: function (items) {
-        var $legend = $('#dashSalesCategoryLegend');
-        if (!$legend.length) {
-            return;
-        }
-        $legend.empty();
-        (items || []).forEach(function (item) {
-            var pct = Math.round(parseFloat(item.Value) || 0);
-            var color = item.Color || '#055a87';
-            var label = item.Label || '';
-            $legend.append(
-                '<li><i style="background:' + color + '"></i><span>' + $('<div/>').text(label).html() + '</span><b>' + pct + '%</b></li>'
-            );
-        });
+        var bcode = empr_Dashboard.getBranchParam();
+        return qs + (qs ? '&' : '') + 'bcode=' + encodeURIComponent(bcode);
     },
 
     getDateRangeParams: function () {
@@ -482,11 +60,6 @@ var empr_Dashboard = {
         return '';
     },
 
-    appendBranchParam: function (qs) {
-        var bcode = empr_Dashboard.getBranchParam();
-        return (qs ? qs + '&' : '') + 'bcode=' + encodeURIComponent(bcode);
-    },
-
     parseDashDateToIso: function (text) {
         var months = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
         var bits = text.split(/\s+/);
@@ -506,17 +79,11 @@ var empr_Dashboard = {
     },
 
     loadKpis: function () {
-        var dates = empr_Dashboard.getDateRangeParams();
-        var qs = dates ? ('fromDate=' + encodeURIComponent(dates.fromDate) + '&toDate=' + encodeURIComponent(dates.toDate)) : '';
-        var bcode = empr_Dashboard.getBranchParam();
-        var kpiQs = qs + (qs ? '&' : '') + 'bcode=' + encodeURIComponent(bcode);
-
-        empr_Dashboard.loadDynamicKpi('bank', '/Dashboard/GetBankPosition?' + kpiQs);
-        empr_Dashboard.loadDynamicKpi('cash', '/Dashboard/GetCashPosition?' + kpiQs);
-        empr_Dashboard.loadDynamicKpi('receivables', '/Dashboard/GetReceivables?' + kpiQs);
-        empr_Dashboard.loadDynamicKpi('payables', '/Dashboard/GetPayables?' + kpiQs);
-        empr_Dashboard.loadDynamicKpi('inventory', '/Dashboard/GetInventory?' + kpiQs);
-        empr_Dashboard.loadDynamicKpi('creditInvoice', '/Dashboard/GetSaleOrders?' + kpiQs);
+        var kpiQs = empr_Dashboard.getFilterQueryString();
+        empr_Dashboard.loadDynamicKpi('totalSales', '/Dashboard/GetTotalSalesKpi?' + kpiQs);
+        empr_Dashboard.loadDynamicKpi('cashSales', '/Dashboard/GetCashSales?' + kpiQs);
+        empr_Dashboard.loadDynamicKpi('cardSales', '/Dashboard/GetCardSales?' + kpiQs);
+        empr_Dashboard.loadDynamicKpi('totalBills', '/Dashboard/GetTotalBills?' + kpiQs);
     },
 
     loadDynamicKpi: function (key, url) {
@@ -525,30 +92,69 @@ var empr_Dashboard = {
             return;
         }
         var $value = $card.find('.dash-kpi-value');
+        var $pct = $card.find('.dash-kpi-pct');
         var $loader = $card.find('.dash-kpi-loader');
         var format = $card.data('format') || 'rs';
+        var pctMode = $card.data('pct-mode') || 'trend';
+        var pctLabel = $card.data('pct-label') || '';
         $loader.show();
         $value.text(empr_Dashboard.formatKpiValue(0, format)).attr('data-raw', '0').removeClass('dash-kpi-negative');
+        if ($pct.length) {
+            $pct.removeClass('dash-pct-up dash-pct-down').text(pctLabel);
+        }
 
         var xhr = ajaxHelper.ajaxGetJson(url, function (data) {
             $loader.hide();
             var amount = 0;
+            var percentage = 0;
             if (data && data.msgType == 1 && data.data) {
                 var raw = data.data.value != null ? data.data.value : data.data.Value;
                 amount = parseFloat(raw);
                 if (isNaN(amount)) {
                     amount = 0;
                 }
+                var pctRaw = data.data.percentage != null ? data.data.percentage : data.data.Percentage;
+                percentage = parseFloat(pctRaw);
+                if (isNaN(percentage)) {
+                    percentage = 0;
+                }
             }
             $value.attr('data-raw', amount);
             empr_Dashboard.animateCounter($value, amount, format);
+            empr_Dashboard.bindKpiPercentage($pct, percentage, pctMode, pctLabel);
         }, false, true);
         if (xhr && xhr.fail) {
             xhr.fail(function () {
                 $loader.hide();
                 $value.attr('data-raw', '0');
                 empr_Dashboard.animateCounter($value, 0, format);
+                empr_Dashboard.bindKpiPercentage($pct, 0, pctMode, pctLabel);
             });
+        }
+    },
+
+    bindKpiPercentage: function ($pct, percentage, pctMode, pctLabel) {
+        if (!$pct || !$pct.length) {
+            return;
+        }
+        percentage = Number(percentage);
+        if (isNaN(percentage)) {
+            percentage = 0;
+        }
+        var absPct = Math.abs(percentage);
+        var pctText = (Math.round(absPct * 10) / 10).toLocaleString('en-US', {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 1
+        });
+        $pct.removeClass('dash-pct-up dash-pct-down');
+        if (pctMode === 'share') {
+            $pct.text(pctText + '% ' + (pctLabel || 'of total sales'));
+            return;
+        }
+        if (percentage < 0) {
+            $pct.addClass('dash-pct-down').text('↓ ' + pctText + '% ' + (pctLabel || 'vs previous period'));
+        } else {
+            $pct.addClass('dash-pct-up').text('↑ ' + pctText + '% ' + (pctLabel || 'vs previous period'));
         }
     },
 
@@ -596,13 +202,22 @@ var empr_Dashboard = {
         var negative = n < 0;
         var abs = Math.abs(n).toLocaleString('en-US');
         var num = negative ? '(' + abs + ')' : abs;
-        if (format === 'kg') {
-            return num + ' Pcs';
-        }
         if (format === 'int') {
             return num;
         }
         return 'Rs. ' + num;
+    },
+
+    formatNumber: function (value, decimals) {
+        var n = Number(value);
+        if (isNaN(n)) {
+            n = 0;
+        }
+        var d = decimals == null ? 0 : decimals;
+        return n.toLocaleString('en-US', {
+            minimumFractionDigits: d,
+            maximumFractionDigits: d
+        });
     },
 
     InitDurationDDL: function () {
@@ -630,8 +245,6 @@ var empr_Dashboard = {
         var selectedValue = empr_Dashboard.selectedBranch != null && empr_Dashboard.selectedBranch !== ''
             ? empr_Dashboard.selectedBranch
             : null;
-        // Use Dashboard/GetBranch (same DropdownService.GetBranchForStockReport as PartyReports).
-        // SalesInvoiceReport/GetBranch cannot be called from Home: ExtractMenuCode redirects when Referer has no Code=.
         ajaxHelper.ajaxGetJson("/Dashboard/GetBranch", function (data) {
             if (data.msgType == 1) {
                 $('#dashBranch').dxSelectBox({
@@ -641,7 +254,7 @@ var empr_Dashboard = {
                     value: selectedValue,
                     searchEnabled: true,
                     width: '100%',
-                    placeholder: 'Select Branch',
+                    placeholder: 'All Shops',
                     showClearButton: true,
                     dropDownOptions: {
                         height: 'auto',
@@ -718,218 +331,596 @@ var empr_Dashboard = {
         });
     },
 
-    InitDailySales: function () {
-        var $chart = $('#dashDailySales');
-        if (!$chart.length) {
-            return;
-        }
-        if ($chart.data('dxChart')) {
-            $chart.dxChart('dispose');
-        }
-        $chart.dxChart({
-            dataSource: empr_Dashboard.data.DailySales || [],
-            palette: ['#055a87', '#7f76ff'],
-            commonSeriesSettings: {
-                argumentField: 'Label',
-            },
-            series: [
-                { type: 'bar', valueField: 'Value', name: 'Sales (Rs.)' },
-                { type: 'spline', valueField: 'Trend', name: 'Trend', point: { visible: true, size: 6 } },
-            ],
-            valueAxis: {
-                label: { format: { type: 'fixedPoint', precision: 0 } },
-            },
-            legend: {
-                verticalAlignment: 'top',
-                horizontalAlignment: 'center',
-            },
-            tooltip: {
-                enabled: true,
-                format: { type: 'fixedPoint', precision: 0 },
-            },
-            export: { enabled: false },
-        });
-    },
-
-    InitSalesByCategory: function () {
-        var $chart = $('#dashSalesCategory');
-        if (!$chart.length) {
-            return;
-        }
-        if ($chart.data('dxPieChart')) {
-            $chart.dxPieChart('dispose');
-        }
-        // Value = PERCENTAGE for labels; pie slices sized by NET_AMT (Trend) so all items render correctly
-        var src = (empr_Dashboard.data.SalesByCategory || []).map(function (p) {
-            return {
-                Label: p.Label,
-                Value: (p.Trend != null && !isNaN(p.Trend)) ? Number(p.Trend) : Number(p.Value) || 0,
-                Percentage: p.Value,
-                Color: p.Color
-            };
-        });
-        $chart.dxPieChart({
-            type: 'doughnut',
-            dataSource: src,
-            innerRadius: 0.65,
-            legend: { visible: false },
-            series: [{
-                argumentField: 'Label',
-                valueField: 'Value',
-                label: { visible: false },
-            }],
-            customizePoint: function (point) {
-                return { color: point.data.Color };
-            },
-            tooltip: {
-                enabled: true,
-                customizeTooltip: function (arg) {
-                    var pct = arg.point && arg.point.data ? arg.point.data.Percentage : arg.value;
-                    return { text: arg.argumentText + ': ' + Math.round(pct) + '%' };
-                },
-            },
-            export: { enabled: false },
-        });
-    },
-
-    InitDailyReceived: function () {
-        var $chart = $('#dashDailyReceived');
-        if (!$chart.length) {
-            return;
-        }
-        if ($chart.data('dxChart')) {
-            $chart.dxChart('dispose');
-        }
-        $chart.dxChart({
-            dataSource: empr_Dashboard.data.DailyReceived || [],
-            commonSeriesSettings: {
-                argumentField: 'Label',
-                type: 'area',
-            },
-            series: [
-                {
-                    valueField: 'Value',
-                    name: 'Received',
-                    color: '#055a87',
-                    opacity: 0.25,
-                    border: { visible: true, width: 2, color: '#055a87' },
-                    point: { visible: true, size: 7 },
-                },
-            ],
-            argumentAxis: {
-                valueMarginsEnabled: false,
-            },
-            valueAxis: {
-                label: { format: { type: 'fixedPoint', precision: 0 } },
-            },
-            legend: { visible: false },
-            tooltip: {
-                enabled: true,
-                format: { type: 'fixedPoint', precision: 0 },
-            },
-            export: { enabled: false },
-        });
-    },
-
-    loadContractsResult: function () {
-        var dates = empr_Dashboard.getDateRangeParams();
-        var qs = dates ? ('fromDate=' + encodeURIComponent(dates.fromDate) + '&toDate=' + encodeURIComponent(dates.toDate)) : '';
-        var $loader = $('.dash-card-contracts-result .dash-chart-loader');
-        $loader.show();
-
-        var xhr = ajaxHelper.ajaxGetJson('/Dashboard/GetContractsResult?' + qs, function (data) {
-            $loader.hide();
-            var profitContracts = 0;
-            var lossContracts = 0;
-            var totalContracts = 0;
-            var totalProfit = 0;
-            var totalLoss = 0;
-            if (data && data.msgType == 1 && data.data) {
-                profitContracts = Math.round(parseFloat(data.data.profitContracts != null ? data.data.profitContracts : data.data.ProfitContracts) || 0);
-                lossContracts = Math.round(parseFloat(data.data.lossContracts != null ? data.data.lossContracts : data.data.LossContracts) || 0);
-                totalContracts = Math.round(parseFloat(data.data.totalContracts != null ? data.data.totalContracts : data.data.TotalContracts) || 0);
-                totalProfit = Math.round(parseFloat(data.data.totalProfit != null ? data.data.totalProfit : data.data.TotalProfit) || 0);
-                totalLoss = Math.round(parseFloat(data.data.totalLoss != null ? data.data.totalLoss : data.data.TotalLoss) || 0);
+    loadPhase2Widgets: function () {
+        var qs = empr_Dashboard.getFilterQueryString();
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-shop-sales',
+            url: '/Dashboard/GetShopWiseSales?' + qs,
+            onSuccess: function (items) {
+                empr_Dashboard.renderBarChart('#dashShopWiseSales', items, {
+                    color: empr_Dashboard.barColor,
+                    showLabels: true,
+                    labelFormat: 'compact'
+                });
             }
-            empr_Dashboard.applyContractsResult({
-                profitContracts: profitContracts,
-                lossContracts: lossContracts,
-                totalContracts: totalContracts,
-                totalProfit: totalProfit,
-                totalLoss: totalLoss
-            });
-        }, false, true);
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-sales-trend',
+            url: '/Dashboard/GetSalesTrend?' + qs,
+            onSuccess: function (items) {
+                empr_Dashboard.renderLineChart('#dashSalesTrend', items);
+            }
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-category-sales',
+            url: '/Dashboard/GetCategoryWiseSales?' + qs,
+            onSuccess: function (items) {
+                empr_Dashboard.renderDonut('#dashCategorySales', items, '#dashCategorySalesLegend');
+            }
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-top-shops',
+            url: '/Dashboard/GetTopPerformingShops?' + qs,
+            onSuccess: function (items) {
+                empr_Dashboard.renderShopRankTable('#dashTopShops', items);
+            }
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-lowest-shops',
+            url: '/Dashboard/GetLowestPerformingShops?' + qs,
+            onSuccess: function (items) {
+                empr_Dashboard.renderShopRankTable('#dashLowestShops', items);
+            }
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-payment-method',
+            url: '/Dashboard/GetPaymentMethodAnalysis?' + qs,
+            onSuccess: function (items) {
+                var colored = (items || []).map(function (item, idx) {
+                    return {
+                        label: item.label || item.Label,
+                        value: item.value != null ? item.value : item.Value,
+                        color: idx === 0 ? empr_Dashboard.barColor : '#e6b422'
+                    };
+                });
+                empr_Dashboard.renderDonut('#dashPaymentMethod', colored, '#dashPaymentMethodLegend');
+            }
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-shop-customers',
+            url: '/Dashboard/GetShopWiseCustomerCount?' + qs,
+            onSuccess: function (items) {
+                empr_Dashboard.renderBarChart('#dashShopCustomers', items, {
+                    color: empr_Dashboard.barColor,
+                    showLabels: true,
+                    labelFormat: 'int'
+                });
+            }
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-shop-returns',
+            url: '/Dashboard/GetShopWiseReturnCount?' + qs,
+            onSuccess: function (items) {
+                empr_Dashboard.renderBarChart('#dashShopReturns', items, {
+                    color: '#c0392b',
+                    showLabels: true,
+                    labelFormat: 'int'
+                });
+            }
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-avg-bill',
+            url: '/Dashboard/GetAverageBillValue?' + qs,
+            onSuccess: function (items) {
+                empr_Dashboard.renderBarChart('#dashAvgBill', items, {
+                    color: empr_Dashboard.barColor,
+                    showLabels: true,
+                    labelFormat: 'compact'
+                });
+            }
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-size-stock',
+            url: '/Dashboard/GetSizeWiseStock?' + qs,
+            onSuccess: function (items) {
+                var sorted = empr_Dashboard.sortItemsDesc(items);
+                empr_Dashboard.sizeStockItems = sorted;
+                empr_Dashboard.renderBarChart('#dashSizeStock', sorted.slice(0, 5), {
+                    color: empr_Dashboard.barColor,
+                    showLabels: true,
+                    labelFormat: 'int'
+                });
+            }
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-color-stock',
+            url: '/Dashboard/GetColorWiseStock?' + qs,
+            onSuccess: function (items) {
+                empr_Dashboard.renderDonut('#dashColorStock', items, '#dashColorStockLegend');
+            }
+        });
+    },
 
+    loadFinalWidgets: function () {
+        var qs = empr_Dashboard.getFilterQueryString();
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-category-stock',
+            url: '/Dashboard/GetCategoryWiseStock?' + qs,
+            onSuccess: function (items) {
+                var sorted = empr_Dashboard.sortItemsDesc(items);
+                empr_Dashboard.categoryStockItems = sorted;
+                empr_Dashboard.renderHorizontalBarChart('#dashCategoryStock', sorted.slice(0, 5));
+            }
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-low-stock',
+            url: '/Dashboard/GetLowStockAlerts?' + qs,
+            onSuccess: function (items) {
+                empr_Dashboard.renderLowStockTable('#dashLowStock', items);
+            }
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-top-items',
+            url: '/Dashboard/GetTopSellingItems?' + qs,
+            onSuccess: function (items) {
+                empr_Dashboard.renderTopSellingList('#dashTopSellingItems', items);
+            }
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-stock-by-shop',
+            url: '/Dashboard/GetStockByShop?' + qs,
+            onSuccess: function (items) {
+                empr_Dashboard.renderStockByShopList('#dashStockByShop', items);
+            }
+        });
+        empr_Dashboard.loadChartWidget({
+            cardSelector: '.dash-card-total-stock',
+            url: '/Dashboard/GetTotalStock?' + qs,
+            onSuccess: function (items, payload) {
+                empr_Dashboard.renderTotalStock(payload);
+            }
+        });
+    },
+
+    loadChartWidget: function (cfg) {
+        var $card = $(cfg.cardSelector);
+        if (!$card.length) {
+            return;
+        }
+        var $loader = $card.find('.dash-chart-loader');
+        $loader.show();
+        var xhr = ajaxHelper.ajaxGetJson(cfg.url, function (data) {
+            $loader.hide();
+            var items = [];
+            var payload = {};
+            if (data && data.msgType == 1 && data.data) {
+                payload = data.data;
+                items = data.data.items || data.data.Items || [];
+            }
+            if (typeof cfg.onSuccess === 'function') {
+                cfg.onSuccess(items, payload);
+            }
+        }, false, true);
         if (xhr && xhr.fail) {
             xhr.fail(function () {
                 $loader.hide();
-                empr_Dashboard.applyContractsResult({
-                    profitContracts: 0,
-                    lossContracts: 0,
-                    totalContracts: 0,
-                    totalProfit: 0,
-                    totalLoss: 0
-                });
+                if (typeof cfg.onSuccess === 'function') {
+                    cfg.onSuccess([], {});
+                }
             });
         }
     },
 
-    applyContractsResult: function (result) {
-        result = result || {};
-        var profitContracts = Math.round(parseFloat(result.profitContracts) || 0);
-        var lossContracts = Math.round(parseFloat(result.lossContracts) || 0);
-        var totalContracts = Math.round(parseFloat(result.totalContracts) || 0);
-        var totalProfit = Math.round(parseFloat(result.totalProfit) || 0);
-        var totalLoss = Math.round(parseFloat(result.totalLoss) || 0);
-
-        empr_Dashboard.data.ContractsResult = [
-            { Label: 'Profit Contracts', Value: profitContracts, Color: '#055a87' },
-            { Label: 'Loss Contracts', Value: lossContracts, Color: '#c0392b' }
-        ];
-        empr_Dashboard.data.TotalProfit = 'Rs. ' + totalProfit.toLocaleString('en-US');
-        empr_Dashboard.data.TotalLoss = 'Rs. ' + totalLoss.toLocaleString('en-US');
-
-        $('#dashContractsResultTotal').text(totalContracts.toLocaleString('en-US'));
-        $('#dashProfitContractsCount').text(profitContracts.toLocaleString('en-US'));
-        $('#dashLossContractsCount').text(lossContracts.toLocaleString('en-US'));
-        $('#dashTotalContractsCount').text(totalContracts.toLocaleString('en-US'));
-        $('#dashTotalProfit').text(empr_Dashboard.data.TotalProfit);
-        $('#dashTotalLoss').text(empr_Dashboard.data.TotalLoss);
-        empr_Dashboard.InitContractsResult();
+    normalizeItems: function (items) {
+        return (items || []).map(function (item) {
+            return {
+                label: item.label != null ? item.label : (item.Label != null ? item.Label : ''),
+                value: parseFloat(item.value != null ? item.value : item.Value) || 0,
+                color: item.color || item.Color || null,
+                percentage: item.percentage != null ? item.percentage : item.Percentage,
+                sno: item.sno != null ? item.sno : item.Sno,
+                name: item.name != null ? item.name : item.Name
+            };
+        });
     },
 
-    InitContractsResult: function () {
-        var $chart = $('#dashContractsResult');
-        if (!$chart.length) {
+    sortItemsDesc: function (items) {
+        return empr_Dashboard.normalizeItems(items).slice().sort(function (a, b) {
+            return b.value - a.value;
+        });
+    },
+
+    bindStockViewDetails: function () {
+        $('#dashSizeStockViewDetails').off('click.emprDashboard').on('click.emprDashboard', function (e) {
+            e.preventDefault();
+            var $modal = $('#dashSizeStockModal');
+            if (!$modal.length) {
+                return;
+            }
+            $modal.off('shown.bs.modal.emprDashboard').on('shown.bs.modal.emprDashboard', function () {
+                empr_Dashboard.renderBarChart('#dashSizeStockAll', empr_Dashboard.sizeStockItems, {
+                    color: empr_Dashboard.barColor,
+                    showLabels: true,
+                    labelFormat: 'int'
+                });
+            });
+            $modal.modal('show');
+        });
+
+        $('#dashCategoryStockViewDetails').off('click.emprDashboard').on('click.emprDashboard', function (e) {
+            e.preventDefault();
+            var $modal = $('#dashCategoryStockModal');
+            if (!$modal.length) {
+                return;
+            }
+            $modal.off('shown.bs.modal.emprDashboard').on('shown.bs.modal.emprDashboard', function () {
+                empr_Dashboard.renderHorizontalBarChart('#dashCategoryStockAll', empr_Dashboard.categoryStockItems, {
+                    fullHeight: true
+                });
+            });
+            $modal.modal('show');
+        });
+    },
+
+    formatCompactValue: function (value) {
+        var n = Number(value);
+        if (isNaN(n)) {
+            n = 0;
+        }
+        var abs = Math.abs(n);
+        if (abs >= 1000000) {
+            var millions = n / 1000000;
+            return (Math.round(millions * 10) / 10).toLocaleString('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 1
+            }) + 'M';
+        }
+        if (abs >= 1000) {
+            var thousands = n / 1000;
+            return (Math.round(thousands * 10) / 10).toLocaleString('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 1
+            }) + 'K';
+        }
+        return empr_Dashboard.formatNumber(n, 0);
+    },
+
+    buildBarLabelOptions: function (options) {
+        options = options || {};
+        return {
+            visible: !!options.showLabels,
+            position: 'outside',
+            backgroundColor: 'transparent',
+            border: {
+                visible: false
+            },
+            font: {
+                color: '#1f2d3d',
+                size: 12,
+                weight: 700,
+                family: 'Poppins, sans-serif'
+            },
+            customizeText: function () {
+                if (options.labelFormat === 'compact') {
+                    return empr_Dashboard.formatCompactValue(this.value);
+                }
+                return empr_Dashboard.formatNumber(this.value, 0);
+            }
+        };
+    },
+
+    getValueAxisOptions: function (data) {
+        var maxValue = 0;
+        (data || []).forEach(function (item) {
+            var val = Math.abs(Number(item.value) || 0);
+            if (val > maxValue) {
+                maxValue = val;
+            }
+        });
+        var axisMax = maxValue <= 0 ? 1 : maxValue * 1.2;
+        return {
+            endOnTick: false,
+            visualRange: {
+                startValue: 0,
+                endValue: axisMax
+            },
+            maxValueMargin: 0.18,
+            label: {
+                format: { type: 'fixedPoint', precision: 0 },
+                customizeText: function () {
+                    return empr_Dashboard.formatCompactValue(this.value);
+                }
+            },
+            grid: { color: '#e8eef3' }
+        };
+    },
+
+    renderBarChart: function (selector, items, options) {
+        var $chart = $(selector);
+        if (!$chart.length || typeof $chart.dxChart !== 'function') {
             return;
         }
-        if ($chart.data('dxPieChart')) {
-            $chart.dxPieChart('dispose');
+        options = options || {};
+        var data = empr_Dashboard.normalizeItems(items);
+        if ($chart.data('dxChart')) {
+            $chart.dxChart('dispose');
         }
-        empr_Dashboard.CreateDoughnut('#dashContractsResult', empr_Dashboard.data.ContractsResult || [], '');
+        $chart.dxChart({
+            dataSource: data,
+            palette: [options.color || empr_Dashboard.barColor],
+            commonSeriesSettings: {
+                argumentField: 'label',
+                type: 'bar',
+                valueField: 'value',
+                cornerRadius: 4,
+                label: empr_Dashboard.buildBarLabelOptions(options)
+            },
+            series: [{ name: 'Value' }],
+            legend: { visible: false },
+            argumentAxis: {
+                label: {
+                    overlappingBehavior: 'rotate',
+                    rotationAngle: data.length > 8 ? 45 : 0
+                }
+            },
+            valueAxis: empr_Dashboard.getValueAxisOptions(data),
+            tooltip: {
+                enabled: true,
+                customizeTooltip: function (arg) {
+                    return { text: arg.argumentText + ': ' + empr_Dashboard.formatNumber(arg.value, 0) };
+                }
+            },
+            export: { enabled: false }
+        });
     },
 
-    CreateDoughnut: function (div, dataSrc, suffix) {
-        $(div).dxPieChart({
-            type: 'doughnut',
-            dataSource: dataSrc,
-            innerRadius: 0.65,
-            legend: { visible: false },
-            series: [{
-                argumentField: 'Label',
-                valueField: 'Value',
-                label: { visible: false },
-            }],
-            customizePoint: function (point) {
-                return { color: point.data.Color };
+    renderLineChart: function (selector, items) {
+        var $chart = $(selector);
+        if (!$chart.length || typeof $chart.dxChart !== 'function') {
+            return;
+        }
+        var data = empr_Dashboard.normalizeItems(items);
+        if ($chart.data('dxChart')) {
+            $chart.dxChart('dispose');
+        }
+        $chart.dxChart({
+            dataSource: data,
+            palette: [empr_Dashboard.barColor],
+            commonSeriesSettings: {
+                argumentField: 'label',
+                type: 'spline',
+                valueField: 'value',
+                point: { visible: true, size: 7 }
+            },
+            series: [{ name: 'Sales' }],
+            legend: {
+                verticalAlignment: 'top',
+                horizontalAlignment: 'center'
+            },
+            valueAxis: {
+                label: { format: { type: 'fixedPoint', precision: 0 } }
             },
             tooltip: {
                 enabled: true,
                 customizeTooltip: function (arg) {
-                    return { text: arg.argumentText + ': ' + arg.valueText + suffix };
-                },
+                    return { text: arg.argumentText + ': Rs. ' + empr_Dashboard.formatNumber(arg.value, 0) };
+                }
             },
-            export: { enabled: false },
+            export: { enabled: false }
         });
     },
+
+    renderDonut: function (selector, items, legendSelector) {
+        var $chart = $(selector);
+        if (!$chart.length || typeof $chart.dxPieChart !== 'function') {
+            return;
+        }
+        var data = empr_Dashboard.normalizeItems(items).map(function (item, idx) {
+            return {
+                label: item.label,
+                value: item.value,
+                color: item.color || empr_Dashboard.chartColors[idx % empr_Dashboard.chartColors.length]
+            };
+        });
+        if ($chart.data('dxPieChart')) {
+            $chart.dxPieChart('dispose');
+        }
+        $chart.dxPieChart({
+            dataSource: data,
+            type: 'doughnut',
+            palette: data.map(function (item) { return item.color; }),
+            series: [{
+                argumentField: 'label',
+                valueField: 'value',
+                label: { visible: false }
+            }],
+            legend: { visible: false },
+            tooltip: {
+                enabled: true,
+                customizeTooltip: function (arg) {
+                    return { text: arg.argumentText + ': ' + empr_Dashboard.formatNumber(arg.value, 2) + '%' };
+                }
+            },
+            export: { enabled: false }
+        });
+        empr_Dashboard.renderLegend(legendSelector, data);
+    },
+
+    renderLegend: function (selector, items) {
+        var $legend = $(selector);
+        if (!$legend.length) {
+            return;
+        }
+        $legend.empty();
+        (items || []).forEach(function (item) {
+            var pct = empr_Dashboard.formatNumber(item.value, 2);
+            $legend.append(
+                '<li><i style="background:' + (item.color || empr_Dashboard.barColor) + '"></i><span>' +
+                $('<div/>').text(item.label || '').html() +
+                '</span><b>' + pct + '%</b></li>'
+            );
+        });
+    },
+
+    renderShopRankTable: function (selector, items) {
+        var $table = $(selector);
+        if (!$table.length) {
+            return;
+        }
+        var $tbody = $table.find('tbody');
+        $tbody.empty();
+        var rows = (items || []).map(function (item, idx) {
+            return {
+                sno: item.sno != null ? item.sno : (item.Sno != null ? item.Sno : (idx + 1)),
+                name: item.name != null ? item.name : (item.Name != null ? item.Name : (item.label || item.Label || '')),
+                value: parseFloat(item.value != null ? item.value : item.Value) || 0
+            };
+        });
+        if (!rows.length) {
+            $tbody.append('<tr><td colspan="3">No data</td></tr>');
+            return;
+        }
+        rows.forEach(function (row) {
+            $tbody.append(
+                '<tr><td>' + row.sno + '</td><td>' +
+                $('<div/>').text(row.name).html() +
+                '</td><td>Rs. ' + empr_Dashboard.formatNumber(row.value, 0) + '</td></tr>'
+            );
+        });
+    },
+
+    renderHorizontalBarChart: function (selector, items, options) {
+        var $chart = $(selector);
+        if (!$chart.length || typeof $chart.dxChart !== 'function') {
+            return;
+        }
+        options = options || {};
+        var data = empr_Dashboard.normalizeItems(items);
+        if ($chart.data('dxChart')) {
+            $chart.dxChart('dispose');
+        }
+        if (options.fullHeight) {
+            $chart.css('height', Math.max(420, data.length * 34));
+        }
+        $chart.dxChart({
+            dataSource: data,
+            rotated: true,
+            palette: [empr_Dashboard.barColor],
+            commonSeriesSettings: {
+                argumentField: 'label',
+                type: 'bar',
+                valueField: 'value',
+                cornerRadius: 4,
+                label: empr_Dashboard.buildBarLabelOptions({
+                    showLabels: true,
+                    labelFormat: 'int'
+                })
+            },
+            series: [{ name: 'Stock' }],
+            legend: { visible: false },
+            argumentAxis: {
+                label: {
+                    overlappingBehavior: 'hide'
+                }
+            },
+            valueAxis: {
+                label: { format: { type: 'fixedPoint', precision: 0 } },
+                grid: { color: '#e8eef3' }
+            },
+            tooltip: {
+                enabled: true,
+                customizeTooltip: function (arg) {
+                    return { text: arg.argumentText + ': ' + empr_Dashboard.formatNumber(arg.value, 0) };
+                }
+            },
+            export: { enabled: false }
+        });
+    },
+
+    renderLowStockTable: function (selector, items) {
+        var $table = $(selector);
+        if (!$table.length) {
+            return;
+        }
+        var $tbody = $table.find('tbody');
+        $tbody.empty();
+        var rows = (items || []).map(function (item) {
+            return {
+                product: item.product != null ? item.product : (item.Product != null ? item.Product : ''),
+                shop: item.shop != null ? item.shop : (item.Shop != null ? item.Shop : ''),
+                value: parseFloat(item.value != null ? item.value : item.Value) || 0
+            };
+        });
+        if (!rows.length) {
+            $tbody.append('<tr><td colspan="3">No data</td></tr>');
+            return;
+        }
+        rows.forEach(function (row) {
+            $tbody.append(
+                '<tr><td>' + $('<div/>').text(row.product).html() +
+                '</td><td>' + $('<div/>').text(row.shop).html() +
+                '</td><td class="dash-cell-negative">' + empr_Dashboard.formatNumber(row.value, 0) + ' pcs</td></tr>'
+            );
+        });
+    },
+
+    renderTopSellingList: function (selector, items) {
+        var $list = $(selector);
+        if (!$list.length) {
+            return;
+        }
+        $list.empty();
+        var rows = (items || []).map(function (item, idx) {
+            return {
+                sno: item.sno != null ? item.sno : (item.Sno != null ? item.Sno : (idx + 1)),
+                name: item.name != null ? item.name : (item.Name != null ? item.Name : ''),
+                value: parseFloat(item.value != null ? item.value : item.Value) || 0
+            };
+        });
+        if (!rows.length) {
+            $list.append('<li><span>No data</span><b></b></li>');
+            return;
+        }
+        rows.forEach(function (row) {
+            $list.append(
+                '<li><span>' + row.sno + '. ' + $('<div/>').text(row.name).html() +
+                '</span><b>' + empr_Dashboard.formatNumber(row.value, 0) + ' pcs</b></li>'
+            );
+        });
+    },
+
+    renderStockByShopList: function (selector, items) {
+        var $list = $(selector);
+        if (!$list.length) {
+            return;
+        }
+        $list.empty();
+        var rows = empr_Dashboard.normalizeItems(items);
+        if (!rows.length) {
+            $list.append('<li><span>No data</span><b></b></li>');
+            return;
+        }
+        rows.forEach(function (row) {
+            $list.append(
+                '<li><span>' + $('<div/>').text(row.label).html() +
+                '</span><b>' + empr_Dashboard.formatNumber(row.value, 0) + '</b></li>'
+            );
+        });
+    },
+
+    renderTotalStock: function (payload) {
+        var $value = $('#dashTotalStockValue');
+        if (!$value.length) {
+            return;
+        }
+        var raw = 0;
+        if (payload) {
+            raw = payload.value != null ? payload.value : payload.Value;
+        }
+        var amount = parseFloat(raw);
+        if (isNaN(amount)) {
+            amount = 0;
+        }
+        $value.text(empr_Dashboard.formatNumber(amount, 0));
+    }
 };

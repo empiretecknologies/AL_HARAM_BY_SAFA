@@ -22,12 +22,10 @@ namespace Empire_ERP.Infrastructure.Repositories
                     LastUpdated = now.ToString("dd MMM yyyy hh:mm tt"),
                     Kpis = new List<DashboardKpi>
                     {
-                        new DashboardKpi { Key = "bank", Title = "Bank Position", Value = "Rs. 0", RawValue = 0, Format = "rs", Caption = "In Banks", Icon = "fa-solid fa-building-columns", Css = "kpi-blue" },
-                        new DashboardKpi { Key = "cash", Title = "Cash Position", Value = "Rs. 0", RawValue = 0, Format = "rs", Caption = "In Hand", Icon = "fa-solid fa-money-bill-1", Css = "kpi-teal" },
-                        new DashboardKpi { Key = "receivables", Title = "Receivables", Value = "Rs. 0", RawValue = 0, Format = "rs", Caption = "Outstanding", Icon = "fa-solid fa-users", Css = "kpi-violet" },
-                        new DashboardKpi { Key = "payables", Title = "Payables", Value = "Rs. 0", RawValue = 0, Format = "rs", Caption = "Outstanding", Icon = "fa-solid fa-file-invoice", Css = "kpi-navy" },
-                        new DashboardKpi { Key = "inventory", Title = "Inventory", Value = "0", RawValue = 0, Format = "kg", Caption = "Total Stock", Icon = "fa-solid fa-box", Css = "kpi-blue" },
-                        new DashboardKpi { Key = "creditInvoice", Title = "Credit Invoice", Value = "Rs. 0", RawValue = 0, Format = "rs", Caption = "Invoices", Icon = "fa-solid fa-file-invoice-dollar", Css = "kpi-violet" }
+                        new DashboardKpi { Key = "totalSales", Title = "Total Sales", Value = "Rs. 0", RawValue = 0, Format = "rs", Caption = "vs previous period", PctMode = "trend", Icon = "fa-solid fa-cart-shopping", Css = "kpi-blue" },
+                        new DashboardKpi { Key = "cashSales", Title = "Cash Sales", Value = "Rs. 0", RawValue = 0, Format = "rs", Caption = "of total sales", PctMode = "share", Icon = "fa-solid fa-money-bill-wave", Css = "kpi-teal" },
+                        new DashboardKpi { Key = "cardSales", Title = "Card Sales", Value = "Rs. 0", RawValue = 0, Format = "rs", Caption = "of total sales", PctMode = "share", Icon = "fa-solid fa-credit-card", Css = "kpi-violet" },
+                        new DashboardKpi { Key = "totalBills", Title = "Total Bills / Customers", Value = "0", RawValue = 0, Format = "int", Caption = "vs previous period", PctMode = "trend", Icon = "fa-solid fa-users", Css = "kpi-orange" }
                     },
                     DailySales = new List<DashboardChartPoint>(),
                     TotalSales = 0,
@@ -76,56 +74,84 @@ namespace Empire_ERP.Infrastructure.Repositories
             return response;
         }
 
-        public MyHttpResponseMessage GetBankPosition(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetTotalSalesKpi(Common common, string fromDate, string toDate)
         {
-            return GetDashboardAmount(145, common, fromDate, toDate);
+            return GetDashboardKpiAmount(145, common, fromDate, toDate, "TOTAL_SALES", "SALES_PERCENTAGE", "rs");
         }
 
-        public MyHttpResponseMessage GetCashPosition(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetCashSales(Common common, string fromDate, string toDate)
         {
-            return GetDashboardAmount(146, common, fromDate, toDate);
+            return GetDashboardKpiAmount(146, common, fromDate, toDate, "TOTAL_CASH", "CASH_PERCENTAGE", "rs");
         }
 
-        public MyHttpResponseMessage GetReceivables(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetCardSales(Common common, string fromDate, string toDate)
         {
-            return GetDashboardAmount(147, common, fromDate, toDate);
+            return GetDashboardKpiAmount(147, common, fromDate, toDate, "TOTAL_BANK", "BANK_PERCENTAGE", "rs");
         }
 
-        public MyHttpResponseMessage GetPayables(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetTotalBills(Common common, string fromDate, string toDate)
         {
-            return GetDashboardAmount(148, common, fromDate, toDate);
+            return GetDashboardKpiAmount(148, common, fromDate, toDate, "TOTAL_BILLS", "BILL_PERCENTAGE", "int");
         }
 
-        public MyHttpResponseMessage GetInventory(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetShopWiseSales(Common common, string fromDate, string toDate)
         {
-            return GetDashboardAmount(149, common, fromDate, toDate);
+            return GetDashboardLabelValueItems(149, common, fromDate, toDate, "BRANCH_NAME", "TOTAL_SALES");
         }
 
-        public MyHttpResponseMessage GetSaleOrders(Common common, string fromDate, string toDate)
-        {
-            return GetDashboardAmount(150, common, fromDate, toDate);
-        }
-
-        public MyHttpResponseMessage GetTotalSales(Common common, string fromDate, string toDate, string duration)
+        public MyHttpResponseMessage GetSalesTrend(Common common, string fromDate, string toDate)
         {
             MyHttpResponseMessage response = new MyHttpResponseMessage();
             try
             {
-                var selectedDuration = NormalizeDuration(duration);
-                DateTime.TryParse(fromDate, out DateTime from);
-                DateTime.TryParse(toDate, out DateTime to);
-                if (to == DateTime.MinValue)
+                var items = new List<object>();
+                using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                 {
-                    to = DateTime.Today;
+                    string query = $"EXEC DASHBOARD 150,'{fromDate}','{toDate}','{common.Branch}','{common.Period}'";
+                    SqlCommand command = new SqlCommand(query, connection);
+                    command.CommandTimeout = 120;
+                    connection.Open();
+                    SqlDataReader reader = command.ExecuteReader();
+                    while (reader.Read())
+                    {
+                        if (reader["SALES_DATE"] == DBNull.Value)
+                        {
+                            continue;
+                        }
+                        DateTime salesDate = Convert.ToDateTime(reader["SALES_DATE"]);
+                        decimal value = reader["TOTAL_SALES"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_SALES"]);
+                        items.Add(new
+                        {
+                            label = salesDate.ToString("dd MMM"),
+                            value = value
+                        });
+                    }
+                    reader.Close();
                 }
-                if (from == DateTime.MinValue)
-                {
-                    from = to;
-                }
-                from = from.Date;
-                to = to.Date;
 
-                var rawRows = new List<(DateTime Date, decimal Amount)>();
+                response.data = new { items = items };
+                response.msg = "";
+                response.msgType = 1;
+            }
+            catch (Exception ex)
+            {
+                string _catchMessage = ex.Message;
+                if (ex.InnerException != null)
+                {
+                    _catchMessage += "<br/>" + ex.InnerException.Message;
+                }
+                response.msg = _catchMessage;
+                response.msgType = 2;
+            }
+            return response;
+        }
+
+        public MyHttpResponseMessage GetCategoryWiseSales(Common common, string fromDate, string toDate)
+        {
+            MyHttpResponseMessage response = new MyHttpResponseMessage();
+            try
+            {
+                var items = new List<object>();
                 using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                 {
                     string query = $"EXEC DASHBOARD 151,'{fromDate}','{toDate}','{common.Branch}','{common.Period}'";
@@ -135,26 +161,80 @@ namespace Empire_ERP.Infrastructure.Repositories
                     SqlDataReader reader = command.ExecuteReader();
                     while (reader.Read())
                     {
-                        if (reader["V_DATE"] == DBNull.Value)
+                        string label = reader["CATEGORY"] == DBNull.Value ? "" : Convert.ToString(reader["CATEGORY"]) ?? "";
+                        decimal percentage = reader["CATEGORY_WISE_PERSOTAGE"] == DBNull.Value
+                            ? 0
+                            : Convert.ToDecimal(reader["CATEGORY_WISE_PERSOTAGE"]);
+                        if (string.IsNullOrWhiteSpace(label))
                         {
                             continue;
                         }
-                        DateTime vDate = Convert.ToDateTime(reader["V_DATE"]).Date;
-                        decimal netAmt = reader["NET_AMOUNT"] == DBNull.Value
-                            ? 0
-                            : Convert.ToDecimal(reader["NET_AMOUNT"]);
-                        rawRows.Add((vDate, netAmt));
+                        items.Add(new
+                        {
+                            label = label.Trim(),
+                            value = percentage,
+                            percentage = percentage
+                        });
                     }
                     reader.Close();
                 }
 
-                var points = AggregateTimeBuckets(rawRows, selectedDuration, from, to);
-                decimal total = points.Sum(p => p.Value);
+                response.data = new { items = items };
+                response.msg = "";
+                response.msgType = 1;
+            }
+            catch (Exception ex)
+            {
+                string _catchMessage = ex.Message;
+                if (ex.InnerException != null)
+                {
+                    _catchMessage += "<br/>" + ex.InnerException.Message;
+                }
+                response.msg = _catchMessage;
+                response.msgType = 2;
+            }
+            return response;
+        }
+
+        public MyHttpResponseMessage GetTopPerformingShops(Common common, string fromDate, string toDate)
+        {
+            return GetDashboardShopRankItems(152, common, fromDate, toDate);
+        }
+
+        public MyHttpResponseMessage GetLowestPerformingShops(Common common, string fromDate, string toDate)
+        {
+            return GetDashboardShopRankItems(153, common, fromDate, toDate);
+        }
+
+        public MyHttpResponseMessage GetPaymentMethodAnalysis(Common common, string fromDate, string toDate)
+        {
+            MyHttpResponseMessage response = new MyHttpResponseMessage();
+            try
+            {
+                decimal cashPct = 0;
+                decimal cardPct = 0;
+                using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
+                {
+                    string query = $"EXEC DASHBOARD 154,'{fromDate}','{toDate}','{common.Branch}','{common.Period}'";
+                    SqlCommand command = new SqlCommand(query, connection);
+                    command.CommandTimeout = 120;
+                    connection.Open();
+                    SqlDataReader reader = command.ExecuteReader();
+                    if (reader.Read())
+                    {
+                        cashPct = reader["CASH_PERCENTAGE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["CASH_PERCENTAGE"]);
+                        cardPct = reader["CARD_PERCENTAGE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["CARD_PERCENTAGE"]);
+                    }
+                    reader.Close();
+                }
 
                 response.data = new
                 {
-                    points = points,
-                    total = total
+                    items = new[]
+                    {
+                        new { label = "Cash", value = cashPct },
+                        new { label = "Card", value = cardPct }
+                    }
                 };
                 response.msg = "";
                 response.msgType = 1;
@@ -172,54 +252,69 @@ namespace Empire_ERP.Infrastructure.Repositories
             return response;
         }
 
-        public MyHttpResponseMessage GetDailyReceived(Common common, string fromDate, string toDate, string duration)
+        public MyHttpResponseMessage GetShopWiseCustomerCount(Common common, string fromDate, string toDate)
+        {
+            return GetDashboardLabelValueItems(155, common, fromDate, toDate, "BRANCH_NAME", "TOTAL_BILLS");
+        }
+
+        public MyHttpResponseMessage GetShopWiseReturnCount(Common common, string fromDate, string toDate)
+        {
+            return GetDashboardLabelValueItems(156, common, fromDate, toDate, "BRANCH_NAME", "TOTAL_RETURNS");
+        }
+
+        public MyHttpResponseMessage GetAverageBillValue(Common common, string fromDate, string toDate)
+        {
+            return GetDashboardLabelValueItems(157, common, fromDate, toDate, "BRANCH_NAME", "AVERAGE_BILL_VALUE");
+        }
+
+        public MyHttpResponseMessage GetSizeWiseStock(Common common, string fromDate, string toDate)
+        {
+            return GetDashboardLabelValueItems(158, common, fromDate, toDate, "SIZE", "BALANCE");
+        }
+
+        public MyHttpResponseMessage GetColorWiseStock(Common common, string fromDate, string toDate)
+        {
+            return GetDashboardLabelValueItems(159, common, fromDate, toDate, "COLOR", "PERCENTAGE");
+        }
+
+        public MyHttpResponseMessage GetCategoryWiseStock(Common common, string fromDate, string toDate)
+        {
+            return GetDashboardLabelValueItems(160, common, fromDate, toDate, "CATEGORY", "BALANCE");
+        }
+
+        public MyHttpResponseMessage GetLowStockAlerts(Common common, string fromDate, string toDate)
         {
             MyHttpResponseMessage response = new MyHttpResponseMessage();
             try
             {
-                var selectedDuration = NormalizeDuration(duration);
-                DateTime.TryParse(fromDate, out DateTime from);
-                DateTime.TryParse(toDate, out DateTime to);
-                if (to == DateTime.MinValue)
-                {
-                    to = DateTime.Today;
-                }
-                if (from == DateTime.MinValue)
-                {
-                    from = to;
-                }
-                from = from.Date;
-                to = to.Date;
-
-                var rawRows = new List<(DateTime Date, decimal Amount)>();
+                var items = new List<object>();
                 using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                 {
-                    string query = $"EXEC DASHBOARD 153,'{fromDate}','{toDate}','{common.Branch}','{common.Period}'";
+                    string query = $"EXEC DASHBOARD 161,'{fromDate}','{toDate}','{common.Branch}','{common.Period}'";
                     SqlCommand command = new SqlCommand(query, connection);
                     command.CommandTimeout = 120;
                     connection.Open();
                     SqlDataReader reader = command.ExecuteReader();
                     while (reader.Read())
                     {
-                        if (reader["VOUCHER_DATE"] == DBNull.Value)
+                        string product = reader["ITEM_NAME"] == DBNull.Value ? "" : Convert.ToString(reader["ITEM_NAME"]) ?? "";
+                        string shop = reader["SHOP_NAME"] == DBNull.Value ? "" : Convert.ToString(reader["SHOP_NAME"]) ?? "";
+                        decimal balance = reader["BALANCE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["BALANCE"]);
+                        if (string.IsNullOrWhiteSpace(product) && string.IsNullOrWhiteSpace(shop))
                         {
                             continue;
                         }
-                        DateTime vDate = Convert.ToDateTime(reader["VOUCHER_DATE"]).Date;
-                        decimal balance = reader["BALANCE"] == DBNull.Value
-                            ? 0
-                            : Convert.ToDecimal(reader["BALANCE"]);
-                        rawRows.Add((vDate, balance));
+                        items.Add(new
+                        {
+                            product = product.Trim(),
+                            shop = shop.Trim(),
+                            value = balance
+                        });
                     }
                     reader.Close();
                 }
 
-                var points = AggregateTimeBuckets(rawRows, selectedDuration, from, to);
-
-                response.data = new
-                {
-                    points = points
-                };
+                response.data = new { items = items };
                 response.msg = "";
                 response.msgType = 1;
             }
@@ -236,14 +331,99 @@ namespace Empire_ERP.Infrastructure.Repositories
             return response;
         }
 
-        public MyHttpResponseMessage GetBuyerReceivables(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetTopSellingItems(Common common, string fromDate, string toDate)
         {
-            return GetDashboardDynamicGrid(154, common, fromDate, toDate);
+            MyHttpResponseMessage response = new MyHttpResponseMessage();
+            try
+            {
+                var items = new List<object>();
+                using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
+                {
+                    string query = $"EXEC DASHBOARD 162,'{fromDate}','{toDate}','{common.Branch}','{common.Period}'";
+                    SqlCommand command = new SqlCommand(query, connection);
+                    command.CommandTimeout = 120;
+                    connection.Open();
+                    SqlDataReader reader = command.ExecuteReader();
+                    while (reader.Read())
+                    {
+                        int sno = reader["SNO"] == DBNull.Value ? 0 : Convert.ToInt32(reader["SNO"]);
+                        string name = reader["ITEM_NAME"] == DBNull.Value ? "" : Convert.ToString(reader["ITEM_NAME"]) ?? "";
+                        decimal qty = reader["TOTAL_QTY"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_QTY"]);
+                        if (string.IsNullOrWhiteSpace(name))
+                        {
+                            continue;
+                        }
+                        items.Add(new
+                        {
+                            sno = sno,
+                            name = name.Trim(),
+                            value = qty
+                        });
+                    }
+                    reader.Close();
+                }
+
+                response.data = new { items = items };
+                response.msg = "";
+                response.msgType = 1;
+            }
+            catch (Exception ex)
+            {
+                string _catchMessage = ex.Message;
+                if (ex.InnerException != null)
+                {
+                    _catchMessage += "<br/>" + ex.InnerException.Message;
+                }
+                response.msg = _catchMessage;
+                response.msgType = 2;
+            }
+            return response;
         }
 
-        public MyHttpResponseMessage GetVendorPayables(Common common, string fromDate, string toDate)
+        public MyHttpResponseMessage GetStockByShop(Common common, string fromDate, string toDate)
         {
-            return GetDashboardDynamicGrid(155, common, fromDate, toDate);
+            return GetDashboardLabelValueItems(163, common, fromDate, toDate, "BRANCH_NAME", "TOTAL_QTY");
+        }
+
+        public MyHttpResponseMessage GetTotalStock(Common common, string fromDate, string toDate)
+        {
+            MyHttpResponseMessage response = new MyHttpResponseMessage();
+            try
+            {
+                decimal totalQty = 0;
+                using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
+                {
+                    string query = $"EXEC DASHBOARD 164,'{fromDate}','{toDate}','{common.Branch}','{common.Period}'";
+                    SqlCommand command = new SqlCommand(query, connection);
+                    command.CommandTimeout = 120;
+                    connection.Open();
+                    SqlDataReader reader = command.ExecuteReader();
+                    if (reader.Read())
+                    {
+                        totalQty = reader["TOTAL_QTY"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_QTY"]);
+                    }
+                    reader.Close();
+                }
+
+                response.data = new
+                {
+                    value = totalQty,
+                    display = totalQty.ToString("N0")
+                };
+                response.msg = "";
+                response.msgType = 1;
+            }
+            catch (Exception ex)
+            {
+                string _catchMessage = ex.Message;
+                if (ex.InnerException != null)
+                {
+                    _catchMessage += "<br/>" + ex.InnerException.Message;
+                }
+                response.msg = _catchMessage;
+                response.msgType = 2;
+            }
+            return response;
         }
 
         public MyHttpResponseMessage GetPendingSaleOrders(Common common, string fromDate, string toDate)
@@ -278,74 +458,6 @@ namespace Empire_ERP.Infrastructure.Repositories
                         else
                         {
                             totalsByBranch[branchName] = sale;
-                        }
-                    }
-                    reader.Close();
-                }
-
-                var columns = new List<string> { "BRANCH_NAME", "AMOUNT" };
-                var rows = totalsByBranch
-                    .OrderByDescending(x => x.Value)
-                    .Select(x => new[]
-                    {
-                        x.Key,
-                        FormatDynamicCell(x.Value, typeof(decimal), "AMOUNT")
-                    })
-                    .ToList();
-
-                response.data = new
-                {
-                    columns = columns,
-                    rows = rows
-                };
-                response.msg = "";
-                response.msgType = 1;
-            }
-            catch (Exception ex)
-            {
-                string _catchMessage = ex.Message;
-                if (ex.InnerException != null)
-                {
-                    _catchMessage += "<br/>" + ex.InnerException.Message;
-                }
-                response.msg = _catchMessage;
-                response.msgType = 2;
-            }
-            return response;
-        }
-
-        public MyHttpResponseMessage GetBranchWiseExpenditure(Common common, string fromDate, string toDate)
-        {
-            MyHttpResponseMessage response = new MyHttpResponseMessage();
-            try
-            {
-                var totalsByBranch = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
-                using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
-                {
-                    string query = $"EXEC DASHBOARD 157,'{fromDate}','{toDate}','{common.Branch}',{common.Period}";
-                    SqlCommand command = new SqlCommand(query, connection);
-                    command.CommandTimeout = 120;
-                    connection.Open();
-                    SqlDataReader reader = command.ExecuteReader();
-                    while (reader.Read())
-                    {
-                        string branchName = reader["B_NAME"] == DBNull.Value
-                            ? ""
-                            : Convert.ToString(reader["B_NAME"]) ?? "";
-                        if (string.IsNullOrWhiteSpace(branchName))
-                        {
-                            continue;
-                        }
-                        decimal amount = reader["AMOUNT"] == DBNull.Value
-                            ? 0
-                            : Convert.ToDecimal(reader["AMOUNT"]);
-                        if (totalsByBranch.ContainsKey(branchName))
-                        {
-                            totalsByBranch[branchName] += amount;
-                        }
-                        else
-                        {
-                            totalsByBranch[branchName] = amount;
                         }
                     }
                     reader.Close();
@@ -793,53 +905,86 @@ namespace Empire_ERP.Infrastructure.Repositories
             return points;
         }
 
-        public MyHttpResponseMessage GetSalesByCategory(Common common, string fromDate, string toDate)
+        private MyHttpResponseMessage GetDashboardLabelValueItems(int reportNo, Common common, string fromDate, string toDate, string labelColumn, string valueColumn)
         {
             MyHttpResponseMessage response = new MyHttpResponseMessage();
             try
             {
-                var colors = new[] { "#055a87", "#04003b", "#7f76ff", "#6fa8c7", "#d2e1e9", "#055a87", "#7f76ff", "#6fa8c7" };
-                var rows = new List<(string Name, decimal NetAmt, decimal Percentage)>();
+                var items = new List<object>();
                 using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
                 {
-                    string query = $"EXEC DASHBOARD 152,'{fromDate}','{toDate}','{common.Branch}','{common.Period}'";
+                    string query = $"EXEC DASHBOARD {reportNo},'{fromDate}','{toDate}','{common.Branch}','{common.Period}'";
                     SqlCommand command = new SqlCommand(query, connection);
                     command.CommandTimeout = 120;
                     connection.Open();
                     SqlDataReader reader = command.ExecuteReader();
                     while (reader.Read())
                     {
-                        string name = reader["ITEM_NAME"] == DBNull.Value ? "" : Convert.ToString(reader["ITEM_NAME"]) ?? "";
-                        decimal netAmt = reader["NET_AMT"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["NET_AMT"]);
-                        decimal percentage = reader["PERCENTAGE"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["PERCENTAGE"]);
-                        if (string.IsNullOrWhiteSpace(name))
+                        string label = reader[labelColumn] == DBNull.Value ? "" : Convert.ToString(reader[labelColumn]) ?? "";
+                        if (string.IsNullOrWhiteSpace(label))
                         {
                             continue;
                         }
-                        rows.Add((name, netAmt, percentage));
+                        decimal value = reader[valueColumn] == DBNull.Value ? 0 : Convert.ToDecimal(reader[valueColumn]);
+                        items.Add(new
+                        {
+                            label = label.Trim(),
+                            value = value
+                        });
                     }
                     reader.Close();
                 }
 
-                var ordered = rows.OrderByDescending(r => r.NetAmt).ToList();
-                decimal total = ordered.Sum(r => r.NetAmt);
-                var items = new List<DashboardChartPoint>();
-                for (int i = 0; i < ordered.Count; i++)
+                response.data = new { items = items };
+                response.msg = "";
+                response.msgType = 1;
+            }
+            catch (Exception ex)
+            {
+                string _catchMessage = ex.Message;
+                if (ex.InnerException != null)
                 {
-                    items.Add(new DashboardChartPoint
+                    _catchMessage += "<br/>" + ex.InnerException.Message;
+                }
+                response.msg = _catchMessage;
+                response.msgType = 2;
+            }
+            return response;
+        }
+
+        private MyHttpResponseMessage GetDashboardShopRankItems(int reportNo, Common common, string fromDate, string toDate)
+        {
+            MyHttpResponseMessage response = new MyHttpResponseMessage();
+            try
+            {
+                var items = new List<object>();
+                using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
+                {
+                    string query = $"EXEC DASHBOARD {reportNo},'{fromDate}','{toDate}','{common.Branch}','{common.Period}'";
+                    SqlCommand command = new SqlCommand(query, connection);
+                    command.CommandTimeout = 120;
+                    connection.Open();
+                    SqlDataReader reader = command.ExecuteReader();
+                    while (reader.Read())
                     {
-                        Label = ordered[i].Name,
-                        Value = ordered[i].Percentage,
-                        Trend = ordered[i].NetAmt,
-                        Color = colors[i % colors.Length]
-                    });
+                        int sno = reader["SNO"] == DBNull.Value ? 0 : Convert.ToInt32(reader["SNO"]);
+                        string name = reader["BRANCH_NAME"] == DBNull.Value ? "" : Convert.ToString(reader["BRANCH_NAME"]) ?? "";
+                        decimal value = reader["TOTAL_SALES"] == DBNull.Value ? 0 : Convert.ToDecimal(reader["TOTAL_SALES"]);
+                        if (string.IsNullOrWhiteSpace(name))
+                        {
+                            continue;
+                        }
+                        items.Add(new
+                        {
+                            sno = sno,
+                            name = name.Trim(),
+                            value = value
+                        });
+                    }
+                    reader.Close();
                 }
 
-                response.data = new
-                {
-                    items = items,
-                    total = total
-                };
+                response.data = new { items = items };
                 response.msg = "";
                 response.msgType = 1;
             }
@@ -880,6 +1025,54 @@ namespace Empire_ERP.Infrastructure.Repositories
                 {
                     value = amount,
                     display = "Rs. " + amount.ToString("N0")
+                };
+                response.msg = "";
+                response.msgType = 1;
+            }
+            catch (Exception ex)
+            {
+                string _catchMessage = ex.Message;
+                if (ex.InnerException != null)
+                {
+                    _catchMessage += "<br/>" + ex.InnerException.Message;
+                }
+                response.msg = _catchMessage;
+                response.msgType = 2;
+            }
+            return response;
+        }
+
+        private MyHttpResponseMessage GetDashboardKpiAmount(int reportNo, Common common, string fromDate, string toDate, string valueColumn, string percentageColumn, string format)
+        {
+            MyHttpResponseMessage response = new MyHttpResponseMessage();
+            try
+            {
+                decimal amount = 0;
+                decimal percentage = 0;
+                using (SqlConnection connection = new SqlConnection(new SQLService().getconnstring()))
+                {
+                    string query = $"EXEC DASHBOARD {reportNo},'{fromDate}','{toDate}','{common.Branch}','{common.Period}'";
+                    SqlCommand command = new SqlCommand(query, connection);
+                    command.CommandTimeout = 120;
+                    connection.Open();
+                    SqlDataReader reader = command.ExecuteReader();
+                    if (reader.Read())
+                    {
+                        amount = reader[valueColumn] == DBNull.Value ? 0 : Convert.ToDecimal(reader[valueColumn]);
+                        percentage = reader[percentageColumn] == DBNull.Value ? 0 : Convert.ToDecimal(reader[percentageColumn]);
+                    }
+                    reader.Close();
+                }
+
+                string display = format == "int"
+                    ? amount.ToString("N0")
+                    : "Rs. " + amount.ToString("N0");
+
+                response.data = new
+                {
+                    value = amount,
+                    display = display,
+                    percentage = percentage
                 };
                 response.msg = "";
                 response.msgType = 1;
