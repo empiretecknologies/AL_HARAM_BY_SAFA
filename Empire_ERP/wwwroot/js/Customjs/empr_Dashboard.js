@@ -281,6 +281,8 @@ var empr_Dashboard = {
         } else if (duration === 'Month') {
             start.setMonth(start.getMonth() - 1);
             start.setDate(start.getDate() + 1);
+        } else if (duration === 'ThisMonth') {
+            start = new Date(now.getFullYear(), now.getMonth(), 1);
         } else if (duration === 'Last3Months') {
             start.setMonth(start.getMonth() - 3);
             start.setDate(start.getDate() + 1);

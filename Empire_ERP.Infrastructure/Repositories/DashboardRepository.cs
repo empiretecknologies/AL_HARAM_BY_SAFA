@@ -1094,7 +1094,7 @@ namespace Empire_ERP.Infrastructure.Repositories
         {
             return duration switch
             {
-                "Today" or "Week" or "Month" or "Last3Months" or "Last6Months" => duration,
+                "Today" or "Week" or "Month" or "ThisMonth" or "Last3Months" or "Last6Months" => duration,
                 _ => "Month"
             };
         }
@@ -1106,6 +1106,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                 new DashboardDurationOption { Key = "Today", Text = "Today" },
                 new DashboardDurationOption { Key = "Week", Text = "Week" },
                 new DashboardDurationOption { Key = "Month", Text = "Month" },
+                new DashboardDurationOption { Key = "ThisMonth", Text = "This Month" },
                 new DashboardDurationOption { Key = "Last3Months", Text = "Last 3 Months" },
                 new DashboardDurationOption { Key = "Last6Months", Text = "Last 6 Months" }
             };
@@ -1118,6 +1119,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                 "Today" => now.Date,
                 "Week" => now.Date.AddDays(-6),
                 "Month" => now.Date.AddMonths(-1).AddDays(1),
+                "ThisMonth" => new DateTime(now.Year, now.Month, 1),
                 "Last3Months" => now.Date.AddMonths(-3).AddDays(1),
                 "Last6Months" => now.Date.AddMonths(-6).AddDays(1),
                 _ => now.Date.AddMonths(-1).AddDays(1)
