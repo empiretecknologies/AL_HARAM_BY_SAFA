@@ -5542,6 +5542,7 @@ var empr_POSTransaction = {
             sortIndex: 0,
             filterValue: today
         },
+        { dataField: 'time', caption: 'Time' },
         { dataField: 'voucheR_NO', caption: 'Voucher No', },
         { dataField: 'cname', caption: 'Name', },
         { dataField: 'cmob', caption: 'Contact #', },
@@ -5626,6 +5627,7 @@ var empr_POSTransaction = {
                 sortIndex: 0,
                 filterValue: today
             },
+            { dataField: 'time', caption: 'Time' },
             { dataField: 'voucheR_NO', caption: 'Voucher No', },
             { dataField: 'cname', caption: 'Name', },
             { dataField: 'cmob', caption: 'Contact #', },
