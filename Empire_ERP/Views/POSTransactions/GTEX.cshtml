@@ -253,11 +253,11 @@
     <br />
 
     <div style="font-size:0.7rem !important; font-weight: 400;">
-        @if (Model.billStatus == "P" && Model.FBRInvoiceId != "" && Model.SRBSTATUS == "Y")
+        @if (Model.billStatus == "P" && !string.IsNullOrEmpty(Model.SRBInvoiceId) && Model.SRBSTATUS == "Y")
         {
             <div style="text-align: center;">
                 <span style="font-weight: 600;">FBR invoice Number:</span><br />
-                <span>@Model.FBRInvoiceId</span>
+                <span>@Model.SRBInvoiceId</span>
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">

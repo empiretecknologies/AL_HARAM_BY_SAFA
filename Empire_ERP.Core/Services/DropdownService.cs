@@ -3300,7 +3300,7 @@ namespace Empire_ERP.Core.Services
             List<dynamic> dropdown = new List<dynamic>();
             using (SqlConnection conn = new SqlConnection(new SQLService().getconnstring()))
             {
-                string query = @"SELECT c.CMOB, c.TRAN_ID, c.CNAME
+                string query = @"SELECT c.CMOB, c.TRAN_ID, c.CNAME , c.CNIC , c.NTN
                                 FROM TBL_POS_CUS c
                                 INNER JOIN (
                                     SELECT CMOB, MAX(TRAN_ID) AS MaxTranId
@@ -3319,7 +3319,9 @@ namespace Empire_ERP.Core.Services
                             {
                                 string? name = Convert.ToString(reader["CNAME"]);
                                 string? number = Convert.ToString(reader["CMOB"]);
-                                dropdown.Add(new { name = name, number = number});
+                                string? cnic = Convert.ToString(reader["CNIC"]);
+                                string? ntn = Convert.ToString(reader["NTN"]);
+                                dropdown.Add(new { name = name, number = number, cnic = cnic , ntn = ntn});
                             }
                         }
                     }

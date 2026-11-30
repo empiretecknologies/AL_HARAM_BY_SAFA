@@ -485,9 +485,13 @@ var empr_POSTransaction = {
                     var item = user[0];
                     $('#CNAME').val(item.name);
                     $('#CADD').val(item.address);
+                    $('#CNIC').val(item.cnic);
+                    $('#NTN').val(item.ntn);
                 } else {
                     $('#CNAME').val('');
                     $('#CADD').val('');
+                    $('#CNIC').val('');
+                    $('#NTN').val('');
                 }
             });
 
@@ -1399,10 +1403,14 @@ var empr_POSTransaction = {
                     var item = user[0];
                     $('#CNAME').val(item.name);
                     $('#CADD').val(item.address);
+                    $('#CNIC').val(item.cnic);
+                    $('#NTN').val(item.ntn);
                 }
                 else {
                     $('#CNAME').val('');
                     $('#CADD').val('');
+                    $('#CNIC').val('');
+                    $('#NTN').val('');
                 }
             });
 
@@ -3008,6 +3016,7 @@ var empr_POSTransaction = {
                         $('#srbId').val(data.data[0].srbid);
                         $('#srbStatus').val(data.data[0].srbstatus);
                         $('#srbUrl').val(data.data[0].srburl);
+                        $('#fbrToken').val(data.data[0].fbrtoken);
                         //$('#ratelock').val(data.data[0].rate);
                     }
                     if (DuplicateBill == undefined) {
@@ -3669,6 +3678,7 @@ var empr_POSTransaction = {
                 $('#srbId').val(MapData.data[0].srbid);
                 $('#srbStatus').val(MapData.data[0].srbstatus);
                 $('#srbUrl').val(MapData.data[0].srburl);
+                $('#fbrToken').val(MapData.data[0].fbrtoken);
                 $('#GroupImg').val(MapData.data[0].groupimg);
                 $('#ItemImg').val(MapData.data[0].itemimg);
                 $('#WaiterImg').val(MapData.data[0].waiterimg);
@@ -4403,6 +4413,7 @@ var empr_POSTransaction = {
                             <td style="display:none;">
                                 <input type="hidden" class="count" value="${empr_POSTransaction.rowCount}">
                             </td>
+                            <td style="display:none;"><input type="hidden" class="hscode" value="${item.hS_CODE || item.hscode || ''}">${item.hS_CODE || item.hscode || ''}</td>
                         </tr>
                         `;
 
@@ -4438,6 +4449,7 @@ var empr_POSTransaction = {
                                         <td style="display: none;"><input type="hidden" class="remarks" id="remarks" value="${item.remarks}"></td>
                                         <td style="display: none;"><input type="hidden" class="kotprint" id="kotprint" value="0"></td>
                                         <td style="display: none;"><input type="hidden" class="count" value="${empr_POSTransaction.rowCount}"></td>
+                                        <td style="display: none;"><input type="hidden" class="hscode" value="${item.hS_CODE || item.hscode || ''}">${item.hS_CODE || item.hscode || ''}</td>
                                         
                                     </tr>
                                 `;
@@ -4504,6 +4516,7 @@ var empr_POSTransaction = {
                                         <td style="display: none;"><input type="hidden" class="remarks" id="remarks" value="${item.remarks}"></td>
                                         <td style="display: none;"><input type="hidden" class="kotprint" id="kotprint" value="0"></td>
                                         <td style="display: none;"><input type="hidden" class="count" value="${empr_POSTransaction.rowCount}"></td>
+                                        <td style="display: none;"><input type="hidden" class="hscode" value="${item.hS_CODE || item.hscode || ''}">${item.hS_CODE || item.hscode || ''}</td>
                                     </tr>
                                 `;
 
@@ -4699,6 +4712,7 @@ var empr_POSTransaction = {
                                         <td style="display: none;"><input type="hidden" class="remarks" id="remarks" value=""></td>
                                         <td style="display: none;"><input type="hidden" class="kotprint" id="kotprint" value="0"></td>
                                         <td style="display: none;"><input type="hidden" class="count" value="${empr_POSTransaction.rowCount}"></td>
+                                        <td style="display: none;"><input type="hidden" class="hscode" value="${item.hS_CODE || item.hscode || ''}">${item.hS_CODE || item.hscode || ''}</td>
                                     </tr>
                                 `;
                             rowindex = 1;
@@ -4737,6 +4751,7 @@ var empr_POSTransaction = {
                                         <td style="display: none;"><input type="hidden" class="remarks" id="remarks" value=""></td>
                                         <td style="display: none;"><input type="hidden" class="kotprint" id="kotprint" value="0"></td>
                                         <td style="display: none;"><input type="hidden" class="count" value="${empr_POSTransaction.rowCount}"></td>
+                                        <td style="display: none;"><input type="hidden" class="hscode" value="${item.hS_CODE || item.hscode || ''}">${item.hS_CODE || item.hscode || ''}</td>
                                     </tr>
                                 `;
 
@@ -4776,6 +4791,7 @@ var empr_POSTransaction = {
                                         <td style="display: none;"><input type="hidden" class="remarks" id="remarks" value=""></td>
                                         <td style="display: none;"><input type="hidden" class="kotprint" id="kotprint" value="0"></td>
                                         <td style="display: none;"><input type="hidden" class="count" value="${empr_POSTransaction.rowCount}"></td>
+                                        <td style="display: none;"><input type="hidden" class="hscode" value="${item.hS_CODE || item.hscode || ''}">${item.hS_CODE || item.hscode || ''}</td>
                                     </tr>
                                 `;
                         }
@@ -4872,6 +4888,9 @@ var empr_POSTransaction = {
         $('#CNAME').val('');
         $('#CMOB').val('');
         $('#CADD').val('');
+        $('#CNIC').val('');
+        $('#NTN').val('');
+        $('#fbrToken').val('');
         $('#VOUCHER_NO').text('POS/000000');
         /*$('#TRANS_ID').val(0);*/
         $('#Des').val('');
@@ -5836,6 +5855,8 @@ var empr_POSTransaction = {
         var CNAME = $('#CNAME').val();
         var CMOB = $('#CMOB').val();
         var CADD = $('#CADD').val();
+        var CNIC = $('#CNIC').val();
+        var NTN = $('#NTN').val();
         var INV_STATUS = ($('#INV_STATUS').val() || "").trim() === "" ? 3 : $('#INV_STATUS').val();
         var billDisc = parseFloat($('#billDiscValue').val()) || 0;
         var DISC_AMT = empr_POSTransaction.totalPoints > empr_POSTransaction.totalPayment
@@ -6015,6 +6036,8 @@ var empr_POSTransaction = {
             CNAME: CNAME,
             CMOB: CMOB,
             CADD: CADD,
+            CNIC: CNIC,
+            NTN: NTN,
             INV_STATUS: INV_STATUS,
             BILL_STATUS: BILL_STATUS,
             TOTAL: TOTAL,
@@ -6151,6 +6174,7 @@ var empr_POSTransaction = {
                                 NET_AMT: Math.round(AMT - (discount)),
                                 BARCODE: row.find('.Barcode').text(),
                                 REMARKS: row.find('#remarks').val(),
+                                HS_CODE: row.find('.hscode').val(),
                                 ISKOTPRINT: IsKotPrint
                             };
                             detailRecords.push(rowData);
@@ -6183,6 +6207,7 @@ var empr_POSTransaction = {
                         NET_AMT: Math.round(AMT - (discount)),
                         BARCODE: row.find('.Barcode').text(),
                         REMARKS: row.find('#remarks').val(),
+                        HS_CODE: row.find('.hscode').val(),
                         ISKOTPRINT: IsKotPrint
                     };
                     detailRecords.push(rowData);
@@ -6253,7 +6278,8 @@ var empr_POSTransaction = {
                                     NET_AMT: Math.round(AMT - (discount)),
                                     BARCODE: row.find('.Barcode').text(),
                                     REMARKS: row.find('#remarks').val(),
-                                    ISKOTPRINT: IsKotPrint
+                                    HS_CODE: row.find('.hscode').val(),
+                                ISKOTPRINT: IsKotPrint
                                 };
                                 detailRecords.push(rowData);
                             }
@@ -6285,6 +6311,7 @@ var empr_POSTransaction = {
                             NET_AMT: Math.round(AMT - (discount)),
                             BARCODE: row.find('.Barcode').text(),
                             REMARKS: row.find('#remarks').val(),
+                            HS_CODE: row.find('.hscode').val(),
                             ISKOTPRINT: IsKotPrint
                         };
                         detailRecords.push(rowData);
@@ -6487,9 +6514,9 @@ var empr_POSTransaction = {
             empr_helper.notify("This Record Is already has been Saved", 1);
         }
         else {
-            if (empr_POSTransaction.return == false) {
-                if ($('#srbStatus').val() == 'Y' && $('#TAX_PAID').is(':checked') && dataModel.Master.BILL_STATUS == "P" && ($('#SRBInvoiceId').val() == "" || $('#SRBInvoiceId').val() == null)) {
-                    empr_POSTransaction.SRB_PostData(dataModel);
+            if (empr_POSTransaction.return == false || ($('#srbStatus').val() == 'Y' && $('#TAX_PAID').is(':checked') && dataModel.Master.BILL_STATUS == "P")) {
+                if ($('#srbStatus').val() == 'Y' && $('#TAX_PAID').is(':checked') && dataModel.Master.BILL_STATUS == "P" && ($('#SRBInvoiceId').val() == "" || $('#SRBInvoiceId').val() == null || empr_POSTransaction.return == true)) {
+                    empr_POSTransaction.FBR_PostData(dataModel);
                 }
                 else {
                     ajaxHelper.ajaxPostJsonData(dataModel, "/POSTransactions/Save", function (data) {
@@ -6669,6 +6696,146 @@ var empr_POSTransaction = {
         }
     },
 
+    FBR_PostData(dataModel) {
+        var fbrId = $('#srbId').val();
+        var fbrUrl = $('#srbUrl').val();
+        var fbrToken = $('#fbrToken').val();
+
+        ajaxHelper.ajaxPostJsonData(dataModel, "/POSTransactions/Save", function (data) {
+            if (data.msgType == 1) {
+                empr_POSTransaction.code = data.data.code;
+                empr_POSTransaction.TodayDateTime();
+                var dataModels = empr_POSTransaction.GetDataToSave(undefined, "");
+                dataModels.Master.VOUCHER_NO = data.data.voucherNo;
+
+                var datePart = data.data.srbInvoiceDate;
+                var now = new Date();
+                var timePart = now.toLocaleTimeString('en-US');
+                var formattedDateTime = datePart + ' ' + timePart;
+                empr_helper.notify(data.msg, data.msgType);
+
+                if (data.msgType == 1) {
+                    var items = [];
+
+                    dataModels.Detail.forEach(function (d) {
+                        var taxPercent = parseFloat(d.TAX || 0);
+                        var totalAmt = parseFloat(d.AMT || 0);
+                        var taxCharged = parseFloat(d.TAX_AMT || 0);
+                        if (!taxCharged && taxPercent) {
+                            taxCharged = (Math.abs(totalAmt) * taxPercent) / (100 + taxPercent);
+                        }
+                        var saleValue = parseFloat(Math.abs(totalAmt) || 0) - parseFloat(Math.abs(taxCharged) || 0);
+                        items.push({
+                            ItemCode: d.ITEM_CODE,
+                            ItemName: d.ITEM_NAME,
+                            Quantity: Math.abs(parseFloat(d.QTY || 0)),
+                            PCTCode: parseFloat(d.HS_CODE || 0),
+                            TaxRate: Math.abs(parseFloat(taxPercent || 0).toFixed(2)),
+                            SaleValue: Math.abs(parseFloat(saleValue).toFixed(2)),
+                            TotalAmount: Math.abs(parseFloat(totalAmt || 0).toFixed(2)),
+                            TaxCharged: Math.abs(parseFloat(taxCharged || 0).toFixed(2)),
+                            Discount: Math.abs(parseFloat(d.DISC_AMT || 0)),
+                            FurtherTax: 0.0,
+                            InvoiceType: d.RITEM == 1 ? 3 : 1,
+                            RefUSIN: null
+                        });
+
+                    });
+
+                    var fbrPayload = {
+                        InvoiceNumber: dataModels.Master.VOUCHER_NO,
+                        POSID: fbrId,
+                        USIN: "2",
+                        DateTime: formattedDateTime,
+                        BuyerNTN: dataModels.Master.NTN,
+                        BuyerCNIC: dataModels.Master.CNIC,
+                        BuyerName: dataModels.Master.CNAME,
+                        BuyerPhoneNumber: dataModels.Master.CMOB,
+                        TotalBillAmount: parseFloat(Math.abs(items.reduce((a, b) =>
+                            a + (b.InvoiceType == 3 ? -Math.abs(b.SaleValue) : Math.abs(b.SaleValue))
+                            , 0))).toFixed(2),
+                        TotalQuantity: parseFloat(Math.abs(items.reduce((a, b) =>
+                            a + (b.InvoiceType == 3 ? -Math.abs(b.Quantity) : Math.abs(b.Quantity))
+                            , 0))).toFixed(2),
+                        TotalSaleValue: parseFloat(Math.abs(items.reduce((a, b) =>
+                            a + (b.InvoiceType == 3 ? -Math.abs(b.SaleValue) : Math.abs(b.SaleValue))
+                            , 0))).toFixed(2),
+                        TotalTaxCharged: parseFloat(Math.abs(items.reduce((a, b) =>
+                            a + (b.InvoiceType == 3 ? -Math.abs(b.TaxCharged) : Math.abs(b.TaxCharged))
+                            , 0))).toFixed(2),
+                        Discount: 0,
+                        FurtherTax: 0.0,
+                        PaymentMode: 1,
+                        RefUSIN: null,
+                        InvoiceType: empr_POSTransaction.return == true ? 3 : 1,
+                        Items: items
+                    };
+
+                    $.ajax({
+                        type: "POST",
+                        url: "/POSTransactions/PostToFBR",
+                        contentType: "application/json",
+                        data: JSON.stringify({
+                            url: fbrUrl,
+                            token: fbrToken,
+                            payload: fbrPayload
+                        }),
+                        success: function (res) {
+                            ajaxHelper.ajaxPostJsonData({ tranId: data.data.code }, "/POSTransactions/PrintModal", function (data) {
+                                if (data.msgType == 1) {
+                                    $('#slipPreview').html(data.slipHtml);
+
+                                    const qrCodeImg = document.querySelector('#slipPreview img.qr-code');
+                                    const srbcodeimg = document.querySelector('#slipPreview img.srb-code');
+
+                                    if (qrCodeImg !== null && srbcodeimg !== null) {
+                                        if (qrCodeImg.complete && srbcodeimg.complete) {
+                                            empr_POSTransaction.printContent();
+                                        } else {
+                                            qrCodeImg.onload = () => {
+                                                if (srbcodeimg.complete) {
+                                                    empr_POSTransaction.printContent();
+                                                }
+                                            };
+                                            srbcodeimg.onload = () => {
+                                                if (qrCodeImg.complete) {
+                                                    empr_POSTransaction.printContent();
+                                                }
+                                            };
+                                        }
+                                    } else if (qrCodeImg !== null) {
+                                        if (qrCodeImg.complete) {
+                                            empr_POSTransaction.printContent();
+                                        } else {
+                                            qrCodeImg.onload = () => {
+                                                empr_POSTransaction.printContent();
+                                            };
+                                        }
+                                    } else if (srbcodeimg !== null) {
+                                        if (srbcodeimg.complete) {
+                                            empr_POSTransaction.printContent();
+                                        } else {
+                                            srbcodeimg.onload = () => {
+                                                empr_POSTransaction.printContent();
+                                            };
+                                        }
+                                    } else {
+                                        empr_POSTransaction.printContent();
+                                    }
+                                }
+                            }, false, true);
+                        },
+                        error: function (xhr) {
+                            console.log("FBR Error:", xhr.responseText);
+                            empr_helper.notify("FBR Integration Failed.", 2);
+                        }
+                    });
+                }
+            }
+
+        }, false, true);
+
+    },
     SRB_PostData(dataModel) {
         var SrbName = $('#srbName').val();
         var SrbId = $('#srbId').val();
@@ -7030,6 +7197,8 @@ var empr_POSTransaction = {
                     $('#CNAME').val(response.cname);
                     $('#CMOB').val(response.cmob);
                     $('#CADD').val(response.cadd);
+                    $('#CNIC').val(response.cnic);
+                    $('#NTN').val(response.ntn);
                     $('#TOTAL').val(response.total);
                     $('#recvAmount').val(response.recv);
                     $('#billDiscPercent').val(response.disc);

@@ -21,6 +21,7 @@ namespace Empire_ERP.Core.Entities
         public string? POS_PASS { get; set; }
         public string? SRB_ID { get; set; }
         public string? SRB_URL { get; set; }
+        public string? FBR_TOKEN { get; set; }
         public string? RATE_REF { get; set; }
         public string? Group_IMG { get; set; }
         public string? Item_IMG { get; set; }

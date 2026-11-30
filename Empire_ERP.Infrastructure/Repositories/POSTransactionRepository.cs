@@ -608,6 +608,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                                 SRBID = Convert.ToString(reader["SRB_ID"]),
                                 SRBSTATUS = Convert.ToString(reader["SRB_STATUS"]),
                                 SRBURL = Convert.ToString(reader["SRB_URL"]),
+                                FBRTOKEN = Convert.ToString(reader["FBR_TOKEN"]),
                                 GROUPIMG = Convert.ToString(reader["GROUP_IMAGE"]),
                                 ITEMIMG = Convert.ToString(reader["ITEM_IMAGE"]),
                                 WAITERIMG = Convert.ToString(reader["WAITER_IMAGE"]),
@@ -1077,9 +1078,9 @@ namespace Empire_ERP.Infrastructure.Repositories
                                         IsMasterAdded = false;
                                     }
                                     CustomerInfoQuery = $@"INSERT INTO TBL_POS_CUS (TRAN_ID , CNAME , CMOB , CADD ,BCODE, PERIOD_ID, ADD_USER_ID, ADD_DATE, ADD_COMPUTER_NAME, ADD_IP_ADDRESS, EDIT_USER_ID,
-                                            EDIT_DATE, EDIT_COMPUTER_NAME, EDIT_IP_ADDRESS, ADD_POSTALCODE, EDIT_POSTALCODE, MENU_ID, DLT) VALUES ('{code}' , '{modelRecord.Master.CNAME}' , '{modelRecord.Master.CMOB}' , '{modelRecord.Master.CADD}' , '{branch}', '{period}', '{username}', '{CommonService.GetDateTime("Pakistan Standard Time")}',
+                                            EDIT_DATE, EDIT_COMPUTER_NAME, EDIT_IP_ADDRESS, ADD_POSTALCODE, EDIT_POSTALCODE, MENU_ID, DLT,CNIC,NTN) VALUES ('{code}' , '{modelRecord.Master.CNAME}' , '{modelRecord.Master.CMOB}' , '{modelRecord.Master.CADD}' , '{branch}', '{period}', '{username}', '{CommonService.GetDateTime("Pakistan Standard Time")}',
                                             '{computer}', '{ip}', '{username}', '{CommonService.GetDateTime("Pakistan Standard Time")}',
-                                            '{computer}', '{ip}', '{postal}', '{postal}', '{menuID}', 'T')";
+                                            '{computer}', '{ip}', '{postal}', '{postal}', '{menuID}', 'T','{modelRecord.Master.CNIC}' , '{modelRecord.Master.NTN}')";
 
                                     command.CommandText = CustomerInfoQuery;
                                     command.ExecuteNonQuery();
@@ -1163,7 +1164,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                                     {
                                         if (modelRecord.Master.COMPLETE == 1)
                                             DelDate = modelRecord.Master.DEL_DATE == null ? formattedDate : DateTime.Now.ToString("yyyy-MM-dd");
-                                        CustomerInfoQuery = $@"UPDATE TBL_POS_CUS SET CNAME = '{modelRecord.Master.CNAME}' , CMOB = '{modelRecord.Master.CMOB}' , CADD = '{modelRecord.Master.CADD}' WHERE TRAN_ID = '{modelRecord.Master.TRAN_ID}' AND BCODE = '{branch}' AND PERIOD_ID = '{period}'";
+                                        CustomerInfoQuery = $@"UPDATE TBL_POS_CUS SET CNAME = '{modelRecord.Master.CNAME}' , CMOB = '{modelRecord.Master.CMOB}' , CADD = '{modelRecord.Master.CADD}' , CNIC  = '{modelRecord.Master.CNIC}' , NTN = '{modelRecord.Master.NTN}' WHERE TRAN_ID = '{modelRecord.Master.TRAN_ID}' AND BCODE = '{branch}' AND PERIOD_ID = '{period}'";
                                         command.CommandText = CustomerInfoQuery;
                                         command.ExecuteNonQuery();
 
@@ -1471,7 +1472,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                         if (voucher != "undefined")
                         {
                             query = "SELECT a.TRAN_ID , V_DATE, VOUCHER_NO, SRB_VN, SALESMAN , SACT_CODE , COMM , tc.CNAME, tc.CMOB, tc.CADD , BILL_STATUS ,INV_STATUS, TOTAL, DISC, DISC_AMT , NET_TOTAL, CASH, BANK , PARTY , PARTY_CODE , a.BCODE, a.PERIOD_ID, DEL , DEL_CHARGES , ACT_CODE " +
-                                ", REMARKS, WAITER, [TABLE], BILL_MODE, SRB_INV , ADVANCE , DEL_DATE , COMPLETE , ADV_BANK , CARD_NO , BILL_MODE , RECV , BACT_CODE , ADV_BOOK_TYPE , DUE_DATE , a.EDIT_DATE , a.EDIT_USER_ID , a.CASH_TAX , a.BANK_TAX , a.PARTY_TAX , a.PAY_TYPE , a.SER_CHARGES , a.SETTLEMENT , a.SETTL_SIGN " +
+                                ", REMARKS, WAITER, [TABLE], BILL_MODE, SRB_INV , ADVANCE , DEL_DATE , COMPLETE , ADV_BANK , CARD_NO , BILL_MODE , RECV , BACT_CODE , ADV_BOOK_TYPE , DUE_DATE , a.EDIT_DATE , a.EDIT_USER_ID , a.CASH_TAX , a.BANK_TAX , a.PARTY_TAX , a.PAY_TYPE , a.SER_CHARGES , a.SETTLEMENT , a.SETTL_SIGN , tc.CNIC , tc.ntn " +
                                        $" FROM {table} a " +
                                        $"LEFT JOIN TBL_POS_CUS tc On tc.TRAN_ID = a.TRAN_ID AND tc.BCODE = '{common.Branch}' ANd tc.PERIOD_ID = '{common.Period}'" +
                                        $" WHERE a.DLT = 'T' " +
@@ -1488,7 +1489,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                         else
                         {
                             query = "SELECT a.TRAN_ID , V_DATE, VOUCHER_NO, SRB_VN, SALESMAN , SACT_CODE , COMM , tc.CNAME, tc.CMOB, tc.CADD , BILL_STATUS ,INV_STATUS, TOTAL, DISC, DISC_AMT , NET_TOTAL, CASH, BANK , PARTY , PARTY_CODE " +
-                                ", a.BCODE, a.PERIOD_ID, DEL , DEL_CHARGES , ACT_CODE , REMARKS, WAITER, [TABLE], BILL_MODE, SRB_INV , ADVANCE , DEL_DATE , COMPLETE , ADV_BANK , CARD_NO , BILL_MODE , RECV , BACT_CODE , ADV_BOOK_TYPE , DUE_DATE , a.EDIT_DATE , a.EDIT_USER_ID  , a.CASH_TAX , a.BANK_TAX , a.PARTY_TAX , a.PAY_TYPE , a.SER_CHARGES ,a.SETTLEMENT , a.SETTL_SIGN " +
+                                ", a.BCODE, a.PERIOD_ID, DEL , DEL_CHARGES , ACT_CODE , REMARKS, WAITER, [TABLE], BILL_MODE, SRB_INV , ADVANCE , DEL_DATE , COMPLETE , ADV_BANK , CARD_NO , BILL_MODE , RECV , BACT_CODE , ADV_BOOK_TYPE , DUE_DATE , a.EDIT_DATE , a.EDIT_USER_ID  , a.CASH_TAX , a.BANK_TAX , a.PARTY_TAX , a.PAY_TYPE , a.SER_CHARGES ,a.SETTLEMENT , a.SETTL_SIGN , tc.CNIC , tc.ntn " +
                                        $"FROM {table} a " +
                                        $"LEFT JOIN TBL_POS_CUS tc On tc.TRAN_ID = a.TRAN_ID AND tc.BCODE = '{common.Branch}' ANd tc.PERIOD_ID = '{common.Period}' " +
                                        $"WHERE a.DLT = 'T' AND a.TRAN_ID = '{code}' AND a.BCODE = '{common.Branch}' " +
@@ -1555,6 +1556,8 @@ namespace Empire_ERP.Infrastructure.Repositories
                                 PARTYTAX = reader["PARTY_TAX"] == DBNull.Value ? 0 : Convert.ToSingle(reader["PARTY_TAX"]),
                                 SETTLE = reader["SETTLEMENT"] == DBNull.Value ? 0 : Convert.ToInt32(reader["SETTLEMENT"]),
                                 SETTL_SIGN = Convert.ToString(reader["SETTL_SIGN"]),
+                                CNIC = Convert.ToString(reader["CNIC"]),
+                                NTN = Convert.ToString(reader["NTN"]),
 
                             };
                             jsonDataResult.Add(row);
@@ -1687,7 +1690,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                     {
                         string query = $@"SELECT PD.DT_CODE, PD.ITEM_CODE, IT.ITEM_NAME , PD.QTY, PD.UNIT, UN.GROUP_NAME , 
                                         PD.RATE,PD.AMT, PD.DISC, PD.DISC_AMT , PD.NET_AMT, PD.RITEM, PD.BCODE,
-                                        ISNULL(IG.SALES_TAX,0) AS TAX , BG.BARCODE , isnull(PDD.DT_CODE,0) AS PICK_ID , PD.REMARKS , PDD.TRAN_ID
+                                        ISNULL(IG.SALES_TAX,0) AS TAX , BG.BARCODE , isnull(PDD.DT_CODE,0) AS PICK_ID , PD.REMARKS , PDD.TRAN_ID, IT.HS_CODE
                                         FROM {table} PD
                                         LEFT OUTER JOIN TBL_MENU_BUILDER MB ON MB.ID = PD.MENU_ID
                                         LEFT OUTER JOIN TBL_BARCODE BG ON BG.CODE = CASE WHEN MB.B_I = 'B' THEN PD.ITEM_CODE END
@@ -1727,6 +1730,10 @@ namespace Empire_ERP.Infrastructure.Repositories
                                 RITEM1 = Convert.ToString(reader["PICK_ID"]) != "0" ? true : false,
                                 PICKID = Convert.ToInt32(reader["PICK_ID"]),
                                 REMARKS = Convert.ToString(reader["REMARKS"]),
+                                HS_CODE = string.IsNullOrWhiteSpace(Convert.ToString(reader["HS_CODE"])) ||
+                                              Convert.ToString(reader["HS_CODE"]) == "0"
+                                        ? "12345"
+                                        : Convert.ToString(reader["HS_CODE"]),
                                 //KOTPRINT = Convert.ToInt32(reader["ISKOTPRINT"]),
                                 STOCKSTATUS = stk_status
                             };
@@ -1804,6 +1811,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                                     item.RITEM1,
                                     item.PICKID,
                                     item.REMARKS,
+                                    item.HS_CODE,
                                     item.STOCKSTATUS,
                                     //item.KOTPRINT,
                                     STOCKQTY = availableStock // New Field

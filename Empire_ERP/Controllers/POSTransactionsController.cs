@@ -18,8 +18,10 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.Net;
+using System.Net.Http.Headers;
 using System.Reflection;
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Xml;
 using TheArtOfDev.HtmlRenderer.WinForms;
@@ -996,7 +998,80 @@ namespace Empire_ERP.Controllers
             }
             catch (Exception ex)
             {
-                return Content("{\"resCode\":\"99\",\"err\":\"" + ex.Message + "\"}", "application/json");
+                    return Content("{\"resCode\":\"99\",\"err\":\"" + ex.Message + "\"}", "application/json");
+            }
+        }
+        [HttpPost]
+        public async Task<IActionResult> PostToFBR([FromBody] FbrRequestWrapper request)
+        {
+            try
+            {
+                System.Net.ServicePointManager.SecurityProtocol =
+                    System.Net.SecurityProtocolType.Tls12;
+
+                var handler = new HttpClientHandler
+                {
+                    ServerCertificateCustomValidationCallback =
+                        HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
+                };
+
+                using (var client = new HttpClient(handler))
+                {
+                    client.DefaultRequestHeaders.Clear();
+                    client.DefaultRequestHeaders.Authorization =
+                        new AuthenticationHeaderValue("Bearer", request.Token);
+
+                    var json = System.Text.Json.JsonSerializer.Serialize(request.Payload);
+                    var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+                    var response = await client.PostAsync(request.Url, content);
+                    var result = await response.Content.ReadAsStringAsync();
+                    if (!string.IsNullOrEmpty(result))
+                    {
+                        FbrResponseModel fbrModel = null;
+
+                        if (!string.IsNullOrWhiteSpace(result))
+                        {
+                            fbrModel = System.Text.Json.JsonSerializer.Deserialize<FbrResponseModel>(
+                                result,
+                                new JsonSerializerOptions
+                                {
+                                    PropertyNameCaseInsensitive = true
+                                }
+                            );
+
+                            _posTransactionService.SRBApi_Status(
+                                request.Payload.InvoiceNumber,
+                                fbrModel.InvoiceNumber,
+                                CommonHelper.GetValues(HttpContext)
+                            );
+                        }
+
+                        return Ok(new
+                        {
+                            success = response.IsSuccessStatusCode,
+                            statusCode = (int)response.StatusCode,
+                            fbr = fbrModel
+                        });
+                    }
+                    else
+                    {
+                        return StatusCode(500, new
+                        {
+                            success = false,
+                            error = "Empty response from FBR API."
+                        });
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new
+                {
+                    success = false,
+                    error = ex.InnerException?.Message ?? ex.Message
+                });
             }
         }
         public byte[] Generate(string text)

@@ -351,12 +351,12 @@
     @if (Model.SRBSTATUS == "Y" && !string.IsNullOrEmpty(Model.SRBInvoiceId))
     {
         <div style="text-align: center; margin-bottom: 10px;">
-            <div style="font-weight: 600;">SRB Invoice #:</div>
+            <div style="font-weight: 600;">FBR Invoice #:</div>
             <div>@Model.SRBInvoiceId</div>
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <img src="~/Client/Company/SRBPOS.png" alt="Company Logo" style="width: 100px; margin-left: 10px;" />
+            <img src="~/Client/Company/FBRPOS.png" alt="Company Logo" style="width: 100px; margin-left: 10px;" />
             <img class="srb-code" src="POSTransactions/GenerateQRCode?invoiceNumber=@Model.SRBInvoiceId" alt="QR Code" style="width: 85px; margin-right: 10px;" />
         </div>
     }

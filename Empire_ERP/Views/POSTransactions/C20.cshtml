@@ -322,13 +322,13 @@
     @if (Model.SRBSTATUS == "Y" && Model.SRBInvoiceId != "")
     {
         <div style="width: auto;text-align: center;">
-            <span style="font-weight: 600;text-align: center;">SRB Invoice #:</span><br />
+            <span style="font-weight: 600;text-align: center;">FBR Invoice #:</span><br />
             <span style="text-align: center;">@Model.SRBInvoiceId</span>
         </div>
         <div style="justify-content: space-between">
 
             <div>
-                <img src="~/Client/Company/SRBPOS.png" alt="Company Logo" style="width: 100px; margin-left: 20px;float: left;"><br />
+                <img src="~/Client/Company/FBRPOS.png" alt="Company Logo" style="width: 100px; margin-left: 20px;float: left;"><br />
                 <img class="srb-code" src="POSTransactions/GenerateQRCode?invoiceNumber= @Model.SRBInvoiceId" alt="QR Code" style="width: 85px; margin-right: 25px;float: right;margin-top: -11px;" />
             </div>
 

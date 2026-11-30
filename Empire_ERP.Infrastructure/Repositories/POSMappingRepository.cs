@@ -335,14 +335,14 @@ namespace Empire_ERP.Infrastructure.Repositories
                                  "[EDIT_USER_ID],[EDIT_DATE],[EDIT_COMPUTER_NAME],[EDIT_IP_ADDRESS],[EDIT_POSTALCODE],[MENU_ID],[ASTATUS],[DLT]," +
                                  "[PARTY_TAX]," +
                                  "[R_CASH],[R_ADVANCE],[R_CARD],[R_PARTY],[R_SPLIT],[SRB_NAME],[SRB_NTN],[POS_USER],[POS_PASS],[SRB_ID],[SRB_STATUS],[SRB_URL]," +
-                                 "[GROUP_IMAGE],[ITEM_IMAGE],[TABLE_IMAGE],[WAITER_IMAGE] , [ADVANCE_BTN], [KOT_BTN] , [WHATSAPP_URL] , [WHATSAPP_TOKEN] , [WHATSAPP_MSG] , [WHATSAPP_CC_MSG] , [WHT_MSG_ADV] , [WHT_MSG_RETURN] , [WHT_ADV_COM], [WHT_PARTY_MSG] , [SER_CHARGES], [SALESMAN_REQ],SALE_RATE_REF)" +
+                                 "[GROUP_IMAGE],[ITEM_IMAGE],[TABLE_IMAGE],[WAITER_IMAGE] , [ADVANCE_BTN], [KOT_BTN] , [WHATSAPP_URL] , [WHATSAPP_TOKEN] , [WHATSAPP_MSG] , [WHATSAPP_CC_MSG] , [WHT_MSG_ADV] , [WHT_MSG_RETURN] , [WHT_ADV_COM], [WHT_PARTY_MSG] , [SER_CHARGES], [SALESMAN_REQ],SALE_RATE_REF,[FBR_TOKEN])" +
                                  "VALUES " +
                                  "('" + code + "','" + modelRecord.GROUP_NAME + "','" + modelRecord.FB_LINK + "','" + modelRecord.INSTA_LINK + "','" + modelRecord.WEB_LINK + "','" + modelRecord.TIKTOK_LINK + "','" + modelRecord.YOUTUBE_LINK + "','" + modelRecord.WIFI_NAME + "','" + modelRecord.WIFI_PASSWORD + "','" + modelRecord.CASH_ACCOUNT + "','" + modelRecord.CASH_TAX + "','" + modelRecord.BANK_ACCOUNT + "','" + modelRecord.BANK_CHARGES + "','" + modelRecord.BANK_TAX + "','" + " " + "','" + modelRecord.BRANCH + "','" + modelRecord.QR_CODE + "','" + modelRecord.P_WINDOW + "','" + modelRecord.S_IMG + "','" + modelRecord.LOC_SNAME + "','" + modelRecord.LOGO_IMG + "'," +
                                  "'" + userid + "','" + CommonService.GetDateTime("Pakistan Standard Time") + "','" + Computer + "','" + Ip + "','" + Postal + "'," +
                                  "'" + userid + "','" + CommonService.GetDateTime("Pakistan Standard Time") + "','" + Computer + "','" + Ip + "','" + Postal + "','" + common.MenuID + "','" + "Y" + "','T'," +
                                  "'" + modelRecord.PARTY_TAX + "',"  +
                                  "'" + modelRecord.cashcheck + "','" + modelRecord.advancecheck + "','" + modelRecord.bankcheck + "','" + modelRecord.partycheck + "','" + modelRecord.splitcheck + "','" + modelRecord.SRB_NAME + "','" + modelRecord.SRB_NTN + "','" + modelRecord.POS_USER + "','" + modelRecord.POS_PASS + "','" + modelRecord.SRB_ID + "','" + modelRecord.srbcheck + "','" + modelRecord.SRB_URL + "'," +
-                                 "'" + modelRecord.Group_IMG + "','" + modelRecord.Item_IMG + "','" + modelRecord.Table_IMG + "','" + modelRecord.Waiter_IMG + "','" + modelRecord.advancebtn + "','" + modelRecord.kotbtn + "','" + modelRecord.WHATSAPP_URL + "','" + modelRecord.WHATSAPP_TOKEN + "','" + modelRecord.WHATSAPP_MSG + "','" + modelRecord.WHATSAPP_CC + "','" + modelRecord.WHATSAPP_ADV + "','" + modelRecord.WHATSAPP_RTN + "','" + modelRecord.WHT_ADV_COM + "','" + modelRecord.WHT_PARTY_MSG + "','" + modelRecord.SER_CHARGES + "','" + modelRecord.salesmanReq + "','" + modelRecord.RATE_REF + "')";
+                                 "'" + modelRecord.Group_IMG + "','" + modelRecord.Item_IMG + "','" + modelRecord.Table_IMG + "','" + modelRecord.Waiter_IMG + "','" + modelRecord.advancebtn + "','" + modelRecord.kotbtn + "','" + modelRecord.WHATSAPP_URL + "','" + modelRecord.WHATSAPP_TOKEN + "','" + modelRecord.WHATSAPP_MSG + "','" + modelRecord.WHATSAPP_CC + "','" + modelRecord.WHATSAPP_ADV + "','" + modelRecord.WHATSAPP_RTN + "','" + modelRecord.WHT_ADV_COM + "','" + modelRecord.WHT_PARTY_MSG + "','" + modelRecord.SER_CHARGES + "','" + modelRecord.salesmanReq + "','" + modelRecord.RATE_REF + "','" + modelRecord.FBR_TOKEN + "')";
 
                                 command.CommandText = query;
                                 command.ExecuteNonQuery();
@@ -383,6 +383,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                                  "[R_PARTY] = '" + modelRecord.partycheck + "', " +
                                  "[R_SPLIT] = '" + modelRecord.splitcheck + "', " +
                                  "[SALE_RATE_REF] = '" + modelRecord.RATE_REF + "', " +
+                                 "[FBR_TOKEN] = '" + modelRecord.FBR_TOKEN + "', " +
                                  "[SRB_NAME] = '" + modelRecord.SRB_NAME + "', " +
                                  "[SRB_NTN] = '" + modelRecord.SRB_NTN + "', " +
                                  "[POS_USER] = '" + modelRecord.POS_USER + "', " +
@@ -550,7 +551,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                         string query = @"SELECT POS_PIRNT_LOGO, STICKER_LOGO,LOCATION_SNAME,QR_CODE,P_WINDOW, GROUP_CODE , GROUP_NAME, FB_LINK, INSTA_LINK, WEB_LINK, TIKTOK_LINK, YOUTUBE_LINK, WIFI_NAME, WIFI_PASSWORD , CASH_ACT , 
                                          CASH_TAX , BANK_ACT , BANK_TAX , BCHARGES , BCODE , PARTY_TAX , SRB_NAME , SRB_NTN , POS_USER , POS_PASS , SRB_ID , SRB_STATUS , 
                                          SRB_URL  , GROUP_IMAGE, ITEM_IMAGE, WAITER_IMAGE, TABLE_IMAGE , R_CASH , R_CARD , R_PARTY , R_ADVANCE, R_SPLIT , ADVANCE_BTN, KOT_BTN , 
-                                        WHATSAPP_URL , WHATSAPP_TOKEN , WHATSAPP_MSG , WHATSAPP_CC_MSG , WHT_MSG_ADV , WHT_MSG_RETURN, WHT_ADV_COM , WHT_PARTY_MSG, SER_CHARGES,SALESMAN_REQ,SALE_RATE_REF" +
+                                        WHATSAPP_URL , WHATSAPP_TOKEN , WHATSAPP_MSG , WHATSAPP_CC_MSG , WHT_MSG_ADV , WHT_MSG_RETURN, WHT_ADV_COM , WHT_PARTY_MSG, SER_CHARGES,SALESMAN_REQ,SALE_RATE_REF,FBR_TOKEN" +
                                        " FROM " + table + " A " +
                                        $"WHERE A.DLT = 'T' AND GROUP_CODE = {id}";
 
@@ -585,6 +586,7 @@ namespace Empire_ERP.Infrastructure.Repositories
                                 SRBSTATUS = reader["SRB_STATUS"].ToString(),
                                 SRBURL = reader["SRB_URL"].ToString(),
                                 RATEREF = reader["SALE_RATE_REF"].ToString(),
+                                FBRTOKEN = reader["FBR_TOKEN"].ToString(),
                                 GROUPIMG = reader["GROUP_IMAGE"].ToString(),
                                 ITEMIMG = reader["ITEM_IMAGE"].ToString(),
                                 WAITERIMG = reader["WAITER_IMAGE"].ToString(),

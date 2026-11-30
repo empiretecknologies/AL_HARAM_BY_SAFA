@@ -114,6 +114,7 @@ var empr_POSMapping = {
         $("#POS_PASS").val('');
         $("#SRB_ID").val('');
         $("#SRB_URL").val('');
+        $("#FBR_TOKEN").val('');
         $("#RATE_REF").val('');
         $("#FB_LINK").val('');
         $("#INSTA_LINK").val('');
@@ -245,6 +246,7 @@ var empr_POSMapping = {
         var POS_PASS = $("#POS_PASS").val();
         var SRB_ID = $("#SRB_ID").val();
         var SRB_URL = $("#SRB_URL").val();
+        var FBR_TOKEN = $("#FBR_TOKEN").val();
         var RATE_REF = $("#RATE_REF").val();
         var FB_LINK = $("#FB_LINK").val(); 
         var INSTA_LINK = $("#INSTA_LINK").val(); 
@@ -307,6 +309,7 @@ var empr_POSMapping = {
             POS_PASS: POS_PASS,
             SRB_ID: SRB_ID,
             SRB_URL: SRB_URL,
+            FBR_TOKEN: FBR_TOKEN,
             RATE_REF: RATE_REF,
             Group_IMG: Group_IMG,
             Item_IMG: Item_IMG,
@@ -427,6 +430,7 @@ var empr_POSMapping = {
             $('#POS_PASS').val(data.data[0].pospass);
             $('#SRB_ID').val(data.data[0].srbid);
             $('#SRB_URL').val(data.data[0].srburl);
+            $('#FBR_TOKEN').val(data.data[0].fbrtoken);
             $('#RATE_REF').val(data.data[0].rateref);
             $('#FB_LINK').val(data.data[0].fB_LINK)
             $('#INSTA_LINK').val(data.data[0].instA_LINK)

@@ -48,6 +48,8 @@ namespace Empire_ERP.Core.Entities
         public float PARTYTAX_AMT { get; set; }
         public string? BILL_STATUS { get; set; }
         public string? CADD { get; set; }
+        public string? CNIC { get; set; }
+        public string? NTN { get; set; }
         public string? ADD_USER_ID { get; set; }
         public DateTime? ADD_DATE { get; set; }
         public string? ADD_COMPUTER_NAME { get; set; }
